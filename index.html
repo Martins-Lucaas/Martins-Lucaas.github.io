@@ -163,13 +163,27 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
  html{scroll-behavior:auto}
 }
 </style>
+<link rel="canonical" href="https://martins-lucaas.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://martins-lucaas.github.io/">
+<link rel="alternate" hreflang="en" href="https://martins-lucaas.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://martins-lucaas.github.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lucas Martins · Robótica, eletrônica e IoT">
+<meta property="og:url" content="https://martins-lucaas.github.io/">
+<meta property="og:image" content="https://martins-lucaas.github.io/m/gemeo.jpg">
+<meta property="og:description" content="Explore o braço CR10, placas 3D e simulações de automação industrial.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://martins-lucaas.github.io/", "inLanguage": "pt-BR", "mainEntity": {"@type": "Person", "name": "Lucas Martins Primo", "alternateName": "Lucas Martins", "url": "https://martins-lucaas.github.io/", "sameAs": ["https://github.com/Martins-Lucaas", "https://www.linkedin.com/in/martinsengbio/"], "knowsAbout": ["Rob\u00f3tica", "Automa\u00e7\u00e3o industrial", "Sistemas embarcados"]}}</script>
+<link rel="stylesheet" href="plus.css">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
  <a class="mark" href="#inicio" aria-label="Lucas Martins, início"><img src="lm.svg" width="52" height="34" alt=""></a>
- <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Início</a><a href="#robo">Robô 3D</a><a href="#jogo">Jogo</a><a href="#hardware">Hardware</a><a href="#placas">Placas 3D</a><a href="#apps">Sites e apps</a><a href="#conexoes">IoT e automação</a></nav>
- <a class="talk" href="#contato">Vamos conversar <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" class="moreNav">Início</a><a href="#robo" class="">Robô 3D</a><a href="#jogo" class="moreNav">Jogo</a><a href="#hardware" class="">Hardware</a><a href="#placas" class="">Placas 3D</a><a href="#eletronica" class="moreNav">Eletrônica</a><a href="#apps" class="">Sites e apps</a><a href="#conexoes" class="moreNav">IoT</a><a href="#automacao" class="">Automação</a><a href="#casos" class="moreNav">Estudos de caso</a><a href="#curriculo" class="">Currículo</a><a href="#orcamento" class="moreNav">Orçamento</a></nav>
+ <a id="language" lang="en" href="en.html" aria-label="English">EN</a>
+<a class="talk" href="#orcamento">Vamos conversar <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header>
 <main>
@@ -299,6 +313,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Também desenvolvo placas para empresas sob acordo de confidencialidade. Esses projetos não aparecem nesta página.</p>
 </div></section>
 
+<section class="band plus" id="eletronica"><div class="wrap"><div class="head"><span class="eyebrow">Laboratório virtual</span><h2>Eletrônica no osciloscópio</h2><p>Experimente um filtro RC ideal. Mude o sinal e os componentes para comparar a entrada com a tensão no capacitor.</p></div><div class="bench" id="scopeBench"></div></div></section>
 <section class="band" id="apps"><div class="wrap">
   <div class="head"><span class="eyebrow">Software</span><h2>Sites e aplicativos</h2><p>Sites rápidos no celular, aplicativos instaláveis, painéis e bots com inteligência artificial.</p></div>
   <div class="grid" id="appgrid"></div>
@@ -321,12 +336,14 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
 </div></section>
 
+<section class="band plus" id="automacao"><div class="wrap"><div class="head"><span class="eyebrow">Bancada 3D</span><h2>Automação industrial</h2><p>Gire o equipamento e ajuste a meta. Compare a resposta de três processos simulados a uma mudança de carga.</p></div><div class="bench" id="industrial"></div></div></section><section class="band plus" id="casos"><div class="wrap"><div class="head"><span class="eyebrow">Projetos em detalhe</span><h2>Estudos de caso</h2><p>Explore o desafio, as decisões de projeto e a demonstração de cada solução.</p></div><div id="stories"></div></div></section><section class="band plus" id="curriculo"><div class="wrap"><div class="head"><span class="eyebrow">Trajetória</span><h2>Currículo</h2><p>Lucas Martins Primo · Engenharia Biomédica, neuroengenharia e robótica.</p></div><div id="resume"></div></div></section>
 <section class="band" id="como"><div class="wrap">
   <div class="head"><span class="eyebrow">Como trabalho</span><h2>Da ideia à entrega</h2><p>Como faço a eletrônica e o software, seu projeto não precisa passar por vários fornecedores. Todo o atendimento é online, por videochamada ou ligação.</p></div>
   <div class="svc" id="svc"></div>
   <div class="steps" id="steps"></div>
 </div></section>
 
+<section class="band plus" id="orcamento"><div class="wrap"><div class="head"><span class="eyebrow">Vamos conversar</span><h2>Solicite um orçamento</h2><p>Escolha os serviços para adaptar as perguntas. Revise a mensagem e abra o WhatsApp ou o e-mail para enviar.</p></div><div id="brief"></div></div></section>
 <section class="band" id="contato" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <div><h2>Tem um projeto em mente?</h2><p>Me conte sobre o seu projeto. Vou avaliar o que você precisa e responder com uma proposta.</p></div>
@@ -388,7 +405,8 @@ const thumb=g=>g.p||g.i;
 const pic=p=>p.g?`<button class="pic" data-id="${p.id}" aria-label="Abrir galeria de ${esc(p.t)}"><img src="${thumb(p.g[0])}" alt="" loading="lazy">${p.g[0].v?play:""}<span class="n">${p.g.length} ${p.g.length>1?"mídias":"mídia"}</span></button>`
  :p.go?`<button class="pic" data-go="${p.go[0]}" aria-label="${esc(p.go[1])}"><div class="art">${ART[p.art]}</div><span class="n">${esc(p.go[1])}</span></button>`
  :`<div class="pic"><div class="art">${ART[p.art]||""}</div></div>`;
-const card=p=>`<article class="card">${pic(p)}<div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.l||p.go?`<div class="links">${(p.l||[]).map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join("")}${p.go?`<button data-go="${p.go[0]}">${esc(p.go[1])}</button>`:""}</div>`:""}<div class="chips">${p.m.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`;
+window.portfolioProjects=P;
+const card=p=>`<article class="card" data-project="${p.id}">${pic(p)}<div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.l||p.go?`<div class="links">${(p.l||[]).map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join("")}${p.go?`<button data-go="${p.go[0]}">${esc(p.go[1])}</button>`:""}</div>`:""}<div class="chips">${p.m.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`;
 const fill=(el,s)=>{$(el).innerHTML=P.filter(p=>p.s==s).map(card).join("");[...$(el).children].forEach((c,i)=>{c.classList.add("pop","tilt");c.style.setProperty("--d",(i%3)*.08+"s")})};
 fill("hwgrid","hw");fill("appgrid","app");
 const iara=$("appgrid").firstElementChild;
@@ -397,12 +415,14 @@ iara.classList.remove("tilt");
 iara.querySelector(".pic").outerHTML='<div class="iaraVideos">'+P.find(p=>p.id==="iara").g.map((v,i)=>`<button class="pic" data-id="iara" data-i="${i}" aria-label="Ver vídeo de ${i?"agenda":"finanças"} da Iara"><img loading="lazy" src="${v.p}" alt="">${play}</button>`).join("")+'</div>';
 iara.querySelector(".tag").insertAdjacentHTML("beforebegin",'<img width="54" height="54" src="m/iara.png" loading="lazy" alt="">');
 
+const partner=document.querySelector('[data-project=cardapios] .links');
+partner.insertAdjacentHTML("beforebegin",'<p class="partner">Os dois cardápios foram desenvolvidos em parceria com <a href="https://github.com/renagod" target="_blank" rel="noopener">Renato ↗</a>.</p>');
 const mon=P.find(p=>p.id=="monitor");
 $("bthumbs").innerHTML=mon.g.map((g,i)=>`<button data-id="monitor" data-i="${i}" aria-label="Ver ${esc(g.c)}"><img src="${g.i}" alt="" loading="lazy"></button>`).join("");
 
 /* galeria */
 const lb=$("lb");let gp=null,gi=0;
-const lshow=()=>{const g=gp.g[gi];$("lst").className="st"+(g.vert?" vert":"");$("lst").innerHTML=g.v?`<video src="${g.v}" poster="${g.p}" controls autoplay playsinline muted loop></video>`:`<img src="${g.i}" alt="${esc(g.c)}">`;$("cap").textContent=g.c;$("lcount").textContent=gp.g.length>1?(gi+1)+" / "+gp.g.length:"";$("lprev").hidden=$("lnext").hidden=gp.g.length<2};
+const lshow=()=>{const g=gp.g[gi];$("lst").className="st"+(g.vert?" vert":"");$("lst").innerHTML=g.v?`<video src="${g.v}" poster="${g.p}" controls autoplay playsinline muted loop></video>`:`<img src="${g.i}" alt="${esc(g.c)}">`;$("cap").textContent=g.c;if(gp.id==="cardapios")$("cap").insertAdjacentHTML("beforeend",' · <a href="https://github.com/renagod" target="_blank" rel="noopener">Em parceria com Renato ↗</a>');$("lcount").textContent=gp.g.length>1?(gi+1)+" / "+gp.g.length:"";$("lprev").hidden=$("lnext").hidden=gp.g.length<2};
 const open=(id,i)=>{gp=P.find(p=>p.id==id);if(!gp||!gp.g)return;gi=i||0;lshow();lb.showModal()};
 $("lprev").onclick=()=>{gi=(gi-1+gp.g.length)%gp.g.length;lshow()};
 $("lnext").onclick=()=>{gi=(gi+1)%gp.g.length;lshow()};
@@ -667,5 +687,6 @@ const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){initPCB();pio.d
 <script src="robot/camera.js" defer></script>
 <script src="robot/game.js" defer></script>
 <script src="robot/lab.js" defer></script>
+<script src="labs.js" defer></script><script src="plus.js" defer></script>
 </body>
 </html>

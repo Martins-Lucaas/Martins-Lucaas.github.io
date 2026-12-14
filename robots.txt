@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://martins-lucaas.github.io/sitemap.xml

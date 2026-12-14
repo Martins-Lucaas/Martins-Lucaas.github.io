@@ -1,0 +1,104 @@
+#language{display:grid;place-items:center;font-size:13px;font-weight:750;color:#91deff;border:1px solid #345478;width:40px;height:36px;border-radius:12px}
+.top .wrap{gap:13px}
+.top .menu{gap:clamp(14px,1.9vw,32px)}
+#toggle{display:flex;padding:0;background:none;border:none;width:33px}
+.menu:not(.open) .moreNav{display:none}
+.menu.open{position:absolute;top:100%;left:auto;right:6vw;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;padding:26px;background:#091321;max-height:76svh;overflow:auto;border:1px solid var(--line);border-radius:0 0 16px 16px}
+@media(max-width:1000px){#language{margin-left:auto}.top .talk{margin:0}.menu.open{inset:100% 4vw auto}}
+@media(max-width:550px){.top .wrap{gap:6px}.top .talk{font-size:11px;padding:8px}.top .menu.open{padding:20px 12px;gap:20px 12px}.top #language{width:31px}.top .talk svg{display:none}}
+.plus{padding-block:clamp(52px,6vw,88px)}
+.plus .head{margin-bottom:24px}
+.partner a,.readCase,.story a,#assistant a,#resume aside a:not(.btn){color:#83d6ff;text-underline-offset:4px}
+.readCase{align-self:flex-start;font-size:14px}
+.columns,.story,#brief,#resume{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(340px,1fr)}
+.columns,.story,#brief{background:#0b1424;border:1px solid #253750;overflow:hidden;border-radius:22px}
+.instrument{display:flex;flex-direction:column;background:#07111f;justify-content:center;border-right:1px solid var(--line)}
+.scheme{width:100%;padding:14px;font:500 19px "Space Grotesk"}
+.instrument canvas{width:100%;height:195px;display:block;padding:0}
+#plant{width:100%;position:relative;min-height:275px;flex:1;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at center,#173653,#081426)}
+#plant canvas{position:absolute;inset:0;width:100%;height:100%}
+#modelLabel{position:absolute;z-index:1;top:12px;left:16px;font-size:13px;color:#c3eaff}
+.settings,#proposal,#draft,.story>div{padding:clamp(18px,2.3vw,36px)}
+.choices,.reading,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.legend{font-size:13px;padding:14px 12px 0;gap:20px}
+.legend span:before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;background:#ffbf6a;margin-right:7px}
+.legend span+span:before{background:#64defc}
+.settings,.settings details[open],#proposal,#followups,#resume aside{display:grid;align-content:start;gap:17px}
+.choices button,.settings button{font-size:14px;min-height:40px;padding:0 14px}
+.reading{justify-content:space-between;color:#79dbff;font-size:14px}
+.reading strong{font:600 clamp(24px,2vw,34px) "Space Grotesk"}
+.adjust{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px}
+.adjust input{grid-column:1/-1;width:100%;margin:0;cursor:pointer}
+.plus input{accent-color:#63caff}
+.adjust output{color:#97e2ff;font-variant-numeric:tabular-nums}
+summary{cursor:pointer}
+.settings summary{color:#c4dfff;font-size:15px}
+.settings p,.story p,#resume p,#draft p{font-size:15px;color:#b8c8e0}
+.story{margin-top:20px;grid-template-columns:1fr 1fr}
+.story h3{font-size:26px}
+.story h4{margin:15px 0 3px;color:#7fdcff}
+.story .choices{margin-top:20px;font-size:14px}
+.story .caseCover{border:none;border-radius:0;padding:0;width:100%;background:#050b15;min-height:295px;position:relative}
+.caseCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.caseCover[data-id=iara]{background:radial-gradient(#114747,#0a192b)}
+.caseCover[data-id=iara] img{margin:auto;width:40%;height:auto;border-radius:18%}
+#resume details{border-top:1px solid #253852;padding:18px 0}
+#resume summary{font:550 20px "Space Grotesk"}
+#resume p{margin-top:9px}
+#resume aside{justify-items:start;padding-left:15%}
+#resume a{font-weight:600}
+#brief{grid-template-columns:1.2fr 1fr}
+#brief fieldset{margin:0;padding:0;border:0}
+#brief legend{margin-bottom:14px}
+#proposal label,#draft small{display:grid;gap:5px;color:#cedbef;font-size:14px}
+.checks,.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#proposal .checks label{display:flex;align-items:center;cursor:pointer}
+#proposal label[hidden],#draft [hidden]{display:none}
+#proposal input:not([type=checkbox]),#proposal textarea,#proposal select,#assistant input{padding:12px 14px;border-radius:10px;background:#060e1a;border:1px solid #354662;color:white;width:100%;font:inherit}
+#draft{background:linear-gradient(150deg,#102846,#091427)}
+#draft p{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+#draft>div{display:grid;gap:12px}
+#draft small{text-align:center}
+#assistant{position:fixed;right:20px;bottom:20px;z-index:45}
+#assistant summary{display:grid;place-items:center;border:1px solid #487699;background:#102843;color:#95deff;width:51px;height:51px;border-radius:50%;margin-left:auto;box-shadow:0 5px 25px #01081388}
+#assistant summary::-webkit-details-marker{display:none}
+#assistant[open] summary:before{content:"×";font-size:26px}
+#assistant[open] svg{display:none}
+#assistant>div{position:absolute;bottom:64px;right:0;width:min(376px,91vw);background:#09162a;color:#f2f7ff;border:1px solid #375781;border-radius:18px;box-shadow:0 20px 45px #0008;padding:20px;display:grid;gap:14px;max-height:75svh;overflow:auto;font-size:14px}
+#answer{overflow-wrap:anywhere}
+#answer a{display:block;margin-top:8px}
+#answer:empty{display:none}
+#assistant p{color:var(--mute)}
+#assistant form{display:flex;gap:8px}
+#assistant button{font-size:13px;min-height:34px;padding:0 11px}
+#assistant form button{font-size:20px;color:#83defd}
+.expand{margin:0 0 12px auto;display:flex;min-height:35px;font-size:13px;color:#abdaff;padding:0 15px}
+.visual .expand{position:absolute;right:9%;top:calc(5% + 42px);z-index:2;background:#071326ba}
+.theater.expanded{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;z-index:200!important;background:#050c19;margin:0!important;padding:16px;overflow:auto;transform:none!important;opacity:1!important}
+body.inTheater{overflow:hidden}
+body.inTheater #assistant,body.inTheater .top{visibility:hidden}
+body.inTheater .band:has(.expanded),body.inTheater #inicio:has(.expanded){overflow:visible;z-index:100}
+.theater.expanded>:is(.lab,.arcade,.pcb,.maq,.bench,.columns),.theater.expanded .columns{min-height:calc(100dvh - 86px);opacity:1;transform:none}
+.theater.expanded .stage,.theater.expanded #viewport{min-height:60svh}
+.theater.expanded .instrument canvas:not(#plant canvas){height:32svh}
+@media(max-width:850px){
+ .columns,.story,#brief,#resume{grid-template-columns:1fr}
+ .instrument{border-right:0;border-bottom:1px solid var(--line)}
+ #resume aside{padding:15px 0}
+ #plant{min-height:225px}
+ .instrument canvas{height:148px}
+ .choices{gap:6px}
+ .choices button{font-size:13px;padding:0 10px}
+ #assistant{bottom:11px;right:12px}
+ #assistant summary{width:42px;height:42px}
+ .visual .expand{top:0;left:6%;right:auto}
+ .visual.expanded .expand,.visual.expanded .soundSwitch{top:15px}
+ .theater.expanded{padding:8px}
+ .theater.expanded #viewport{position:relative;top:auto;min-height:43svh}
+}
+@media(max-width:500px){.checks,.formrow{grid-template-columns:1fr}.story .caseCover{min-height:205px}.settings{gap:15px}.settings details[open]{gap:13px}.settings .choices button{padding:0 8px}}
+@media(prefers-reduced-motion:no-preference){#flowRC{animation:traceSignal 1.4s linear infinite alternate}@keyframes traceSignal{to{stroke-dashoffset:-68}}}
+#sendWhats{background:#66edbb}
+#assistant summary:focus-visible,.expand:focus-visible{outline:2px solid #6ee8ff;outline-offset:3px}
+#resume summary{line-height:1.35}
+@media(max-height:520px){#assistant>div{max-height:65svh}}
