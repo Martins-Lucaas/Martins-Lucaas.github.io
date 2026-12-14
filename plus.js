@@ -95,7 +95,6 @@ const knowledge=[
  ['robo','robo robot covvi cr10 robotica robotic robotics dedos fingers camera hand',t('No simulador CR10, ajuste os seis eixos, abra e feche os dedos ou ative a câmera para espelhar a mão.','Move all six axes, control the fingers or turn on the camera to mirror your hand.')],
  ['jogo','blocos jogo jogar game play gesture',document.querySelector('#jogo .head p').textContent],
  ['automacao','pid tanque reservatorio industrial motor controle tank control cooling',document.querySelector('#automacao .head p').textContent],
- ['eletronica','rc eletronica osciloscopio filtro electronics oscilloscope filter',document.querySelector('#eletronica .head p').textContent],
  ['conexoes','iot automacao automation sensores sensors temperatura velocidade',document.querySelector('#conexoes .head p').textContent],
  ['placas','placas placa pcb boards board ecg amplificador amplifier circuitos circuit',Array.from($('boards').children,b=>b.textContent).join(' · ')],
  ['casos','projetos portfolio projects trabalhos casos cases',t('Explore os estudos de caso de robótica, vestíveis, Iara e cardápios digitais.','Explore case studies on robotics, wearables, Iara and digital menus.')],
@@ -127,7 +126,7 @@ function setView(el){
  if(el){el.classList.add('expanded');el.querySelector('.expand').textContent='× '+leave;el.scrollTop=0}
  window.dispatchEvent(new Event('resize'));
 }
-for(const sel of ['.visual','.lab','.arcade','.pcb','#scopeBench','.maq','#industrial']){
+for(const sel of ['.visual','.lab','.arcade','.pcb','.maq','#industrial']){
  const view=document.querySelector(sel),b=document.createElement('button');
  const wrap=sel==='.visual'?view:document.createElement('div');
  if(wrap!==view){view.before(wrap);wrap.append(view)}

@@ -22,7 +22,8 @@ function chart(canvas,series,lower,upper,units){
   arr.forEach((v,i)=>ctx.lineTo(50+(w-50)*i/(arr.length-1),y(v)));ctx.stroke()
  })
 }
-const factory=$('industrial'),scope=$('scopeBench');
+const factory=$('industrial');
+const slowMotion=24;
 const axes=[['Motor','rpm',2400,1350], [t('Ventilação','Cooling'),'°C',100,48],[t('Reservatório','Tank'),'%',100,68]];
 const legend=(a,b)=>`<div class="legend"><span>${a}</span><span>${b}</span></div>`;
 factory.innerHTML=`<div class="columns"><div class="instrument">
@@ -61,7 +62,7 @@ function tick(advance){
  }
  $('measured').textContent=(level*max).toFixed(mode?1:0)+' '+unit;
  $('actuation').textContent=[t('Motor','Motor'),t('Ventilador','Fan'),t('Bomba','Pump')][mode]+' '+Math.round(drive*100)+'%';
- $('modelLabel').textContent=axes[mode][0]+' · '+t('Simulação','Simulation');
+ $('modelLabel').textContent=axes[mode][0]+' · '+t('Simulação','Simulation')+(mode===0?' · 1/'+slowMotion+'×':'');
  chart($('trend'),[0,1].map(i=>record.map(v=>v[i])),0,max,unit==='rpm'?'':unit);
  plantView?.(advance);
 }
@@ -87,14 +88,18 @@ function model(){
  const cyl=(r,h)=>new T.CylinderGeometry(r,r,h,56),block=(...dims)=>new T.BoxGeometry(...dims);
  const [motor,fan,tank]=parts;
  add(motor,block(4.2,.26,3),dark,0,-1.66);
- const barrel=(r,l,x,c)=>{const v=add(motor,cyl(r,l),c,x);v.rotation.z=Math.PI/2;return v};
- barrel(1.24,3,-.55,blue);barrel(.38,1.68,1.75,metal);
+ const rotor=new T.Group();
+ rotor.name='motor-shaft';
+ motor.add(rotor);
+ const barrel=(r,l,x,c,parent=motor)=>{const v=add(parent,cyl(r,l),c,x);v.rotation.z=Math.PI/2;return v};
+ barrel(1.24,3,-.55,blue);barrel(.38,1.68,1.75,metal,rotor);
  for(let i=0;i<11;i++)barrel(1.39,.095,-1.92+i*.275,0x1466a1);
  for(const x of [-2.15,1.04])barrel(1.34,.25,x,dark);
  add(motor,block(1.35,.56,1.26),dark,-.48,1.35);
  add(motor,block(2.4,.55,1.8),dark,-.4,-1.3);
- const rotor=barrel(.81,.39,2.31,0x354a64);
- add(rotor,block(.18,.05,.54),0xffbc56,0,-.21,.45);
+ barrel(.81,.39,2.31,0x354a64,rotor);
+ add(rotor,block(.035,.32,.13),0xffbc56,2.52,.586,0);
+ add(rotor,block(.39,.018,.13),0xffbc56,2.31,.81,0);
  const prop=new T.Group();fan.add(prop);
  for(let i=0;i<7;i++){
   const blade=add(prop,new T.SphereGeometry(1,24,14),blue);
@@ -114,11 +119,28 @@ function model(){
  box.onpointerdown=e=>{drag=[e.clientX,yaw];box.setPointerCapture(e.pointerId)};
  box.onpointermove=e=>{if(drag){yaw=drag[1]+(e.clientX-drag[0])*.012;plantView(false)}};
  box.onlostpointercapture=()=>drag=null;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ let frame=null,lastTime;
+ function spinning(){
+  return visible&&run&&!document.hidden&&!reduced.matches&&mode===0&&level>0;
+ }
+ function spin(now){
+  frame=null;
+  if(!spinning())return;
+  const dt=Math.min(.1,(now-lastTime)/1000);
+  lastTime=now;
+  const rpm=level*axes[0][2];
+  rotor.rotation.x=(rotor.rotation.x+dt*rpm*Math.PI/(30*slowMotion))%(2*Math.PI);
+  renderer.render(sc,cam);
+  frame=requestAnimationFrame(spin);
+ }
  plantView=advance=>{
   parts.forEach((g,i)=>{g.visible=i===mode;g.rotation.y=yaw});
-  if(advance&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-   rotor.rotation.y+=level*.95;prop.rotation.z-=drive*.43;
+  if(spinning()){
+   if(frame===null){lastTime=performance.now();frame=requestAnimationFrame(spin)}
+   if(advance)return;
   }
+  if(advance&&mode===1&&!reduced.matches)prop.rotation.z-=drive*.43;
   water.scale.y=Math.max(level,.001);water.position.y=-1.625*(1-level);
   renderer.render(sc,cam);
  };
@@ -134,44 +156,5 @@ new IntersectionObserver(([entry])=>{
  if(visible&&!plantView){try{model()}catch{$('plant').hidden=true;plantView=()=>{}}}
 }).observe(factory);
 setInterval(()=>{if(visible&&run&&!document.hidden)tick(true)},100);
-scope.innerHTML=`<div class="columns"><div class="instrument">
- <svg viewBox="0 0 560 186" class="scheme" role="img" aria-label="${t('Filtro RC passa-baixas','RC low-pass filter')}">
- <g fill="none" stroke="#aad2e7" stroke-width="3" stroke-linejoin="round"><path d="M55 80V52H162l9 -13 18 26 18 -26 18 26 18 -26 18 26 10 -13H501M366 52V98m-26 0h52m-52 12h52m-26 0v49H55V130"/>
- <circle cx="55" cy="105" r="25" fill="#09172d"/><path id="waveIcon" d="M37 105q9 -22 18 0t18 0M348 159h36m-30 7h24m-18 7h12"/></g>
- <path id="flowRC" d="M55 80V52H162l9 -13 18 26 18 -26 18 26 18 -26 18 26 10 -13H366V98" stroke="#65e7c3" fill="none" stroke-width="4" stroke-dasharray="6 28"/>
- <g fill="#ffc26b"><circle cx="123" cy="52" r="7"/><text x="98" y="31">Vin</text></g><g fill="#61e6ff"><circle cx="366" cy="52" r="7"/><text x="412" y="31">Vout</text><circle cx="501" cy="52" r="6"/></g>
- <g fill="white"><text x="164" y="96" id="resValue"></text><text x="402" y="114" id="capValue"></text></g></svg>
- ${legend(t('Entrada','Input'),t('Saída · 3 ciclos','Output · 3 cycles'))}<canvas id="wave"></canvas>
- </div><div class="settings">
- <h3>${t('Filtro passa-baixas RC','RC low-pass filter')}</h3>
- <div class="choices">${button('sine',t('Senoidal','Sine'))}${button('square',t('Quadrada','Square'))}</div>
- ${range('frequency',t('Frequência','Frequency'),10,2000,250,10,'Hz')}${range('volts',t('Amplitude','Amplitude'),1,5,3,.5,'V')}${range('resistor',t('Resistência','Resistance'),1,20,4.7,.1,'kΩ')}${range('capacitor',t('Capacitância','Capacitance'),10,470,100,10,'nF')}
- <div class="reading"><strong id="cutoff"></strong><span id="peak"></span></div>
- <div class="choices">${button('inspectR',t('Resistor','Resistor'))}${button('inspectC',t('Capacitor','Capacitor'))}${button('inspectF',t('Filtro','Filter'))}</div><p id="explainRC"></p>${button('resetRC',t('Restaurar','Reset'))}</div></div>`;
-let square=false,inspect='F';
-for(const k of ['R','C','F'])$('inspect'+k).onclick=()=>{inspect=k;circuit()};
-function circuit(){
- scope.querySelectorAll('input').forEach(update);
- const f=+$('frequency').value,A=+$('volts').value,R=+$('resistor').value,C=+$('capacitor').value;
- const tau=R*C*1e-6,fc=1/(2*Math.PI*tau),s=2*Math.PI*f*tau;
- const a=[],b=[],attenuation=1/Math.sqrt(1+s*s),peak=square?A*Math.tanh(1/(4*f*tau)):A*attenuation;
- for(let i=0;i<=900;i++){
-  const phase=i/300,sign=phase%1<.5?1:-1;
-  a.push(square?A*sign:A*Math.sin(2*Math.PI*phase));
-  b.push(square?sign*(A-(A+peak)*Math.exp(-(phase%.5)/(f*tau))):peak*Math.sin(2*Math.PI*phase-Math.atan(s)));
- }
- $('resValue').textContent='R = '+R+' kΩ';$('capValue').textContent='C = '+C+' nF';
- $('waveIcon').setAttribute('d',square?'M37 114h9V96h18v18h9':'M37 105q9 -22 18 0t18 0');
- for(const k of ['R','C','F'])$('inspect'+k).setAttribute('aria-pressed',inspect===k);
- $('resValue').setAttribute('fill',inspect==='R'?'#ffbe60':'white');
- $('capValue').setAttribute('fill',inspect==='C'?'#64defc':'white');
- $('sine').setAttribute('aria-pressed',!square);$('square').setAttribute('aria-pressed',square);
- $('cutoff').textContent='fc '+fc.toFixed(1)+' Hz';$('peak').textContent='Vout '+peak.toFixed(2)+' V';
- $('explainRC').textContent=inspect==='R'?t('O resistor limita a corrente. Aumente R para desacelerar a carga do capacitor e reduzir a frequência de corte.','The resistor limits current. Increase R to slow capacitor charging and lower the cutoff frequency.'):inspect==='C'?t('O capacitor armazena carga. Aumente C para suavizar as mudanças rápidas na saída.','The capacitor stores charge. Increase C to smooth rapid output changes.'):t('O resistor limita a corrente. O capacitor armazena carga. Acima da frequência de corte, a saída perde amplitude.','The resistor limits current. The capacitor stores charge. Above the cutoff frequency, output amplitude falls.');
- chart($('wave'),[a,b],-A*1.2,A*1.2,'V')
-}
-scope.oninput=circuit;
-$('sine').onclick=()=>{square=false;circuit()};$('square').onclick=()=>{square=true;circuit()};
-$('resetRC').onclick=()=>{scope.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);square=false;inspect="F";circuit()};
-new ResizeObserver(()=>{circuit();tick(false)}).observe(scope);circuit();
+new ResizeObserver(()=>tick(false)).observe(factory);
 })();

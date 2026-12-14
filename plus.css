@@ -13,7 +13,6 @@
 .columns,.story,#brief,#resume{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(340px,1fr)}
 .columns,.story,#brief{background:#0b1424;border:1px solid #253750;overflow:hidden;border-radius:22px}
 .instrument{display:flex;flex-direction:column;background:#07111f;justify-content:center;border-right:1px solid var(--line)}
-.scheme{width:100%;padding:14px;font:500 19px "Space Grotesk"}
 .instrument canvas{width:100%;height:195px;display:block;padding:0}
 #plant{width:100%;position:relative;min-height:275px;flex:1;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at center,#173653,#081426)}
 #plant canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -97,7 +96,6 @@ body.inTheater .band:has(.expanded),body.inTheater #inicio:has(.expanded){overfl
  .theater.expanded #viewport{position:relative;top:auto;min-height:43svh}
 }
 @media(max-width:500px){.checks,.formrow{grid-template-columns:1fr}.story .caseCover{min-height:205px}.settings{gap:15px}.settings details[open]{gap:13px}.settings .choices button{padding:0 8px}}
-@media(prefers-reduced-motion:no-preference){#flowRC{animation:traceSignal 1.4s linear infinite alternate}@keyframes traceSignal{to{stroke-dashoffset:-68}}}
 #sendWhats{background:#66edbb}
 #assistant summary:focus-visible,.expand:focus-visible{outline:2px solid #6ee8ff;outline-offset:3px}
 #resume summary{line-height:1.35}
