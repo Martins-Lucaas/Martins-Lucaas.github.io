@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <title>Lucas Martins · Hardware, placas, sites e apps</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#050912">
 <meta name="description" content="Lucas Martins desenvolve hardware, placas de circuito, sites, aplicativos e integrações entre dispositivos e sistemas. Atendimento online.">
-<meta name="claude:search" content="Portfólio comercial de um engenheiro que desenvolve hardware, placas de circuito, sites, aplicativos e integrações. Tem placas em 3D interativas, uma maquete conectada em 3D, um mapa de conexões entre dispositivos e sistemas, galeria com vídeos e contato para orçamento.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="lm.svg">
 <style>
 :root{color-scheme:dark;
---bg:#070b14;--panel:#0e1526;--panel2:#121b30;--ink:#e7ecf6;--mute:#93a0ba;--line:#1e2942;
---cy:#22d3ee;--vi:#8b7bff;--cu:#f0a45b;--ok:#34d399;
---grad:linear-gradient(120deg,#22d3ee,#8b7bff)}
+--bg:#050912;--panel:#0b1220;--panel2:#111c30;--ink:#f4f8ff;--mute:#a6b4cb;--line:#213048;
+--cy:#63caff;--vi:#568bff;--cu:#f0a45b;--ok:#34d399;
+--grad:linear-gradient(120deg,#63caff,#568bff)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(44px,7vw,84px)}
 h2{font-size:clamp(32px,4.4vw,52px)}
 h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
@@ -26,7 +25,7 @@ p{margin:0}a{color:inherit}img,video{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto}
 .band{position:relative;padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-button,.btn{font:600 16px/1 Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+button,.btn{font:600 16px/1 Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
 button:hover,.btn:hover{border-color:var(--cy)}
 .btn.solid,button.solid{background:var(--grad);border:0;color:#061018}
 .btn.solid:hover,button.solid:hover{transform:translateY(-2px)}
@@ -34,53 +33,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 button[aria-pressed=true]{background:color-mix(in srgb,var(--cy) 16%,var(--panel));border-color:var(--cy);color:var(--ink)}
 
 #prog{position:fixed;inset:0 0 auto 0;height:3px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:50}
-header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
-.mark{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif;text-decoration:none;flex:none}
-.mark i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#061018;font-style:normal;font-size:14px;font-weight:700}
-nav.menu{margin-left:auto;display:flex;gap:22px;font-weight:500}
-nav.menu a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .2s}nav.menu a:hover{color:var(--ink)}
-header .btn{flex:none;min-height:42px}
-@media(max-width:1000px){nav.menu{display:none}header .btn{margin-left:auto}}
-
-/* topo */
-#inicio{overflow:hidden;padding-top:clamp(48px,7vw,96px)}
-#circ{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#inicio::after{content:"";position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.who{display:grid;gap:22px}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-weight:500;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 70%,transparent);justify-self:start}
-.kicker b{width:9px;height:9px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 5px color-mix(in srgb,var(--cy) 22%,transparent);flex:none;animation:beat 2s infinite}
-@keyframes beat{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--cy) 0%,transparent)}}
-h1 .grad{background-size:200% 100%;animation:sheen 6s linear infinite}
-@keyframes sheen{to{background-position:-200% 0}}
-.lede{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:30em;line-height:1.5}
-.lede strong{color:var(--ink);font-weight:600}
-.rot{display:inline-block;color:var(--cy);font-weight:600;transition:opacity .3s,transform .3s}.rot.out{opacity:0;transform:translateY(-8px)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.stack{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
-.stack a{position:absolute;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 40px 80px -40px rgba(0,0,0,.8);text-decoration:none;animation:float 7s ease-in-out infinite}
-.stack a img{width:100%;height:100%;object-fit:cover}
-.stack a span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(7,11,20,.8);font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
-.stack a:nth-child(1){width:68%;aspect-ratio:4/3;left:0;top:6%;z-index:2}
-.stack a:nth-child(2){width:56%;aspect-ratio:4/3;right:0;top:0;animation-delay:-2s}
-.stack a:nth-child(3){width:60%;aspect-ratio:16/10;right:4%;bottom:4%;z-index:3;animation-delay:-4s}
-@keyframes float{50%{translate:0 -10px}}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.stack{max-width:460px}}
-
-.figs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
-.figs div{background:color-mix(in srgb,var(--panel) 92%,transparent);padding:22px 24px;display:grid;gap:4px}
-.figs b{font:600 clamp(32px,4vw,46px)/1 "Space Grotesk",sans-serif}
-.figs small{color:var(--mute);font-size:14px;line-height:1.4}
-@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--panel);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ticker div{display:flex;gap:44px;width:max-content;animation:tick 40s linear infinite;font:500 18px "Space Grotesk",sans-serif;color:var(--mute)}
-.ticker span::before{content:"◆";color:var(--cy);margin-right:44px;font-size:11px;vertical-align:middle}
-@keyframes tick{to{transform:translateX(-50%)}}
-
 .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px);max-width:760px}
-.eyebrow{font:600 14px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+.eyebrow{font:600 14px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
 .head p{color:var(--mute);font-size:18px}
 
 /* cards */
@@ -88,16 +42,16 @@ h1 .grad{background-size:200% 100%;animation:sheen 6s linear infinite}
 .card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--cy) 70%,transparent),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
 .card:hover::before{opacity:1}
-.card .pic{position:relative;aspect-ratio:16/10;background:#0a1020;border:0;border-radius:0;padding:0;min-height:0;width:100%;overflow:hidden;display:block}
+.card .pic{position:relative;aspect-ratio:16/10;background:#080e1b;border:0;border-radius:0;padding:0;min-height:0;width:100%;overflow:hidden;display:block}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .pic img{transform:scale(1.05)}
 .card .pic .art,.card .pic .art svg{width:100%;height:100%}
-.card .n{position:absolute;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(7,11,20,.8);font:600 13px Inter,sans-serif;color:var(--ink)}
+.card .n{position:absolute;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(7,11,20,.8);font:600 13px Manrope,sans-serif;color:var(--ink)}
 .play{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
 .play svg{fill:#061018}
 .card .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card .body p{color:var(--mute)}
-.tag{font:600 13px Inter,sans-serif;color:var(--cy);letter-spacing:.04em}
+.tag{font:600 13px Manrope,sans-serif;color:var(--cy);letter-spacing:.04em}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -112,7 +66,7 @@ h1 .grad{background-size:200% 100%;animation:sheen 6s linear infinite}
 
 /* placas */
 .pcb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.stage{position:relative;min-height:480px;border-radius:22px;overflow:hidden;background:#0a1020;border:1px solid var(--line);touch-action:none;cursor:grab}
+.stage{position:relative;min-height:480px;border-radius:22px;overflow:hidden;background:#080e1b;border:1px solid var(--line);touch-action:none;cursor:grab}
 .stage canvas{width:100%!important;height:100%!important;display:block;position:absolute;inset:0}
 .hint3d{position:absolute;left:14px;top:14px;z-index:2;font-size:13px;color:var(--mute);background:rgba(7,11,20,.75);padding:6px 12px;border-radius:999px;pointer-events:none}
 .tagl{position:absolute;left:0;top:0;z-index:3;display:block;pointer-events:none;background:rgba(7,11,20,.9);border:1px solid var(--cy);color:var(--ink);font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap}
@@ -141,7 +95,7 @@ h1 .grad{background-size:200% 100%;animation:sheen 6s linear infinite}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
 .node{position:relative;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);display:grid;gap:6px;align-content:start;transition:border-color .4s,box-shadow .4s}
-.node small{font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.node small{font:600 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .node b{font:600 18px/1.25 "Space Grotesk",sans-serif;transition:opacity .25s}
 .node svg{color:var(--cy)}
 .node.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 20px 60px -30px var(--cy)}
@@ -194,7 +148,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 .lb .st{background:#000;border-radius:18px;overflow:hidden;display:grid;place-items:center;max-height:78vh}
 .lb .st img,.lb .st video{max-height:78vh;width:100%;object-fit:contain}
 .lb .st.vert video,.lb .st.vert img{width:auto;max-width:100%}
-.lb .bar{display:flex;align-items:center;gap:10px;color:#e7ecf6}
+.lb .bar{display:flex;align-items:center;gap:10px;color:#f4f8ff}
 .lb .bar p{flex:1}
 .lb .bar button{min-height:42px;width:42px;padding:0}
 .count{color:var(--mute);font-size:14px}
@@ -211,38 +165,40 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 <body>
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
-  <a class="mark" href="#inicio"><i>LM</i>Lucas Martins</a>
-  <nav class="menu"><a href="#hardware">Hardware</a><a href="#placas">Placas</a><a href="#apps">Sites e apps</a><a href="#conexoes">Conexões</a><a href="#como">Como trabalho</a></nav>
-  <a class="btn solid" href="#contato">Pedir orçamento</a>
+ <a class="mark" href="#inicio" aria-label="Lucas Martins, início"><img src="lm.svg" width="52" height="34" alt=""></a>
+ <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Início</a><a href="#hardware">Hardware</a><a href="#placas">Placas 3D</a><a href="#apps">Sites e apps</a><a href="#conexoes">Conexões</a><a href="#como">Processo</a></nav>
+ <a class="talk" href="#contato">Vamos conversar <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header>
-
 <main>
-<section class="band" id="inicio"><canvas id="circ" aria-hidden="true"></canvas><div class="wrap">
-  <div class="hero">
-    <div class="who">
-      <span class="kicker"><b></b>Mestrando em neuroengenharia e robótica</span>
-      <h1>Lucas <span class="grad">Martins</span></h1>
-      <p class="lede">Desenvolvo <strong>do circuito ao aplicativo</strong>. Hoje posso criar para você <span class="rot" id="rot" aria-live="off">placas de circuito</span></p>
-      <div class="actions"><a class="btn solid" href="#contato">Pedir orçamento</a><a class="btn" href="#placas">Ver placas em 3D</a></div>
-    </div>
-    <div class="stack" aria-label="Exemplos de trabalhos">
-      <a href="#placas" class="tilt"><img src="m/placa-monitor.jpg" alt="Modelo 3D de uma placa de circuito"><span>Placas de circuito</span></a>
-      <a href="#hardware" class="tilt"><img src="m/carro-sim.jpg" alt="Render de um carrinho autônomo em maquete"><span>Hardware</span></a>
-      <a href="#apps" class="tilt"><img src="m/iara-financas.jpg" alt="Tela de um aplicativo de finanças"><span>Aplicativos</span></a>
-    </div>
+<section id="inicio">
+ <div class="wrap hero">
+  <div class="who">
+   <div class="status"><i></i>Disponível para projetos</div>
+   <h1>Lucas<br>Martins<span>.</span></h1>
+   <p class="role">Hardware <span>&amp;</span> Software</p>
+   <p class="intro">Mestrando em neuroengenharia e robótica. Crio dispositivos e aplicações que conectam o mundo físico ao digital.</p>
+   <div class="actions">
+    <a class="explore" href="#hardware">Ver projetos <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    <a href="https://github.com/Martins-Lucaas" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="brand"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.8-.25.8-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.59-.29-5.3-1.29-5.3-5.75 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.31 5.74.42.37.79 1.08.79 2.18v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></svg></a>
+    <a href="https://www.linkedin.com/in/martinsengbio/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="brand"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M4 9h3v11H4zm1.5-5a1.8 1.8 0 1 0 .01 3.6A1.8 1.8 0 0 0 5.5 4M10 9h3v1.5q1-1.8 3.5-1.8 4 0 4 5V20H17v-6q0-2.3-1.8-2.3T13.3 14v6H10z"/></svg></a>
+   </div>
   </div>
-  <div class="figs">
-    <div><b>13</b><small>projetos nesta página</small></div>
-    <div><b>2</b><small>placas para girar em 3D</small></div>
-    <div><b>5</b><small>exemplos de conexões</small></div>
-    <div><b>100%</b><small>do atendimento online</small></div>
+  <div class="visual">
+   <div id="brain" tabindex="0" role="group" aria-label="Cérebro em 3D. Arraste ou use as setas para girar."></div>
+   <div class="hint"><svg viewBox="0 0 24 24"><path d="M6 9C0 10 0 16 12 16s12-6 6-7m-9 4 3 3-3 3M12 3v7"/></svg>Arraste para girar</div>
   </div>
-</div></section>
-
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+ </div>
+</section>
+<nav class="areas" aria-label="Áreas de atuação"><div class="wrap">
+<a href="#hardware"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Hardware</a>
+<a href="#placas"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M8 10v6l-5 5M16 14V8l5-5"/></svg>Placas de circuito</a>
+<a href="#apps"><svg viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12-12 5 6-5 6M15 3 9 21"/></svg>Sites e apps</a>
+<a href="#conexoes"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 18h8M6 15l5-7m2 0 5 7"/></svg>Integrações</a>
+</div></nav>
 
 <section class="band" id="hardware"><div class="wrap">
-  <div class="head"><span class="eyebrow">Hardware</span><h2>Protótipos que saem da tela e funcionam</h2><p>Eletrônica, firmware, peças modeladas em 3D e testes de bancada. Toque em um projeto para ver vídeos e imagens.</p></div>
+  <div class="head"><span class="eyebrow">Eletrônica e robótica</span><h2>Projetos de hardware</h2><p>Eletrônica, firmware, peças modeladas em 3D e testes de bancada. Toque em um projeto para ver vídeos e imagens.</p></div>
   <div class="grid" id="hwgrid"></div>
 </div></section>
 
@@ -269,12 +225,12 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 </div></section>
 
 <section class="band" id="apps"><div class="wrap">
-  <div class="head"><span class="eyebrow">Sites e aplicativos</span><h2>Sistemas que as pessoas usam todo dia</h2><p>Sites rápidos no celular, aplicativos instaláveis, painéis e bots com inteligência artificial.</p></div>
+  <div class="head"><span class="eyebrow">Software</span><h2>Sites e aplicativos</h2><p>Sites rápidos no celular, aplicativos instaláveis, painéis e bots com inteligência artificial.</p></div>
   <div class="grid" id="appgrid"></div>
 </div></section>
 
 <section class="band dark" id="conexoes"><div class="wrap">
-  <div class="head"><span class="eyebrow">Conexões</span><h2>Dispositivos que conversam com sistemas</h2><p>Ligo sensores, placas, internet e aplicativos num caminho só. Escolha um exemplo e veja o caminho dos dados.</p></div>
+  <div class="head"><span class="eyebrow">Conexões</span><h2>Sistemas conectados</h2><p>Ligo sensores, placas, internet e aplicativos num caminho só. Escolha um exemplo e veja o caminho dos dados.</p></div>
   <div class="ex seg" id="ex"></div>
   <div class="flow" id="flow"></div>
   <p class="exdesc" id="exdesc"></p>
@@ -291,14 +247,14 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 </div></section>
 
 <section class="band" id="como"><div class="wrap">
-  <div class="head"><span class="eyebrow">Como trabalho</span><h2>Um só responsável, da ideia à entrega</h2><p>Como faço a eletrônica e o software, seu projeto não precisa passar por vários fornecedores. Todo o atendimento é online, por videochamada ou ligação.</p></div>
+  <div class="head"><span class="eyebrow">Como trabalho</span><h2>Da ideia à entrega</h2><p>Como faço a eletrônica e o software, seu projeto não precisa passar por vários fornecedores. Todo o atendimento é online, por videochamada ou ligação.</p></div>
   <div class="svc" id="svc"></div>
   <div class="steps" id="steps"></div>
 </div></section>
 
 <section class="band" id="contato" style="padding-top:0"><div class="wrap">
   <div class="cta">
-    <div><h2>Tem um projeto em mente?</h2><p>Conte o que você precisa e eu respondo com uma proposta: hardware, placas, sites, aplicativos ou integrações.</p></div>
+    <div><h2>Tem um projeto em mente?</h2><p>Me conte sobre o seu projeto. Vou avaliar o que você precisa e responder com uma proposta.</p></div>
     <div class="list">
       <a href="mailto:lucaspmartins14@gmail.com">E-mail<small>lucaspmartins14@gmail.com</small></a>
       <a href="https://www.linkedin.com/in/martinsengbio/" target="_blank" rel="noopener">LinkedIn<small>linkedin.com/in/martinsengbio</small></a>
@@ -307,13 +263,13 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
 </div></section>
 </main>
-<footer><span>© 2026 Lucas Martins</span><span>Hardware, placas, sites, aplicativos e conexões</span></footer>
+<footer><span>© 2026 Lucas Martins</span><span><a href="#inicio">Voltar ao início ↑</a></span></footer>
 
 <dialog id="lb" aria-label="Galeria"><div class="lb">
   <div class="st" id="lst"></div>
   <div class="bar"><p id="cap"></p><span class="count" id="lcount"></span><button id="lprev" aria-label="Anterior">‹</button><button id="lnext" aria-label="Próximo">›</button><button id="lclose" aria-label="Fechar">✕</button></div>
 </div></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -321,12 +277,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const play='<span class="play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span>';
 
-const BG="#0a1020",LN="#1e2942",MU="#93a0ba",CY="#22d3ee",VI="#8b7bff",CU="#f0a45b",INK="#e7ecf6";
+const BG="#080e1b",LN="#213048",MU="#a6b4cb",CY="#63caff",VI="#568bff",CU="#f0a45b",INK="#f4f8ff";
 const ART={
-maq:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="100" y="20" width="120" height="160" rx="4" fill="#121b30" stroke="${LN}"/>${Array.from({length:20},(_,k)=>{const c=k%4,r=Math.floor(k/4),sold=[1,6,9,14,19].includes(k);return `<rect x="${110+c*27}" y="${30+r*29}" width="20" height="18" rx="3" fill="${sold?"#ef4444":"#34d399"}" opacity="${sold?1:.8}"/>`}).join("")}<rect x="70" y="180" width="180" height="5" fill="${LN}"/><path d="M240 150h40v-60" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="280" cy="84" r="7" fill="${CY}"/></svg>`,
-qr:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="110" y="18" width="100" height="168" rx="16" fill="#121b30" stroke="${LN}"/>${Array.from({length:49},(_,k)=>{const x=k%7,y=Math.floor(k/7),on=((x*3+y*5+x*y)%4)<2||(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);return on?`<rect x="${125+x*10}" y="${40+y*10}" width="10" height="10" fill="${INK}"/>`:""}).join("")}<path d="M125 128h70" stroke="${CY}" stroke-width="3"/><path d="M128 156q10-12 20 0t20 0 20 0" stroke="${VI}" stroke-width="2.5" fill="none"/></svg>`,
-tele:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="50" y="30" width="220" height="130" rx="12" fill="#121b30" stroke="${LN}"/><circle cx="120" cy="85" r="22" fill="#2a3757"/><rect x="92" y="112" width="56" height="30" rx="14" fill="#2a3757"/><rect x="180" y="50" width="70" height="50" rx="8" fill="#1a2440"/><circle cx="215" cy="70" r="9" fill="${MU}"/><circle cx="135" cy="178" r="10" fill="#ef4444"/><circle cx="185" cy="178" r="10" fill="${CY}"/><polyline points="190,130 205,130 212,118 220,142 228,130 250,130" stroke="${CY}" stroke-width="2.5" fill="none"/></svg>`,
-ilha:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient></defs><rect width="320" height="200" fill="${BG}"/><rect x="30" y="40" width="260" height="140" rx="10" fill="#121b30" stroke="${LN}"/><rect x="90" y="18" width="140" height="34" rx="17" fill="#000" stroke="url(#gi)" stroke-width="1.5"/><circle cx="110" cy="35" r="6" fill="${CY}"/><rect x="124" y="31" width="70" height="8" rx="4" fill="${INK}" opacity=".85"/><rect x="200" y="31" width="18" height="8" rx="4" fill="${MU}"/>${[0,1,2,3].map(k=>`<rect x="50" y="${80+k*22}" width="${180-k*30}" height="8" rx="4" fill="#2a3757"/>`).join("")}</svg>`};
+maq:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="100" y="20" width="120" height="160" rx="4" fill="#111c30" stroke="${LN}"/>${Array.from({length:20},(_,k)=>{const c=k%4,r=Math.floor(k/4),sold=[1,6,9,14,19].includes(k);return `<rect x="${110+c*27}" y="${30+r*29}" width="20" height="18" rx="3" fill="${sold?"#ef4444":"#34d399"}" opacity="${sold?1:.8}"/>`}).join("")}<rect x="70" y="180" width="180" height="5" fill="${LN}"/><path d="M240 150h40v-60" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="280" cy="84" r="7" fill="${CY}"/></svg>`,
+qr:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="110" y="18" width="100" height="168" rx="16" fill="#111c30" stroke="${LN}"/>${Array.from({length:49},(_,k)=>{const x=k%7,y=Math.floor(k/7),on=((x*3+y*5+x*y)%4)<2||(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);return on?`<rect x="${125+x*10}" y="${40+y*10}" width="10" height="10" fill="${INK}"/>`:""}).join("")}<path d="M125 128h70" stroke="${CY}" stroke-width="3"/><path d="M128 156q10-12 20 0t20 0 20 0" stroke="${VI}" stroke-width="2.5" fill="none"/></svg>`,
+tele:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="50" y="30" width="220" height="130" rx="12" fill="#111c30" stroke="${LN}"/><circle cx="120" cy="85" r="22" fill="#2a3757"/><rect x="92" y="112" width="56" height="30" rx="14" fill="#2a3757"/><rect x="180" y="50" width="70" height="50" rx="8" fill="#1a2440"/><circle cx="215" cy="70" r="9" fill="${MU}"/><circle cx="135" cy="178" r="10" fill="#ef4444"/><circle cx="185" cy="178" r="10" fill="${CY}"/><polyline points="190,130 205,130 212,118 220,142 228,130 250,130" stroke="${CY}" stroke-width="2.5" fill="none"/></svg>`,
+ilha:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient></defs><rect width="320" height="200" fill="${BG}"/><rect x="30" y="40" width="260" height="140" rx="10" fill="#111c30" stroke="${LN}"/><rect x="90" y="18" width="140" height="34" rx="17" fill="#000" stroke="url(#gi)" stroke-width="1.5"/><circle cx="110" cy="35" r="6" fill="${CY}"/><rect x="124" y="31" width="70" height="8" rx="4" fill="${INK}" opacity=".85"/><rect x="200" y="31" width="18" height="8" rx="4" fill="${MU}"/>${[0,1,2,3].map(k=>`<rect x="50" y="${80+k*22}" width="${180-k*30}" height="8" rx="4" fill="#2a3757"/>`).join("")}</svg>`};
 
 const P=[
 {s:"hw",id:"carro",tag:"Hardware e modelagem 3D",t:"Carrinho autônomo para maquetes",d:"Carro em escala 1:44 que percorre sozinho a rua de uma maquete. O chassi foi desenhado junto com a eletrônica, a direção é por servo e o percurso é em laço, apresentado em renders sobre a própria maquete.",m:["Modelagem 3D","Render","Eletrônica embarcada","Servo"],
@@ -360,9 +316,6 @@ const pic=p=>p.g?`<button class="pic" data-id="${p.id}" aria-label="Abrir galeri
 const card=p=>`<article class="card">${pic(p)}<div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.l||p.go?`<div class="links">${(p.l||[]).map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join("")}${p.go?`<button data-go="${p.go[0]}">${esc(p.go[1])}</button>`:""}</div>`:""}<div class="chips">${p.m.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`;
 const fill=(el,s)=>{$(el).innerHTML=P.filter(p=>p.s==s).map(card).join("");[...$(el).children].forEach((c,i)=>{c.classList.add("pop","tilt");c.style.setProperty("--d",(i%3)*.08+"s")})};
 fill("hwgrid","hw");fill("appgrid","app");
-
-const SK=["Placas de circuito","Firmware","Protótipos","Modelagem 3D","Internet das coisas","Sites","Aplicativos","Bots com IA","Integrações","Automação","Robótica"];
-$("tick").innerHTML=[...SK,...SK].map(s=>`<span>${esc(s)}</span>`).join("");
 
 const mon=P.find(p=>p.id=="monitor");
 $("bthumbs").innerHTML=mon.g.map((g,i)=>`<button data-id="monitor" data-i="${i}" aria-label="Ver ${esc(g.c)}"><img src="${g.i}" alt="" loading="lazy"></button>`).join("");
@@ -417,7 +370,7 @@ const rows=()=>{$("units").innerHTML=units.map((u,i)=>`<div class="unit"><b>Apto
 $("units").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const u=units[b.dataset.i];vend.has(u)?vend.delete(u):vend.add(u);rows()});
 const finish=()=>{leds=units.map(want);busy=false;left=4;paint();rows()};
 const box=$("scene");
-const has3d=!!window.THREE;
+const has3d=window.webGLAvailable=!!window.THREE && !!document.createElement("canvas").getContext("webgl");
 const poll=()=>{if(busy)return;busy=true;$("cd").textContent="Enviando cores para os LEDs";if(has3d&&!RM)pulseStart=performance.now();else finish()};
 $("now").onclick=poll;
 setInterval(()=>{if(busy)return;left--;if(left<=0)poll();else $("cd").textContent=`Próxima consulta em ${left} s`},1000);
@@ -425,9 +378,9 @@ rows();
 if(has3d){
  const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
  const rd=new T.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(rd.domElement);
- const sc=new T.Scene();sc.background=new T.Color(0x0a1020);
+ const sc=new T.Scene();sc.background=new T.Color(0x080e1b);
  const cam=new T.PerspectiveCamera(38,1,.1,100);
- sc.add(new T.HemisphereLight(0xffffff,0x1e2942,.55));
+ sc.add(new T.HemisphereLight(0xffffff,0x213048,.55));
  const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(4,8,6);sc.add(sun);
  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o||{}));
  const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);sc.add(o);return o};
@@ -457,15 +410,17 @@ if(has3d){
  addEventListener("pointermove",e=>{if(!drag)return;th=drag[2]-(e.clientX-drag[0])*.008;ph=Math.max(.05,Math.min(1.2,drag[3]+(e.clientY-drag[1])*.006))});
  const stop=()=>{drag=null};addEventListener("pointerup",stop);addEventListener("pointercancel",stop);
  const mro=new ResizeObserver(()=>{W=box.clientWidth;Hh=box.clientHeight;if(!W||!Hh)return;rd.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()});mro.observe(box);
+ let inView=false;
+ new IntersectionObserver(([e])=>inView=e.isIntersecting).observe(box);
  const frame=now=>{requestAnimationFrame(frame);
   if(pulseStart){const t=(now-pulseStart)/1500;if(t>=1){pulseStart=0;pulse.visible=false;finish()}else{pulse.visible=true;pulse.position.copy(data.getPointAt(t))}}
-  if(box.offsetParent===null)return;
+  if(!inView)return;
   if(!drag&&!RM)th+=.0015;
   const r=W<520?9.2:7.4;cam.position.set(tgt.x+r*Math.sin(th)*Math.cos(ph),tgt.y+r*Math.sin(ph),tgt.z+r*Math.cos(th)*Math.cos(ph));cam.lookAt(tgt);
   rd.render(sc,cam);
   tags.forEach(([d,p])=>{const v=p.clone().project(cam);d.style.transform=`translate(${(v.x+1)/2*W+8}px,${(1-v.y)/2*Hh}px) translateY(-50%)`})};
  requestAnimationFrame(frame);
-}else{box.insertAdjacentHTML("afterbegin",'<p style="color:#eef1f3;padding:20px">Não foi possível carregar o 3D. O painel ao lado continua funcionando.</p>')}
+}else{box.remove();$("units").parentElement.style.gridColumn="1/-1"}
 }
 </script>
 <script>window.PCBDATA={"monitor":{"edge":[["L",90.941,124.983,90.914,85.347],["L",155.005,85.436,155.032,125.072],["A",96.704,130.746,92.629,129.058,90.941,124.983],["A",149.242,79.673,153.317,81.361,155.005,85.436],["A",90.914,85.347,92.602,81.272,96.677,79.584],["L",149.242,79.673,96.677,79.584],["A",155.032,125.072,153.344,129.147,149.269,130.835],["L",96.704,130.746,149.269,130.835]],"pads":[[148.502,100.237,2.44,1.12,270.0,0,"r"],[148.502,108.847,2.44,1.12,270.0,0,"r"],[110.402,115.35,0.8,0.95,270.0,0,"r"],[110.402,117.0,0.8,0.95,270.0,0,"r"],[124.346,90.983,1.05,0.95,270.0,0,"r"],[124.346,92.733,1.05,0.95,270.0,0,"r"],[143.167,128.447,1.2,1.4,180.0,0,"r"],[141.167,128.447,1.2,1.4,180.0,0,"r"],[125.587,116.382,0.8,0.95,180.0,0,"r"],[123.937,116.382,0.8,0.95,180.0,0,"r"],[110.052,113.85,0.8,0.95,90.0,0,"r"],[110.052,112.2,0.8,0.95,90.0,0,"r"],[136.222,91.757,1.4,1.2,180.0,0,"r"],[133.822,91.757,1.4,1.2,180.0,0,"r"],[133.822,93.657,1.4,1.2,180.0,0,"r"],[136.222,93.657,1.4,1.2,180.0,0,"r"],[142.757,103.607,0.8,0.95,180.0,0,"r"],[141.107,103.607,0.8,0.95,180.0,0,"r"],[141.217,101.167,0.9,0.95,0,0,"r"],[142.767,101.167,0.9,0.95,0,0,"r"],[138.084,120.902,0.975,0.95,180.0,0,"r"],[136.26,120.902,0.975,0.95,180.0,0,"r"],[128.527,95.737,0.9,0.95,180.0,0,"r"],[126.977,95.737,0.9,0.95,180.0,0,"r"],[146.742,90.921,0.8,0.95,270.0,0,"r"],[146.742,92.571,0.8,0.95,270.0,0,"r"],[138.805,97.527,1.175,1.45,0,0,"r"],[140.88,97.527,1.175,1.45,0,0,"r"],[118.99,113.869,1.075,0.95,90.0,0,"r"],[118.99,112.144,1.075,0.95,90.0,0,"r"],[137.412,99.662,1.55,0.3,270.0,0,"r"],[136.912,99.662,1.55,0.3,270.0,0,"r"],[136.412,99.662,1.55,0.3,270.0,0,"r"],[135.912,99.662,1.55,0.3,270.0,0,"r"],[135.412,99.662,1.55,0.3,270.0,0,"r"],[134.912,99.662,1.55,0.3,270.0,0,"r"],[134.412,99.662,1.55,0.3,270.0,0,"r"],[133.912,99.662,1.55,0.3,270.0,0,"r"],[133.412,99.662,1.55,0.3,270.0,0,"r"],[132.912,99.662,1.55,0.3,270.0,0,"r"],[132.412,99.662,1.55,0.3,270.0,0,"r"],[131.912,99.662,1.55,0.3,270.0,0,"r"],[131.412,99.662,1.55,0.3,270.0,0,"r"],[130.912,99.662,1.55,0.3,270.0,0,"r"],[130.412,99.662,1.55,0.3,270.0,0,"r"],[129.912,99.662,1.55,0.3,270.0,0,"r"],[127.987,101.587,0.3,1.55,270.0,0,"r"],[127.987,102.087,0.3,1.55,270.0,0,"r"],[127.987,102.587,0.3,1.55,270.0,0,"r"],[127.987,103.087,0.3,1.55,270.0,0,"r"],[127.987,103.587,0.3,1.55,270.0,0,"r"],[127.987,104.087,0.3,1.55,270.0,0,"r"],[127.987,104.587,0.3,1.55,270.0,0,"r"],[127.987,105.087,0.3,1.55,270.0,0,"r"],[127.987,105.587,0.3,1.55,270.0,0,"r"],[127.987,106.087,0.3,1.55,270.0,0,"r"],[127.987,106.587,0.3,1.55,270.0,0,"r"],[127.987,107.087,0.3,1.55,270.0,0,"r"],[127.987,107.587,0.3,1.55,270.0,0,"r"],[127.987,108.087,0.3,1.55,270.0,0,"r"],[127.987,108.587,0.3,1.55,270.0,0,"r"],[127.987,109.087,0.3,1.55,270.0,0,"r"],[129.912,111.012,1.55,0.3,270.0,0,"r"],[130.412,111.012,1.55,0.3,270.0,0,"r"],[130.912,111.012,1.55,0.3,270.0,0,"r"],[131.412,111.012,1.55,0.3,270.0,0,"r"],[131.912,111.012,1.55,0.3,270.0,0,"r"],[132.412,111.012,1.55,0.3,270.0,0,"r"],[132.912,111.012,1.55,0.3,270.0,0,"r"],[133.412,111.012,1.55,0.3,270.0,0,"r"],[133.912,111.012,1.55,0.3,270.0,0,"r"],[134.412,111.012,1.55,0.3,270.0,0,"r"],[134.912,111.012,1.55,0.3,270.0,0,"r"],[135.412,111.012,1.55,0.3,270.0,0,"r"],[135.912,111.012,1.55,0.3,270.0,0,"r"],[136.412,111.012,1.55,0.3,270.0,0,"r"],[136.912,111.012,1.55,0.3,270.0,0,"r"],[137.412,111.012,1.55,0.3,270.0,0,"r"],[139.337,109.087,0.3,1.55,270.0,0,"r"],[139.337,108.587,0.3,1.55,270.0,0,"r"],[139.337,108.087,0.3,1.55,270.0,0,"r"],[139.337,107.587,0.3,1.55,270.0,0,"r"],[139.337,107.087,0.3,1.55,270.0,0,"r"],[139.337,106.587,0.3,1.55,270.0,0,"r"],[139.337,106.087,0.3,1.55,270.0,0,"r"],[139.337,105.587,0.3,1.55,270.0,0,"r"],[139.337,105.087,0.3,1.55,270.0,0,"r"],[139.337,104.587,0.3,1.55,270.0,0,"r"],[139.337,104.087,0.3,1.55,270.0,0,"r"],[139.337,103.587,0.3,1.55,270.0,0,"r"],[139.337,103.087,0.3,1.55,270.0,0,"r"],[139.337,102.587,0.3,1.55,270.0,0,"r"],[139.337,102.087,0.3,1.55,270.0,0,"r"],[139.337,101.587,0.3,1.55,270.0,0,"r"],[134.327,95.577,0.9,0.95,180.0,0,"r"],[132.777,95.577,0.9,0.95,180.0,0,"r"],[139.63,115.24,1.25,2.65,270.0,0,"r"],[139.63,118.04,1.25,2.65,270.0,0,"r"],[138.662,124.627,1.15,1.8,180.0,2,"c"],[138.512,128.427,1.45,2.0,180.0,2,"c"],[137.287,127.377,0.8,0.8,180.0,2,"c"],[132.287,127.377,0.8,0.8,180.0,2,"c"],[131.062,128.427,1.45,2.0,180.0,2,"c"],[130.912,124.627,1.15,1.8,180.0,2,"c"],[136.087,128.477,0.45,1.3,180.0,0,"r"],[135.437,128.477,0.45,1.3,180.0,0,"r"],[134.787,128.477,0.45,1.3,180.0,0,"r"],[134.137,128.477,0.45,1.3,180.0,0,"r"],[133.487,128.477,0.45,1.3,180.0,0,"r"],[109.707,108.315,0.8,0.95,180.0,0,"r"],[108.057,108.315,0.8,0.95,180.0,0,"r"],[114.965,103.012,0.875,0.95,0,0,"r"],[116.539,103.012,0.875,0.95,0,0,"r"],[121.308,91.704,2.2,1.6,270.0,0,"r"],[121.308,94.704,2.2,1.6,270.0,0,"r"],[115.137,115.166,1.219,0.381,90.0,0,"r"],[115.787,115.166,1.219,0.381,90.0,0,"r"],[116.437,115.166,1.219,0.381,90.0,0,"r"],[117.087,115.166,1.219,0.381,90.0,0,"r"],[117.087,110.924,1.219,0.381,90.0,0,"r"],[116.437,110.924,1.219,0.381,90.0,0,"r"],[115.787,110.924,1.219,0.381,90.0,0,"r"],[115.137,110.924,1.219,0.381,90.0,0,"r"],[125.652,102.097,0.9,0.95,180.0,0,"r"],[124.102,102.097,0.9,0.95,180.0,0,"r"],[146.762,87.551,0.8,0.95,270.0,0,"r"],[146.762,89.201,0.8,0.95,270.0,0,"r"],[114.042,127.442,1.7,1.7,0,2,"r"],[121.844,98.937,0.8,0.8,0,2,"c"],[120.144,98.937,0.9,1.7,0,0,"r"],[123.544,98.937,0.9,1.7,0,0,"r"],[114.619,104.64,1.257,0.508,0,0,"r"],[114.619,105.91,1.257,0.508,0,0,"r"],[114.619,107.18,1.257,0.508,0,0,"r"],[114.619,108.45,1.257,0.508,0,0,"r"],[119.865,108.45,1.257,0.508,0,0,"r"],[119.865,107.18,1.257,0.508,0,0,"r"],[119.865,105.91,1.257,0.508,0,0,"r"],[119.865,104.64,1.257,0.508,0,0,"r"],[121.308,87.06,2.2,1.6,90.0,0,"r"],[121.308,84.06,2.2,1.6,90.0,0,"r"],[105.182,106.29,0.9,0.95,270.0,0,"r"],[105.182,107.84,0.9,0.95,270.0,0,"r"],[130.072,97.572,0.9,0.95,180.0,0,"r"],[128.522,97.572,0.9,0.95,180.0,0,"r"],[136.017,95.597,0.9,0.95,0,0,"r"],[137.567,95.597,0.9,0.95,0,0,"r"],[108.717,106.155,0.9,0.95,180.0,0,"r"],[107.167,106.155,0.9,0.95,180.0,0,"r"],[116.669,92.672,4.6,1.1,180.0,0,"r"],[116.669,90.132,4.6,1.1,180.0,0,"r"],[109.944,92.907,4.55,5.25,180.0,0,"r"],[109.944,87.357,4.55,5.25,180.0,0,"r"],[107.519,90.132,9.4,10.8,180.0,0,"r"],[105.094,92.907,4.55,5.25,180.0,0,"r"],[105.094,87.357,4.55,5.25,180.0,0,"r"],[116.669,87.592,4.6,1.1,180.0,0,"r"],[125.062,107.647,0.9,0.95,180.0,0,"r"],[123.512,107.647,0.9,0.95,180.0,0,"r"],[123.282,118.547,0.9,0.95,270.0,0,"r"],[123.282,120.097,0.9,0.95,270.0,0,"r"],[130.132,93.665,0.875,1.2,270.0,0,"r"],[130.132,95.79,0.875,1.2,270.0,0,"r"],[107.792,127.402,1.7,1.7,90.0,2,"r"],[124.356,88.608,1.05,0.95,90.0,0,"r"],[124.356,86.858,1.05,0.95,90.0,0,"r"],[107.377,115.865,0.8,0.95,180.0,0,"r"],[105.727,115.865,0.8,0.95,180.0,0,"r"],[140.047,99.317,0.9,0.95,0,0,"r"],[141.597,99.317,0.9,0.95,0,0,"r"],[111.017,109.845,0.8,0.95,0,0,"r"],[112.667,109.845,0.8,0.95,0,0,"r"],[143.192,105.492,1.05,0.95,270.0,0,"r"],[143.192,107.242,1.05,0.95,270.0,0,"r"],[128.547,93.697,0.9,0.95,180.0,0,"r"],[126.997,93.697,0.9,0.95,180.0,0,"r"],[112.182,104.25,0.8,0.95,90.0,0,"r"],[112.182,102.6,0.8,0.95,90.0,0,"r"],[127.647,116.312,0.8,0.95,0,0,"r"],[129.297,116.312,0.8,0.95,0,0,"r"],[144.168,115.786,2.35,0.85,90.0,0,"r"],[146.168,113.436,2.35,0.85,90.0,0,"r"],[148.168,115.786,2.35,0.85,90.0,0,"r"],[150.168,113.436,2.35,0.85,90.0,0,"r"],[125.452,96.859,1.05,0.95,270.0,0,"r"],[125.452,98.609,1.05,0.95,270.0,0,"r"],[110.282,119.03,0.8,0.95,270.0,0,"r"],[110.282,120.68,0.8,0.95,270.0,0,"r"],[113.24,112.222,0.8,0.95,270.0,0,"r"],[113.24,113.872,0.8,0.95,270.0,0,"r"],[128.092,118.14,1.4,1.2,180.0,0,"r"],[125.552,118.14,1.4,1.2,180.0,0,"r"],[125.552,120.34,1.4,1.2,180.0,0,"r"],[128.092,120.34,1.4,1.2,180.0,0,"r"],[134.09,119.32,1.2,1.4,180.0,0,"r"],[132.09,119.32,1.2,1.4,180.0,0,"r"],[138.682,111.482,0.9,0.95,270.0,0,"r"],[138.682,113.032,0.9,0.95,270.0,0,"r"],[107.935,113.67,1.257,0.508,180.0,0,"r"],[107.935,112.4,1.257,0.508,180.0,0,"r"],[107.935,111.13,1.257,0.508,180.0,0,"r"],[107.935,109.86,1.257,0.508,180.0,0,"r"],[102.689,109.86,1.257,0.508,180.0,0,"r"],[102.689,111.13,1.257,0.508,180.0,0,"r"],[102.689,112.4,1.257,0.508,180.0,0,"r"],[102.689,113.67,1.257,0.508,180.0,0,"r"],[112.147,117.84,1.257,0.508,0,0,"r"],[112.147,119.11,1.257,0.508,0,0,"r"],[112.147,120.38,1.257,0.508,0,0,"r"],[112.147,121.65,1.257,0.508,0,0,"r"],[117.392,121.65,1.257,0.508,0,0,"r"],[117.392,120.38,1.257,0.508,0,0,"r"],[117.392,119.11,1.257,0.508,0,0,"r"],[117.392,117.84,1.257,0.508,0,0,"r"],[148.232,88.316,0.711,0.305,0,0,"r"],[148.232,89.116,0.711,0.305,0,0,"r"],[148.232,89.916,0.711,0.305,0,0,"r"],[148.232,90.716,0.711,0.305,0,0,"r"],[148.232,91.516,0.711,0.305,0,0,"r"],[148.232,92.316,0.711,0.305,0,0,"r"],[148.232,93.116,0.711,0.305,0,0,"r"],[150.823,93.116,0.711,0.305,0,0,"r"],[150.823,92.316,0.711,0.305,0,0,"r"],[150.823,91.516,0.711,0.305,0,0,"r"],[150.823,90.716,0.711,0.305,0,0,"r"],[150.823,89.916,0.711,0.305,0,0,"r"],[150.823,89.116,0.711,0.305,0,0,"r"],[150.823,88.316,0.711,0.305,0,0,"r"],[141.897,120.747,1.35,2.65,270.0,0,"r"],[141.897,125.247,1.35,2.65,270.0,0,"r"],[122.952,113.89,0.8,0.95,90.0,0,"r"],[122.952,112.24,0.8,0.95,90.0,0,"r"],[127.477,100.182,0.9,0.95,180.0,0,"r"],[125.927,100.182,0.9,0.95,180.0,0,"r"],[150.842,83.532,3.2,3.2,270.0,2,"c"],[95.232,125.652,3.2,3.2,180.0,2,"c"],[150.562,126.762,3.2,3.2,180.0,2,"c"],[95.402,84.642,3.2,3.2,180.0,2,"c"],[96.138,117.482,1.9,1.0,0,1,"r"],[92.838,114.942,1.9,1.0,0,1,"r"],[96.138,112.402,1.9,1.0,0,1,"r"],[92.838,109.862,1.9,1.0,0,1,"r"],[96.138,107.322,1.9,1.0,0,1,"r"],[92.838,104.782,1.9,1.0,0,1,"r"],[96.138,102.242,1.9,1.0,0,1,"r"],[92.838,99.702,1.9,1.0,0,1,"r"],[96.138,97.162,1.9,1.0,0,1,"r"]],"bodies":[{"ref":"SW2","lib":"SW_DIP_SPSTx01_Slide_9.78x4.72mm_W8.61mm_P2.54mm","side":0,"x":148.502,"y":104.542,"w":9.78,"h":4.72,"rot":-90.0},{"ref":"R2","lib":"R_0603_1608Metric","side":0,"x":110.402,"y":116.175,"w":1.6,"h":0.825,"rot":-90.0},{"ref":"FB2","lib":"L_0603_1608Metric_Pad1.05x0.95mm_HandSolder","side":0,"x":124.346,"y":91.858,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"R10","lib":"R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","side":0,"x":142.167,"y":128.447,"w":2.0,"h":1.25,"rot":180.0},{"ref":"R14","lib":"R_0603_1608Metric","side":0,"x":124.762,"y":116.382,"w":1.6,"h":0.825,"rot":180.0},{"ref":"R7","lib":"R_0603_1608Metric","side":0,"x":110.052,"y":113.025,"w":1.6,"h":0.825,"rot":90.0},{"ref":"Y1","lib":"Crystal_SMD_SeikoEpson_FA238V-4Pin_3.2x2.5mm","side":0,"x":135.022,"y":92.707,"w":3.2,"h":2.5,"rot":180.0},{"ref":"R1","lib":"R_0603_1608Metric","side":0,"x":141.932,"y":103.607,"w":1.6,"h":0.825,"rot":180.0},{"ref":"C7","lib":"C_0603_1608Metric","side":0,"x":141.992,"y":101.167,"w":1.6,"h":0.8,"rot":0},{"ref":"R15","lib":"R_0603_1608Metric_Pad0.98x0.95mm_HandSolder","side":0,"x":137.172,"y":120.902,"w":1.6,"h":0.825,"rot":180.0},{"ref":"C3","lib":"C_0603_1608Metric","side":0,"x":127.752,"y":95.737,"w":1.6,"h":0.8,"rot":180.0},{"ref":"R12","lib":"R_0603_1608Metric","side":0,"x":146.742,"y":91.746,"w":1.6,"h":0.825,"rot":-90.0},{"ref":"C5","lib":"C_0805_2012Metric_Pad1.18x1.45mm_HandSolder","side":0,"x":139.842,"y":97.527,"w":2.0,"h":1.25,"rot":0},{"ref":"C15","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":118.99,"y":113.007,"w":1.6,"h":0.8,"rot":90.0},{"ref":"U1","lib":"LQFP-64_10x10mm_P0.5mm","side":0,"x":133.662,"y":105.337,"w":10.0,"h":10.0,"rot":-90.0},{"ref":"C14","lib":"C_0603_1608Metric","side":0,"x":133.552,"y":95.577,"w":1.6,"h":0.8,"rot":180.0},{"ref":"D5","lib":"LED_1210_3225Metric","side":0,"x":139.63,"y":116.64,"w":3.2,"h":2.5,"rot":-90.0},{"ref":"J2","lib":"USB_Micro-B_Wuerth_629105150521","side":0,"x":134.787,"y":125.877,"w":8.0,"h":7.3,"rot":180.0},{"ref":"R6","lib":"R_0603_1608Metric","side":0,"x":108.882,"y":108.315,"w":1.6,"h":0.825,"rot":180.0},{"ref":"D3","lib":"D_0603_1608Metric","side":0,"x":115.752,"y":103.012,"w":1.6,"h":0.8,"rot":0},{"ref":"C1","lib":"CP_Elec_3x5.3","side":0,"x":121.308,"y":93.204,"w":3.3,"h":3.3,"rot":-90.0},{"ref":"U5","lib":"RM_8_ADI-L","side":0,"x":116.112,"y":113.045,"w":5.156,"h":3.2,"rot":90.0},{"ref":"C8","lib":"C_0603_1608Metric","side":0,"x":124.877,"y":102.097,"w":1.6,"h":0.8,"rot":180.0},{"ref":"R11","lib":"R_0603_1608Metric","side":0,"x":146.762,"y":88.376,"w":1.6,"h":0.825,"rot":-90.0},{"ref":"J4","lib":"PinHeader_1x01_P2.54mm_Vertical","side":0,"x":114.042,"y":127.442,"w":2.54,"h":2.54,"rot":0},{"ref":"SW1","lib":"SW_SPST_B3U-1000P-B","side":0,"x":121.844,"y":98.937,"w":3.0,"h":2.5,"rot":0},{"ref":"U8","lib":"D8-L","side":0,"x":117.242,"y":106.545,"w":6.198,"h":5.004,"rot":0},{"ref":"C2","lib":"CP_Elec_3x5.3","side":0,"x":121.308,"y":85.56,"w":3.3,"h":3.3,"rot":90.0},{"ref":"C16","lib":"C_0603_1608Metric","side":0,"x":105.182,"y":107.065,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"C4","lib":"C_0603_1608Metric","side":0,"x":129.297,"y":97.572,"w":1.6,"h":0.8,"rot":180.0},{"ref":"C13","lib":"C_0603_1608Metric","side":0,"x":136.792,"y":95.597,"w":1.6,"h":0.8,"rot":0},{"ref":"C17","lib":"C_0603_1608Metric","side":0,"x":107.942,"y":106.155,"w":1.6,"h":0.8,"rot":180.0},{"ref":"U2","lib":"TO-263-3_TabPin2","side":0,"x":110.869,"y":90.132,"w":14.95,"h":10.0,"rot":180.0},{"ref":"C9","lib":"C_0603_1608Metric","side":0,"x":124.287,"y":107.647,"w":1.6,"h":0.8,"rot":180.0},{"ref":"C18","lib":"C_0603_1608Metric","side":0,"x":123.282,"y":119.322,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"FB3","lib":"L_0805_2012Metric","side":0,"x":130.132,"y":94.727,"w":2.0,"h":0.9,"rot":-90.0},{"ref":"J3","lib":"PinHeader_1x01_P2.54mm_Vertical","side":0,"x":107.792,"y":127.402,"w":2.54,"h":2.54,"rot":90.0},{"ref":"FB1","lib":"L_0603_1608Metric_Pad1.05x0.95mm_HandSolder","side":0,"x":124.356,"y":87.733,"w":1.6,"h":0.8,"rot":90.0},{"ref":"R5","lib":"R_0603_1608Metric","side":0,"x":106.552,"y":115.865,"w":1.6,"h":0.825,"rot":180.0},{"ref":"C6","lib":"C_0603_1608Metric","side":0,"x":140.822,"y":99.317,"w":1.6,"h":0.8,"rot":0},{"ref":"R8","lib":"R_0603_1608Metric","side":0,"x":111.842,"y":109.845,"w":1.6,"h":0.825,"rot":0},{"ref":"D2","lib":"D_0603_1608Metric_Pad1.05x0.95mm_HandSolder","side":0,"x":143.192,"y":106.367,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"C11","lib":"C_0603_1608Metric","side":0,"x":127.772,"y":93.697,"w":1.6,"h":0.8,"rot":180.0},{"ref":"R9","lib":"R_0603_1608Metric","side":0,"x":112.182,"y":103.425,"w":1.6,"h":0.825,"rot":90.0},{"ref":"R13","lib":"R_0603_1608Metric","side":0,"x":128.472,"y":116.312,"w":1.6,"h":0.825,"rot":0},{"ref":"J1","lib":"PinHeader_1x04_P2.00mm_Vertical_SMD_Pin1Left","side":0,"x":147.168,"y":114.611,"w":4.2,"h":8.0,"rot":90.0},{"ref":"D1","lib":"D_0603_1608Metric_Pad1.05x0.95mm_HandSolder","side":0,"x":125.452,"y":97.734,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"R3","lib":"R_0603_1608Metric","side":0,"x":110.282,"y":119.855,"w":1.6,"h":0.825,"rot":-90.0},{"ref":"R4","lib":"R_0603_1608Metric","side":0,"x":113.24,"y":113.047,"w":1.6,"h":0.825,"rot":-90.0},{"ref":"U3","lib":"Oscillator_SMD_TXC_7C-4Pin_5.0x3.2mm","side":0,"x":126.822,"y":119.24,"w":5.0,"h":3.2,"rot":180.0},{"ref":"R16","lib":"R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","side":0,"x":133.09,"y":119.32,"w":2.0,"h":1.25,"rot":180.0},{"ref":"C10","lib":"C_0603_1608Metric","side":0,"x":138.682,"y":112.257,"w":1.6,"h":0.8,"rot":-90.0},{"ref":"U7","lib":"D8-L","side":0,"x":105.312,"y":111.765,"w":6.198,"h":5.004,"rot":180.0},{"ref":"U6","lib":"D8-L","side":0,"x":114.769,"y":119.745,"w":6.198,"h":5.004,"rot":0},{"ref":"U4","lib":"21-0880B_MXM-L","side":0,"x":149.527,"y":90.716,"w":2.896,"h":5.69,"rot":0},{"ref":"D4","lib":"LED_2010_5025Metric","side":0,"x":141.897,"y":122.997,"w":5.0,"h":2.5,"rot":-90.0},{"ref":"Rg1","lib":"R_0603_1608Metric","side":0,"x":122.952,"y":113.065,"w":1.6,"h":0.825,"rot":90.0},{"ref":"C12","lib":"C_0603_1608Metric","side":0,"x":126.702,"y":100.182,"w":1.6,"h":0.8,"rot":180.0},{"ref":"H2","lib":"MountingHole_3.2mm_M3","side":1,"x":150.842,"y":83.532,"w":3.2,"h":3.2,"rot":-90.0},{"ref":"H6","lib":"MountingHole_3.2mm_M3","side":1,"x":95.232,"y":125.652,"w":3.2,"h":3.2,"rot":180.0},{"ref":"H4","lib":"MountingHole_3.2mm_M3","side":1,"x":150.562,"y":126.762,"w":3.2,"h":3.2,"rot":180.0},{"ref":"H1","lib":"MountingHole_3.2mm_M3","side":1,"x":95.402,"y":84.642,"w":3.2,"h":3.2,"rot":180.0},{"ref":"J5","lib":"PinSocket_1x09_P2.54mm_Vertical_SMD_Pin1Right","side":1,"x":94.488,"y":107.322,"w":4.54,"h":23.06,"rot":0}],"tracks":[[121.025,117.84,117.395,117.84,0.5,0],[123.525,120.34,123.282,120.097,0.5,0],[123.282,120.097,121.025,117.84,0.5,0],[139.987,129.627,137.237,129.627,0.5,0],[142.317,129.597,141.167,128.447,0.5,0],[121.054,105.317,121.054,109.69,0.5,0],[117.395,117.84,116.044,117.84,0.5,0],[121.054,109.69,120.546,110.198,0.5,0],[126.184,125.132,130.679,129.627,0.5,0],[136.112,128.502,136.112,128.477,0.5,0],[145.754,128.827,144.984,129.597,0.5,0],[119.865,104.64,120.377,104.64,0.5,0],[120.546,110.198,120.038,110.198,0.5,0],[120.377,104.64,121.054,105.317,0.5,0],[141.167,128.447,139.987,129.627,0.5,0],[126.184,120.972,126.184,125.132,0.5,0],[116.044,117.84,116.022,117.862,0.25,0],[125.552,120.34,123.525,120.34,0.5,0],[130.679,129.627,137.237,129.627,0.5,0],[144.984,129.597,142.317,129.597,0.5,0],[125.552,120.34,126.184,120.972,0.5,0],[137.237,129.627,136.112,128.502,0.5,0],[150.757,86.217,153.454,88.914,0.5,1],[115.962,112.009,115.962,113.004,0.3,1],[109.841,115.35,107.373,117.818,0.3,1],[115.787,110.924,115.787,111.834,0.3,1],[116.669,87.592,118.006,87.592,0.5,1],[115.787,109.874,115.787,110.924,0.5,1],[102.689,115.201,105.306,117.818,0.5,1],[152.225,90.716,150.823,90.716,0.5,1],[119.381,109.522,116.154,109.522,0.5,1],[114.214,116.054,116.022,117.862,0.5,1],[110.402,115.35,109.841,115.35,0.3,1],[114.214,116.054,114.214,115.804,0.5,1],[115.962,113.004,113.688,115.278,0.3,1],[105.306,117.818,107.373,117.818,0.5,1],[114.214,115.804,113.688,115.278,0.5,1],[116.154,109.522,115.811,109.864,0.5,1],[127.366,91.704,132.853,86.217,0.5,1],[115.787,111.834,115.962,112.009,0.3,1],[115.811,109.864,115.797,109.864,0.5,1],[152.225,116.111,152.225,90.716,0.5,1],[115.797,109.864,115.787,109.874,0.5,1],[115.787,110.924,115.787,111.626,0.3,1],[153.454,89.487,152.225,90.716,0.5,1],[113.688,115.278,110.474,115.278,0.3,1],[120.029,110.17,119.381,109.522,0.5,1],[145.754,128.827,145.754,122.582,0.5,1],[132.853,86.217,150.757,86.217,0.5,1],[145.754,122.582,152.225,116.111,0.5,1],[121.308,91.704,127.366,91.704,0.5,1],[153.454,88.914,153.454,89.487,0.5,1],[118.006,87.592,121.308,90.894,0.7,1],[102.689,113.67,102.689,115.201,0.5,1],[121.308,90.894,121.308,91.704,0.5,1],[110.474,115.278,110.402,115.35,0.3,1],[124.346,90.983,124.346,88.618,0.3,0],[121.308,87.084,121.308,87.06,0.25,0],[116.669,90.132,118.26,90.132,0.25,0],[107.519,90.482,109.944,92.907,0.25,0],[107.519,90.132,107.519,90.482,0.25,0],[118.26,90.132,121.308,87.084,0.25,0],[109.944,92.907,112.719,90.132,0.25,0],[121.308,87.06,122.808,87.06,0.25,0],[122.808,87.06,124.356,88.608,0.25,0],[116.669,90.132,112.719,90.132,0.25,0],[112.719,90.132,109.944,87.357,0.25,0],[124.346,88.618,124.356,88.608,0.3,0],[131.412,98.552,130.517,97.657,0.5,0],[128.527,95.737,130.079,95.737,0.5,0],[136.131,104.757,136.186,104.812,0.3,0],[131.412,103.095,131.412,101.399,0.5,0],[127.537,96.727,126.595,96.727,0.5,0],[126.595,96.727,124.346,94.478,0.5,0],[131.412,99.662,131.412,101.395,0.3,0],[130.517,97.657,129.947,97.657,0.5,0],[131.412,101.395,131.414,101.397,0.3,0],[131.412,103.095,133.074,104.757,0.5,0],[130.079,95.737,130.132,95.79,0.5,0],[129.947,97.657,130.072,97.532,0.5,0],[137.802,104.812,136.186,104.812,0.5,0],[130.072,97.532,130.072,96.1,0.5,0],[128.527,95.737,127.537,96.727,0.5,0],[133.074,104.757,136.131,104.757,0.5,0],[124.346,94.478,124.346,92.733,0.5,0],[129.947,95.975,130.132,95.79,0.3,0],[130.072,96.1,129.947,95.975,0.5,0],[131.412,99.662,131.412,98.552,0.3,0],[131.412,101.399,131.414,101.397,0.5,0],[138.952,104.812,140.66,106.52,0.3,1],[140.66,106.52,140.66,111.163,0.3,1],[144.168,114.418,144.168,115.786,0.3,1],[137.802,104.812,138.952,104.812,0.3,1],[140.66,111.163,142.997,113.5,0.3,1],[143.25,113.5,144.168,114.418,0.3,1],[142.997,113.5,143.25,113.5,0.3,1],[145.584,91.413,145.584,90.379,0.5,0],[136.834,113.307,138.659,111.482,0.5,0],[127.622,92.772,128.547,93.697,0.5,0],[141.217,100.172,141.217,101.167,0.5,0],[137.412,111.012,138.212,111.012,0.5,0],[141.217,101.167,139.757,101.167,0.5,0],[138.212,111.012,138.682,111.482,0.5,0],[126.672,108.752,126.672,110.402,0.5,0],[125.88,88.382,124.356,86.858,0.5,0],[124.715,101.192,125.62,102.097,0.5,0],[130.613,119.32,132.09,119.32,0.5,0],[126.484,92.78,126.492,92.772,0.5,0],[143.891,95.997,140.334,95.997,0.5,0],[123.937,116.382,124.334,116.779,0.5,0],[140.047,99.317,139.702,99.662,0.5,0],[121.804,101.192,124.715,101.192,0.5,0],[131.849,89.201,146.762,89.201,0.5,0],[129.862,118.57,129.862,116.877,0.5,0],[131.027,114.582,131.047,114.562,0.5,0],[126.197,102.642,125.652,102.097,0.5,0],[124.334,116.779,124.334,118.767,0.5,0],[125.62,102.097,125.652,102.097,0.3,0],[126.717,102.587,126.662,102.642,0.25,0],[138.659,111.482,138.682,111.482,0.5,0],[129.242,119.189,129.862,118.57,0.5,0],[129.862,116.877,129.297,116.312,0.5,0],[126.872,110.202,127.987,109.087,0.5,0],[136.834,114.597,136.824,114.607,0.5,0],[125.567,107.647,126.672,108.752,0.5,0],[130.1,93.697,130.132,93.665,0.5,0],[125.88,92.78,125.88,88.382,0.5,0],[139.702,99.662,137.512,99.662,0.5,0],[124.782,107.362,124.782,104.522,0.5,0],[123.937,112.013,125.548,110.402,0.5,0],[146.742,93.146,143.891,95.997,0.5,0],[126.662,102.642,126.197,102.642,0.5,0],[138.804,97.527,138.804,98.075,0.5,0],[129.297,116.312,131.027,114.582,0.5,0],[125.88,92.78,126.484,92.78,0.5,0],[128.547,93.697,130.1,93.697,0.5,0],[136.834,114.597,136.834,113.307,0.5,0],[130.132,93.665,130.132,90.918,0.5,0],[140.047,99.317,140.362,99.317,0.5,0],[139.757,101.167,139.337,101.587,0.5,0],[140.334,95.997,138.804,97.527,0.5,0],[124.757,119.189,129.242,119.189,0.5,0],[126.492,92.772,127.622,92.772,0.5,0],[131.047,114.562,133.932,114.562,0.5,0],[145.584,90.379,146.762,89.201,0.5,0],[125.548,110.402,126.672,110.402,0.5,0],[124.334,118.767,124.757,119.189,0.5,0],[138.804,98.075,140.047,99.317,0.5,0],[136.824,114.607,136.824,119.642,0.5,0],[130.132,90.918,131.849,89.201,0.5,0],[127.987,102.587,126.717,102.587,0.5,0],[140.362,99.317,141.217,100.172,0.5,0],[146.742,92.571,145.584,91.413,0.5,0],[126.672,110.402,126.872,110.202,0.5,0],[125.062,107.647,125.567,107.647,0.5,0],[129.862,118.57,130.613,119.32,0.5,0],[123.937,116.382,123.937,112.013,0.5,0],[146.742,92.571,146.742,93.146,0.5,0],[136.824,119.642,138.084,120.902,0.5,0],[124.782,104.522,126.662,102.642,0.5,0],[118.014,99.107,120.099,101.192,0.5,1],[119.037,96.254,118.014,97.277,0.5,1],[136.809,114.572,133.912,114.572,0.5,1],[136.834,114.597,136.809,114.572,0.5,1],[120.099,101.192,121.804,101.192,0.5,1],[125.88,92.78,125.88,93.754,0.5,1],[118.014,97.277,118.014,99.107,0.5,1],[125.88,93.754,123.38,96.254,0.5,1],[123.38,96.254,119.037,96.254,0.5,1],[134.412,99.662,134.412,98.786,0.3,0],[133.618,97.992,132.172,97.992,0.3,0],[134.412,98.786,133.618,97.992,0.3,0],[127.477,98.885,127.075,98.482,0.25,1],[123.802,96.859,125.452,96.859,0.3,1],[127.477,100.182,127.477,98.885,0.25,1],[132.212,98.022,131.752,98.482,0.3,1],[127.075,98.482,125.452,96.859,0.3,1],[123.672,99.047,123.672,96.989,0.3,1],[131.752,98.482,127.075,98.482,0.3,1],[123.672,96.989,123.802,96.859,0.3,1],[135.412,99.662,135.412,98.437,0.3,0],[135.074,94.654,135.074,92.905,0.3,0],[135.074,92.905,136.222,91.757,0.3,0],[136.017,97.832,136.017,95.597,0.3,0],[135.412,98.437,136.017,97.832,0.3,0],[136.017,95.597,135.074,94.654,0.3,0],[134.327,95.202,133.812,94.687,0.3,0],[134.272,95.632,134.327,95.577,0.3,0],[134.327,95.577,134.327,95.202,0.3,0],[134.912,99.662,134.912,98.447,0.3,0],[133.812,94.687,133.812,93.667,0.3,0],[133.812,93.667,133.822,93.657,0.3,0],[134.272,97.807,134.272,95.632,0.3,0],[134.912,98.447,134.272,97.807,0.3,0],[143.192,105.492,143.192,104.042,0.3,0],[144.152,105.492,143.192,105.492,0.3,0],[148.502,108.847,147.507,108.847,0.3,0],[143.192,104.042,142.757,103.607,0.3,0],[147.507,108.847,144.152,105.492,0.3,0],[144.044,109.887,137.161,109.887,0.25,0],[136.754,109.887,136.412,110.229,0.3,0],[146.168,113.436,146.168,112.011,0.25,0],[136.412,110.229,136.412,111.012,0.3,0],[137.161,109.887,136.754,109.887,0.3,0],[146.168,112.011,144.044,109.887,0.25,0],[146.668,117.286,143.418,117.286,0.25,1],[148.168,115.786,146.668,117.286,0.25,1],[142.404,113.614,142.39,113.6,0.25,1],[142.404,116.272,142.404,113.614,0.25,1],[143.418,117.286,142.404,116.272,0.25,1],[142.39,113.6,139.337,110.547,0.3,1],[139.337,110.547,139.337,109.087,0.3,1],[142.39,113.6,142.392,113.602,0.3,1],[134.912,128.352,134.787,128.477,0.2,0],[135.412,112.175,135.437,112.2,0.2,0],[135.437,112.2,135.437,127.016,0.2,0],[134.912,127.541,134.912,128.352,0.2,0],[135.412,111.012,135.412,112.175,0.2,0],[135.437,127.016,134.912,127.541,0.2,0],[135.887,127.202,135.562,127.527,0.2,0],[135.437,128.463,135.437,128.477,0.2,0],[135.912,112.175,135.887,112.2,0.2,0],[135.887,120.902,135.887,127.202,0.2,0],[135.562,128.338,135.437,128.463,0.2,0],[136.26,120.902,135.887,120.902,0.3,0],[135.562,127.527,135.562,128.338,0.2,0],[135.887,112.2,135.887,120.902,0.2,0],[135.912,111.012,135.912,112.175,0.2,0],[139.337,103.587,141.087,103.587,0.3,0],[141.087,103.587,141.107,103.607,0.3,0],[143.167,128.447,143.167,126.517,0.25,0],[143.167,126.517,141.897,125.247,0.25,0],[104.432,117.482,95.592,117.482,0.25,0],[109.64,122.73,109.64,122.69,0.25,0],[126.25,113.743,126.917,114.41,0.25,0],[109.64,122.69,104.432,117.482,0.25,0],[125.623,113.743,126.25,113.743,0.25,0],[126.917,114.41,128.23,114.41,0.25,0],[128.23,114.41,129.855,114.41,0.25,1],[119.634,122.428,119.634,119.731,0.25,1],[110.61,123.7,118.362,123.7,0.25,1],[118.362,123.7,119.634,122.428,0.25,1],[129.855,114.41,132.412,111.853,0.25,1],[109.64,122.73,110.61,123.7,0.25,1],[132.412,111.853,132.412,111.012,0.25,1],[119.634,119.731,125.623,113.743,0.25,1],[127.158,112.268,128.292,113.402,0.25,0],[116.31,125.42,116.19,125.54,0.25,0],[125.222,112.268,127.158,112.268,0.25,0],[118.872,121.92,116.31,124.482,0.25,0],[116.31,124.482,116.31,125.42,0.25,0],[106.774,125.57,96.146,114.942,0.25,1],[118.872,121.92,118.872,119.38,0.25,1],[131.412,111.012,131.412,111.952,0.25,1],[124.46,113.03,125.222,112.268,0.25,1],[116.16,125.57,106.774,125.57,0.25,1],[96.146,114.942,92.292,114.942,0.25,1],[131.412,111.952,129.962,113.402,0.25,1],[116.19,125.54,116.16,125.57,0.25,1],[124.46,113.792,124.46,113.03,0.25,1],[129.962,113.402,128.292,113.402,0.25,1],[118.872,119.38,124.46,113.792,0.25,1],[131.132,116.812,132.262,115.682,0.25,0],[130.912,111.012,130.912,112.692,0.25,0],[131.132,117.782,131.132,116.812,0.25,0],[130.912,112.692,131.852,113.632,0.25,0],[132.232,115.652,132.232,113.972,0.25,1],[120.306,124.72,107.702,124.72,0.25,1],[129.869,119.064,125.962,119.064,0.25,1],[125.962,119.064,120.306,124.72,0.25,1],[96.138,113.156,96.138,112.402,0.25,1],[131.172,117.762,129.869,119.064,0.25,1],[107.702,124.72,96.138,113.156,0.25,1],[132.232,113.972,131.892,113.632,0.25,1],[128.278,112.112,130.153,112.112,0.25,1],[120.22,124.17,124.527,119.863,0.25,1],[97.413,111.863,109.72,124.17,0.25,1],[92.292,109.862,95.698,109.862,0.25,1],[130.412,111.853,130.412,111.012,0.25,1],[124.527,115.863,128.278,112.112,0.25,1],[95.698,109.862,97.413,111.577,0.25,1],[97.413,111.577,97.413,111.863,0.25,1],[130.153,112.112,130.412,111.853,0.25,1],[109.72,124.17,120.22,124.17,0.25,1],[124.527,119.863,124.527,115.863,0.25,1],[129.112,107.836,128.863,107.587,0.3,0],[129.112,114.847,129.112,107.836,0.3,0],[128.092,116.757,127.647,116.312,0.3,0],[128.863,107.587,127.987,107.587,0.3,0],[127.647,116.312,129.112,114.847,0.3,0],[128.092,118.139,128.092,116.757,0.3,0],[125.624,111.012,129.912,111.012,0.25,1],[95.592,107.322,96.704,106.21,0.25,1],[120.822,106.21,125.624,111.012,0.25,1],[96.704,106.21,120.822,106.21,0.25,1],[126.644,105.287,93.854,105.287,0.25,1],[93.854,105.287,93.349,104.782,0.25,1],[127.987,104.587,127.344,104.587,0.25,1],[127.344,104.587,126.644,105.287,0.25,1],[117.874,102.187,119.774,104.087,0.3,1],[119.774,104.087,119.835,104.087,0.25,1],[119.835,104.087,127.987,104.087,0.25,1],[96.193,102.187,117.874,102.187,0.3,1],[96.138,102.242,96.193,102.187,0.3,1],[119.774,104.087,119.835,104.087,0.3,1],[120.267,103.587,116.417,99.737,0.25,1],[92.838,99.702,116.382,99.702,0.3,1],[116.382,99.702,116.417,99.737,0.3,1],[127.987,103.587,120.267,103.587,0.25,1],[114.631,97.162,120.556,103.087,0.25,1],[95.592,97.162,114.631,97.162,0.25,1],[120.556,103.087,127.987,103.087,0.25,1],[134.412,111.012,134.412,113.992,0.25,0],[134.412,113.992,134.71,114.29,0.25,0],[134.71,114.29,134.71,116.06,0.25,0],[138.83,116.04,134.73,116.04,0.25,1],[139.63,115.24,138.83,116.04,0.25,1],[133.912,100.951,146.762,88.101,0.3,1],[148.232,89.116,148.232,89.021,0.3,1],[148.232,89.021,146.762,87.551,0.3,1],[133.912,111.012,133.912,100.951,0.3,1],[146.762,88.101,146.762,87.551,0.3,1],[133.412,111.012,133.412,109.622,0.3,0],[133.412,109.622,136.382,106.652,0.3,0],[136.422,99.148,136.422,106.652,0.3,1],[144.649,90.921,136.422,99.148,0.3,1],[148.232,89.916,147.747,89.916,0.3,1],[147.747,89.916,146.742,90.921,0.3,1],[146.742,90.921,144.649,90.921,0.3,1],[130.412,98.821,130.098,98.507,0.25,0],[125.264,99.367,128.024,99.367,0.3,0],[112.682,103.482,112.182,102.982,0.3,0],[130.412,99.662,130.412,98.821,0.25,0],[112.182,102.982,112.182,102.6,0.3,0],[128.884,98.507,128.024,99.367,0.25,0],[113.752,103.482,112.682,103.482,0.3,0],[130.098,98.507,128.884,98.507,0.25,0],[113.269,100.292,124.339,100.292,0.3,0],[112.182,102.6,112.182,101.379,0.3,0],[114.965,103.012,114.222,103.012,0.3,0],[114.222,103.012,113.752,103.482,0.3,0],[124.339,100.292,125.264,99.367,0.3,0],[112.182,101.379,113.269,100.292,0.3,0],[121.963,110.025,120.65,108.712,0.25,1],[122.952,111.007,121.97,110.025,0.25,1],[121.97,110.025,121.963,110.025,0.25,1],[120.65,108.712,116.078,108.712,0.25,1],[122.952,112.24,122.952,111.007,0.25,1],[115.137,109.653,115.137,110.924,0.25,1],[116.078,108.712,115.137,109.653,0.25,1],[125.552,118.139,125.552,116.417,0.25,1],[125.612,116.357,126.724,116.357,0.3,1],[125.552,116.417,125.587,116.382,0.25,1],[130.676,117.177,130.821,117.032,0.3,1],[138.306,117.065,140.954,117.065,0.3,1],[130.821,117.032,138.273,117.032,0.3,1],[140.954,117.065,141.066,117.177,0.3,1],[141.525,113.442,137.857,109.774,0.3,1],[141.066,117.177,141.525,117.177,0.3,1],[125.587,116.382,125.612,116.357,0.3,1],[141.525,117.177,141.525,113.442,0.3,1],[137.857,109.774,137.857,108.567,0.3,1],[127.544,117.177,130.676,117.177,0.3,1],[137.857,108.567,139.337,107.087,0.3,1],[126.724,116.357,127.544,117.177,0.3,1],[138.273,117.032,138.306,117.065,0.3,1],[113.264,121.93,107.792,127.402,0.3,0],[115.787,115.959,113.264,118.482,0.3,0],[115.787,115.166,115.787,115.959,0.3,0],[113.264,118.482,113.264,121.93,0.3,0],[116.437,115.166,116.437,116.016,0.3,0],[116.437,116.016,114.042,118.411,0.3,0],[114.042,118.411,114.042,127.442,0.3,0],[115.722,116.725,115.132,116.135,0.25,1],[115.137,116.13,115.137,115.166,0.25,1],[122.952,114.284,120.511,116.725,0.25,1],[115.132,116.135,115.137,116.13,0.25,1],[122.952,113.89,122.952,114.284,0.25,1],[120.511,116.725,115.722,116.725,0.25,1],[117.716,113.869,116.437,112.59,0.25,1],[116.437,112.59,116.437,110.924,0.25,1],[118.99,113.869,117.716,113.869,0.25,1],[113.692,111.775,113.692,111.115,0.25,0],[113.245,112.222,113.692,111.775,0.25,0],[115.187,113.35,115.187,113.203,0.25,0],[114.059,112.222,113.24,112.222,0.25,0],[115.187,113.203,114.821,112.837,0.25,0],[114.674,112.837,114.059,112.222,0.25,0],[115.524,113.687,115.187,113.35,0.25,0],[114.821,112.837,114.674,112.837,0.25,0],[118.99,112.144,117.447,113.687,0.25,0],[117.447,113.687,115.524,113.687,0.25,0],[113.24,112.222,113.245,112.222,0.25,0],[111.147,111.13,111.152,111.135,0.25,1],[111.152,111.135,113.672,111.135,0.25,1],[107.935,111.13,111.147,111.13,0.25,1],[113.672,111.135,113.692,111.115,0.25,1],[116.749,112.142,115.212,112.142,0.3,0],[112.149,117.84,112.149,119.11,0.5,0],[113.24,113.872,114.152,113.872,0.5,0],[104.834,116.907,104.094,116.167,0.5,0],[104.094,108.928,105.182,107.84,0.5,0],[106.9,118.107,105.7,116.907,0.5,0],[114.152,113.872,114.562,113.462,0.5,0],[112.149,117.84,111.882,118.107,0.5,0],[113.24,113.872,112.149,114.962,0.5,0],[104.094,116.167,104.094,108.928,0.5,0],[105.7,116.907,104.834,116.907,0.5,0],[111.882,118.107,106.9,118.107,0.5,0],[112.149,114.962,112.149,117.84,0.5,0],[117.087,111.804,116.749,112.142,0.3,0],[115.212,112.142,115.192,112.122,0.3,0],[117.087,110.924,117.087,111.804,0.3,0],[115.182,112.912,115.182,112.082,0.3,1],[114.632,113.462,115.182,112.912,0.3,1],[114.562,113.462,114.632,113.462,0.3,1],[110.052,110.81,111.017,109.845,0.25,0],[107.737,107.135,106.027,107.135,0.25,0],[106.027,107.135,105.182,106.29,0.25,0],[110.032,106.155,111.017,107.14,0.25,0],[111.017,107.14,111.017,109.845,0.25,0],[108.717,106.155,107.737,107.135,0.25,0],[108.717,106.155,110.032,106.155,0.25,0],[110.052,112.2,110.052,110.81,0.25,0],[110.526,106.012,111.317,106.012,0.25,0],[107.167,106.155,107.967,105.355,0.25,0],[109.868,105.355,110.526,106.012,0.25,0],[114.357,105.647,114.619,105.91,0.25,0],[114.619,104.64,112.572,104.64,0.25,0],[111.682,105.647,114.357,105.647,0.25,0],[107.967,105.355,109.868,105.355,0.25,0],[112.572,104.64,112.182,104.25,0.25,0],[114.619,104.64,114.619,105.91,0.25,0],[111.317,106.012,111.682,105.647,0.25,0],[110.282,117.12,110.402,117.0,0.25,1],[112.149,120.38,110.582,120.38,0.25,1],[110.282,120.68,110.282,119.03,0.25,1],[110.282,119.03,110.282,117.12,0.25,1],[106.42,112.4,107.935,112.4,0.25,0],[109.182,108.84,109.182,112.075,0.25,0],[109.707,108.315,109.182,108.84,0.25,0],[108.857,112.4,107.935,112.4,0.25,0],[105.96,112.86,106.42,112.4,0.25,0],[109.182,112.075,108.857,112.4,0.25,0],[105.727,113.093,105.727,115.865,0.25,1],[105.96,112.86,105.727,113.093,0.25,1],[107.377,115.865,107.377,114.227,0.25,0],[107.377,114.227,107.935,113.67,0.25,0],[110.052,113.85,108.115,113.85,0.25,0],[108.115,113.85,107.935,113.67,0.25,0],[114.619,107.18,113.947,107.18,0.25,0],[112.667,108.46,112.667,109.845,0.25,0],[113.947,107.18,112.667,108.46,0.25,0],[139.63,118.04,135.37,118.04,0.25,1],[135.37,118.04,134.09,119.32,0.25,1]],"vias":[[116.022,117.862,0.8],[120.029,110.17,0.6],[145.754,128.827,0.8],[121.412,120.396,0.8],[100.076,109.982,0.8],[100.33,81.788,0.8],[137.802,104.812,0.8],[125.88,92.78,0.8],[121.804,101.192,0.8],[133.912,114.572,0.8],[136.834,114.597,0.8],[132.212,98.022,0.8],[128.23,114.41,0.8],[109.64,122.73,0.8],[125.623,113.743,0.8],[116.19,125.54,0.8],[125.222,112.268,0.8],[128.292,113.402,0.8],[118.872,121.92,0.8],[131.852,113.632,0.8],[132.232,115.652,0.8],[131.132,117.782,0.8],[134.73,116.04,0.8],[136.382,106.652,0.8],[113.692,111.115,0.6],[114.562,113.462,0.6],[115.182,112.082,0.6],[105.96,112.86,0.6]],"holes":[],"bbox":[90.914,79.584,155.032,130.835]},"glico":{"edge":[["A",135.75,119.632,132.105,118.112,130.619,114.454],["L",226.88,78.23,227.07,115.27],["A",227.07,115.27,225.683,118.456,222.45,119.729],["A",222.33,73.68,225.547,75.013,226.88,78.23],["A",130.817,78.227,132.15,75.01,135.367,73.677],["L",135.367,73.677,222.33,73.68],["L",130.817,78.227,130.619,114.454],["L",135.75,119.632,222.45,119.729]],"pads":[[196.595,95.91,0.8,0.95,0,0,"r"],[198.245,95.91,0.8,0.95,0,0,"r"],[196.595,108.46,0.8,0.95,0,0,"r"],[198.245,108.46,0.8,0.95,0,0,"r"],[208.487,101.47,1.075,0.95,0,0,"r"],[210.213,101.47,1.075,0.95,0,0,"r"],[157.512,103.388,0.71,0.58,0,0,"r"],[157.512,104.112,0.71,0.58,0,0,"r"],[158.387,103.388,0.71,0.58,0,0,"r"],[158.387,104.112,0.71,0.58,0,0,"r"],[156.5,103.0,0.75,0.3,0,0,"r"],[156.5,103.5,0.75,0.3,0,0,"r"],[156.5,104.0,0.75,0.3,0,0,"r"],[156.5,104.5,0.75,0.3,0,0,"r"],[159.4,104.5,0.75,0.3,0,0,"r"],[159.4,104.0,0.75,0.3,0,0,"r"],[159.4,103.5,0.75,0.3,0,0,"r"],[159.4,103.0,0.75,0.3,0,0,"r"],[157.95,103.75,1.75,1.45,0,0,"r"],[168.46,97.0,1.05,1.5,0,2,"r"],[169.73,97.0,1.05,1.5,0,2,"c"],[171.0,97.0,1.05,1.5,0,2,"c"],[201.3,88.895,2.2,1.2,0,0,"r"],[201.3,91.175,2.2,1.2,0,0,"r"],[205.925,89.65,3.05,2.75,0,0,"r"],[205.925,92.7,3.05,2.75,0,0,"r"],[207.6,91.175,6.4,5.8,0,0,"r"],[209.275,89.65,3.05,2.75,0,0,"r"],[209.275,92.7,3.05,2.75,0,0,"r"],[201.3,93.455,2.2,1.2,0,0,"r"],[152.062,103.075,1.075,0.95,0,0,"r"],[153.788,103.075,1.075,0.95,0,0,"r"],[158.0,108.75,1.075,0.95,0,0,"r"],[159.725,108.75,1.075,0.95,0,0,"r"],[208.487,96.45,1.075,0.95,0,0,"r"],[210.213,96.45,1.075,0.95,0,0,"r"],[196.595,93.4,0.8,0.95,0,0,"r"],[198.245,93.4,0.8,0.95,0,0,"r"],[196.595,98.42,0.8,0.95,0,0,"r"],[198.245,98.42,0.8,0.95,0,0,"r"],[196.595,103.44,0.8,0.95,0,0,"r"],[198.245,103.44,0.8,0.95,0,0,"r"],[190.0,107.33,1.905,1.905,0,2,"c"],[190.0,104.79,1.905,1.905,0,2,"c"],[190.0,102.25,1.905,1.905,0,2,"c"],[190.0,99.71,1.905,1.905,0,2,"c"],[190.0,94.63,1.905,1.905,0,2,"c"],[190.0,97.17,1.905,1.905,0,2,"c"],[174.76,89.55,1.905,1.905,0,2,"c"],[190.0,89.55,1.905,1.905,0,2,"c"],[174.76,92.09,1.905,1.905,0,2,"c"],[174.76,94.63,1.905,1.905,0,2,"c"],[174.76,97.17,1.905,1.905,0,2,"c"],[174.76,99.71,1.905,1.905,0,2,"c"],[174.76,102.25,1.905,1.905,0,2,"c"],[174.76,104.79,1.905,1.905,0,2,"c"],[174.76,107.33,1.905,1.905,0,2,"c"],[190.0,92.09,1.905,1.905,0,2,"c"],[196.595,100.93,0.8,0.95,0,0,"r"],[198.245,100.93,0.8,0.95,0,0,"r"],[208.487,103.98,1.075,0.95,0,0,"r"],[210.213,103.98,1.075,0.95,0,0,"r"],[152.188,98.65,1.325,0.6,0,0,"r"],[152.188,99.6,1.325,0.6,0,0,"r"],[152.188,100.55,1.325,0.6,0,0,"r"],[154.462,100.55,1.325,0.6,0,0,"r"],[154.462,98.65,1.325,0.6,0,0,"r"],[169.0,105.974,1.219,0.406,180.0,0,"r"],[169.0,105.339,1.219,0.406,180.0,0,"r"],[169.0,104.678,1.219,0.406,180.0,0,"r"],[169.0,104.043,1.219,0.406,180.0,0,"r"],[166.562,104.043,1.219,0.406,180.0,0,"r"],[166.562,104.678,1.219,0.406,180.0,0,"r"],[166.562,105.339,1.219,0.406,180.0,0,"r"],[166.562,105.974,1.219,0.406,180.0,0,"r"],[212.97,100.28,1.25,1.75,0,0,"r"],[215.77,100.28,1.25,1.75,0,0,"r"],[151.6,110.5,1.25,1.75,0,0,"r"],[154.4,110.5,1.25,1.75,0,0,"r"],[196.595,105.95,0.8,0.95,0,0,"r"],[198.245,105.95,0.8,0.95,0,0,"r"],[196.595,90.89,0.8,0.95,0,0,"r"],[198.245,90.89,0.8,0.95,0,0,"r"],[205.35,92.5,0.8,0.95,0,0,"r"],[207.0,92.5,0.8,0.95,0,0,"r"],[212.97,96.89,1.25,1.75,0,0,"r"],[215.77,96.89,1.25,1.75,0,0,"r"],[159.15,88.0,1.3,1.9,180.0,0,"r"],[159.15,88.0,1.5,2.1,180.0,0,"r"],[165.25,88.0,1.3,1.1,180.0,0,"r"],[165.25,88.0,1.5,1.3,180.0,0,"r"],[159.15,88.0,1.4,2.0,180.0,0,"r"],[165.25,88.0,1.4,1.2,180.0,0,"r"],[201.5,103.97,2.6,1.6,0,0,"r"],[205.1,103.97,2.6,1.6,0,0,"r"],[201.5,98.12,2.6,1.6,0,0,"r"],[205.1,98.12,2.6,1.6,0,0,"r"],[171.02,88.25,1.05,1.5,180.0,2,"r"],[169.75,88.25,1.05,1.5,180.0,2,"c"],[168.48,88.25,1.05,1.5,180.0,2,"c"],[208.487,98.96,1.075,0.95,0,0,"r"],[210.213,98.96,1.075,0.95,0,0,"r"]],"bodies":[{"ref":"R4","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":95.91,"w":1.6,"h":0.825,"rot":0},{"ref":"R9","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":108.46,"w":1.6,"h":0.825,"rot":0},{"ref":"C7","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":209.35,"y":101.47,"w":1.6,"h":0.8,"rot":0},{"ref":"U3","lib":"DFN-8-1EP_3x2mm_P0.5mm_EP1.75x1.45mm","side":0,"x":157.95,"y":103.75,"w":3.0,"h":2.0,"rot":0},{"ref":"Q2","lib":"TO-92_Inline","side":0,"x":169.73,"y":96.637,"w":4.582,"h":4.234,"rot":0},{"ref":"U4","lib":"TO-252-3_TabPin2","side":0,"x":205.49,"y":91.175,"w":9.92,"h":6.5,"rot":0},{"ref":"C2","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":152.925,"y":103.075,"w":1.6,"h":0.8,"rot":0},{"ref":"C5","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":158.863,"y":108.75,"w":1.6,"h":0.8,"rot":0},{"ref":"C1","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":209.35,"y":96.45,"w":1.6,"h":0.8,"rot":0},{"ref":"R3","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":93.4,"w":1.6,"h":0.825,"rot":0},{"ref":"R5","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":98.42,"w":1.6,"h":0.825,"rot":0},{"ref":"R7","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":103.44,"w":1.6,"h":0.825,"rot":0},{"ref":"U1","lib":"MODULE_ESP32-C3_SUPERMINI","side":0,"x":182.38,"y":98.8,"w":18.0,"h":24.0,"rot":0},{"ref":"R6","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":100.93,"w":1.6,"h":0.825,"rot":0},{"ref":"C8","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":209.35,"y":103.98,"w":1.6,"h":0.8,"rot":0},{"ref":"U6","lib":"SOT-23-5","side":0,"x":153.325,"y":99.6,"w":1.6,"h":2.9,"rot":0},{"ref":"U7","lib":"SOT65P280X100-8N","side":0,"x":167.781,"y":105.009,"w":2.794,"h":2.896,"rot":180.0},{"ref":"D3","lib":"LED_1206_3216Metric","side":0,"x":214.37,"y":100.28,"w":3.2,"h":1.6,"rot":0},{"ref":"D1","lib":"LED_1206_3216Metric","side":0,"x":153.0,"y":110.5,"w":3.2,"h":1.6,"rot":0},{"ref":"R8","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":105.95,"w":1.6,"h":0.825,"rot":0},{"ref":"R2","lib":"R_0603_1608Metric","side":0,"x":197.42,"y":90.89,"w":1.6,"h":0.825,"rot":0},{"ref":"R1","lib":"R_0603_1608Metric","side":0,"x":206.175,"y":92.5,"w":1.6,"h":0.825,"rot":0},{"ref":"D2","lib":"LED_1206_3216Metric","side":0,"x":214.37,"y":96.89,"w":3.2,"h":1.6,"rot":0},{"ref":"D4","lib":"Osram_BPW34S-SMD","side":0,"x":162.2,"y":88.0,"w":4.5,"h":4.0,"rot":0},{"ref":"C4","lib":"CP_Elec_4x4.5","side":0,"x":203.3,"y":103.97,"w":4.3,"h":4.3,"rot":0},{"ref":"C3","lib":"CP_Elec_4x5.3","side":0,"x":203.3,"y":98.12,"w":4.3,"h":4.3,"rot":0},{"ref":"Q1","lib":"TO-92_Inline","side":0,"x":169.75,"y":88.613,"w":4.582,"h":4.234,"rot":180.0},{"ref":"C6","lib":"C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","side":0,"x":209.35,"y":98.96,"w":1.6,"h":0.8,"rot":0}],"tracks":[],"vias":[],"holes":[],"bbox":[130.619,73.677,227.07,119.729]}};</script>
@@ -480,20 +435,10 @@ const prog=$("prog");
 const onScroll=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-/* palavra que alterna */
-const words=["placas de circuito","protótipos","firmware","sites","aplicativos","bots com IA","integrações","automação"];
-let wi=0;const rot=$("rot");
-if(!RM)setInterval(()=>{rot.classList.add("out");setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove("out")},300)},2300);
-
 /* revelar ao rolar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 if(!RM)document.querySelectorAll(".head,.figs>div,.svc>div,.steps>div,.cta,.pcb,.caps>div,.flow,.maq,.note").forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",Math.min(sib,6)*.08+"s");el.classList.add("rv");io.observe(el)});
 else document.querySelectorAll(".steps>div").forEach(el=>el.classList.add("in"));
-
-/* números que contam */
-const figs=[...document.querySelectorAll(".figs b")];
-const plan=figs.map(b=>{const t=b.textContent,m=t.match(/\d+/);return m?{b,num:+m[0],pre:t.slice(0,m.index),suf:t.slice(m.index+m[0].length)}:null});
-if(!RM&&figs.length){const cio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;cio.disconnect();const s0=performance.now();const step=now=>{const k=Math.min(1,(now-s0)/1500),ez=1-Math.pow(1-k,3);plan.forEach(p=>{if(p)p.b.textContent=p.pre+Math.round(p.num*ez)+p.suf});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.4});plan.forEach(p=>{if(p)p.b.textContent=p.pre+"0"+p.suf});cio.observe(figs[0].closest(".figs"))}
 
 /* inclinação, brilho na borda e luz que segue o ponteiro */
 if(FINE&&!RM){
@@ -501,42 +446,7 @@ if(FINE&&!RM){
   document.querySelectorAll(".tilt[data-on]").forEach(o=>{if(o!==c){o.removeAttribute("data-on");o.style.setProperty("--rx","0deg");o.style.setProperty("--ry","0deg")}});
   if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.setAttribute("data-on","");c.style.setProperty("--ry",((x-.5)*7).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-y)*7).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")}},{passive:true});
  document.querySelectorAll(".dark").forEach(d=>d.addEventListener("pointermove",e=>{const r=d.getBoundingClientRect();d.style.setProperty("--mx",e.clientX-r.left+"px");d.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true}));
- document.querySelectorAll(".btn.solid").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener("pointerleave",()=>{b.style.transform=""})});
 }
-
-/* trilhas de circuito no fundo do topo */
-const cv=$("circ"),ctx=cv.getContext("2d"),hero=$("inicio"),base=document.createElement("canvas"),bctx=base.getContext("2d");
-let W=0,H=0,dpr=1,traces=[],pulses=[],mouse=null,vis=true;
-const G=28;
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;if(!W||!H)return;
- [cv,base].forEach(c=>{c.width=W*dpr;c.height=H*dpr});ctx.setTransform(dpr,0,0,dpr,0,0);bctx.setTransform(dpr,0,0,dpr,0,0);
- const cols=Math.ceil(W/G),rows=Math.ceil(H/G),used=new Set(),n=Math.round(Math.min(70,W*H/14000));traces=[];
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let t=0;t<n;t++){let x=(rnd()*cols)|0,y=(rnd()*rows)|0;if(used.has(x+","+y))continue;
-  const pts=[[x,y]];let dir=(rnd()*8)|0;const len=6+((rnd()*14)|0);
-  for(let s=0;s<len;s++){if(rnd()<.3)dir=(dir+(rnd()<.5?1:7))%8;const dx=[1,1,0,-1,-1,-1,0,1][dir],dy=[0,1,1,1,0,-1,-1,-1][dir];x+=dx;y+=dy;
-   if(x<0||y<0||x>cols||y>rows||used.has(x+","+y))break;used.add(x+","+y);pts.push([x,y])}
-  if(pts.length>3){const p=pts.map(([a,b])=>[a*G,b*G]);let L=0;const seg=[];for(let k=1;k<p.length;k++){const d=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);seg.push(d);L+=d}traces.push({p,seg,L})}}
- bctx.clearRect(0,0,W,H);bctx.lineWidth=1.4;bctx.strokeStyle="rgba(139,160,200,.16)";bctx.fillStyle="rgba(139,160,200,.28)";
- traces.forEach(t=>{bctx.beginPath();t.p.forEach(([a,b],k)=>k?bctx.lineTo(a,b):bctx.moveTo(a,b));bctx.stroke();[t.p[0],t.p[t.p.length-1]].forEach(([a,b])=>{bctx.beginPath();bctx.arc(a,b,3.2,0,7);bctx.fill()})});
- draw()};
-const at=(t,d)=>{let k=0;while(k<t.seg.length&&d>t.seg[k]){d-=t.seg[k];k++}if(k>=t.seg.length)return t.p[t.p.length-1];const a=t.p[k],b=t.p[k+1],f=d/t.seg[k];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
-const spawn=t=>{if(!t||pulses.length>26)return;pulses.push({t,d:0,v:1.6+Math.random()*1.8,c:Math.random()<.7?"#22d3ee":"#8b7bff"})};
-const draw=()=>{ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);
- pulses.forEach(q=>{const tail=46;ctx.lineCap="round";for(let s=0;s<6;s++){const d0=Math.max(0,q.d-tail*(s+1)/6),d1=Math.max(0,q.d-tail*s/6);const [x0,y0]=at(q.t,d0),[x1,y1]=at(q.t,d1);ctx.globalAlpha=(1-s/6)*.9;ctx.strokeStyle=q.c;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
-  const [x,y]=at(q.t,q.d);ctx.globalAlpha=1;ctx.fillStyle=q.c;ctx.shadowColor=q.c;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();ctx.shadowBlur=0});
- ctx.globalAlpha=1};
-new ResizeObserver(size).observe(hero);size();
-new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
-hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});
-hero.addEventListener("pointerleave",()=>{mouse=null});
-let last=0;
-const loop=now=>{requestAnimationFrame(loop);if(!vis||document.hidden||!traces.length)return;
- if(now-last>260){last=now;spawn(traces[(Math.random()*traces.length)|0])}
- if(mouse&&Math.random()<.12){let best=null,bd=1e9;traces.forEach(t=>{const [a,b]=t.p[0],d=Math.hypot(a-mouse.x,b-mouse.y);if(d<bd){bd=d;best=t}});if(bd<140)spawn(best)}
- pulses=pulses.filter(q=>(q.d+=q.v)<q.t.L+46);draw()};
-if(!RM)requestAnimationFrame(loop);
-
 /* placas em 3D */
 /* placas em 3D */
 const INFO={
@@ -566,14 +476,32 @@ const kind=b=>{const r=b.ref,l=b.lib;
  return["Componente",1,0x333333]};
 let pcb=null;
 const initPCB=()=>{
- if(pcb||!window.THREE||!window.PCBDATA)return;
+ if(pcb)return;
+ if(!window.webGLAvailable){
+  const stage=$("pcbstage");
+  stage.classList.add("static");
+  $("bexp").parentElement.remove();
+  document.querySelector("#placas .head p").textContent="Confira os modelos das duas placas que projetei.";
+  function show(name){
+   const info=INFO[name],d=PCBDATA[name],[x,y,X,Y]=d.bbox;
+   stage.innerHTML='<img src="'+name+'.jpg" alt="'+info.n+'">';
+   $("bname").textContent=info.n;
+   $("bdesc").textContent=info.d;
+   $("bdim").textContent=Math.round(X-x)+" × "+Math.round(Y-y)+" mm";
+   $("bcount").textContent=d.bodies.filter(b=>kind(b)[1]).length;
+   $("boards").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===name));
+  }
+  $("boards").onclick=e=>{if(e.target.dataset.b)show(e.target.dataset.b)};
+  show("monitor");
+  return;
+ }
  const T=THREE,box=$("pcbstage");
  const rd=new T.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(rd.domElement);
- const sc=new T.Scene();sc.background=new T.Color(0x0a1020);
+ const sc=new T.Scene();sc.background=new T.Color(0x080e1b);
  const cam=new T.PerspectiveCamera(36,1,1,2000);
- sc.add(new T.HemisphereLight(0xffffff,0x1e2942,.7));
+ sc.add(new T.HemisphereLight(0xffffff,0x213048,.7));
  const sun=new T.DirectionalLight(0xffffff,.8);sun.position.set(40,80,60);sc.add(sun);
- const rim=new T.DirectionalLight(0x22d3ee,.45);rim.position.set(-60,20,-60);sc.add(rim);
+ const rim=new T.DirectionalLight(0x63caff,.45);rim.position.set(-60,20,-60);sc.add(rim);
  const tip=document.createElement("div");tip.className="tagl";tip.id="pcbtip";box.append(tip);
  const grp=new T.Group();sc.add(grp);
  const gold=new T.MeshStandardMaterial({color:0xd4a53c,metalness:.8,roughness:.35});
@@ -595,7 +523,7 @@ const initPCB=()=>{
   const top=TH/2,bot=-TH/2;
   const tr=[[],[]];D.tracks.forEach(t=>{const [a,b]=P(t[0],t[1]),[c,d]=P(t[2],t[3]),L=Math.hypot(c-a,d-b);if(L<.01)return;tr[t[5]].push({x:(a+c)/2,z:(b+d)/2,y:t[5]?bot-.03:top+.03,r:Math.atan2(-(d-b),c-a),sx:L+t[4],sy:.05,sz:t[4]})});
   const cu=new T.MeshStandardMaterial({color:0xb87333,metalness:.6,roughness:.4,transparent:true,opacity:.85});
-  st.trk=[inst(unit,cu,tr[0]),inst(unit,cu,tr[1])];
+  st.trk=[inst(unit,cu,tr[0]),inst(unit,cu,tr[1])];st.trk.forEach(t=>t.visible=$("btrk").getAttribute("aria-pressed")==="true");
   const pr=[],pc=[];D.pads.forEach(p=>{const [x,z]=P(p[0],p[1]);const r=p[4]*Math.PI/180;const sides=p[5]==2?[0,1]:[p[5]];sides.forEach(sd=>{const it={x,z,y:sd?bot-.04:top+.04,r,sx:p[2],sy:.08,sz:p[3]};(p[6]=="c"?pc:pr).push(it)})});
   inst(unit,gold,pr);inst(cylU,gold,pc.map(o=>Object.assign(o,{sz:o.sz,sx:o.sx})));
   inst(new T.CylinderGeometry(.5,.5,TH+.1,10),gold,D.vias.map(vv=>{const [x,z]=P(vv[0],vv[1]);return{x,z,y:0,r:0,sx:vv[2],sy:1,sz:vv[2]}}));
@@ -629,7 +557,9 @@ const initPCB=()=>{
  $("boards").addEventListener("click",e=>{const b=e.target.closest("button");if(b){build(b.dataset.b);st.exp=st.expT=0;$("bexp").textContent="Separar peças"}});
  $("bexp").onclick=()=>{st.expT=st.expT?0:1;$("bexp").textContent=st.expT?"Montar placa":"Separar peças";if(RM)st.exp=st.expT};
  $("btrk").onclick=()=>{const on=$("btrk").getAttribute("aria-pressed")=="true";st.trk.forEach(t=>t.visible=!on);$("btrk").setAttribute("aria-pressed",!on);$("btrk").textContent=on?"Mostrar trilhas":"Ocultar trilhas"};
- const frame=()=>{requestAnimationFrame(frame);if(box.offsetParent===null)return;
+ let inView=false;
+ new IntersectionObserver(([e])=>inView=e.isIntersecting).observe(box);
+ const frame=()=>{requestAnimationFrame(frame);if(!inView)return;
   st.exp+=(st.expT-st.exp)*(RM?1:.08);
   st.bodies.forEach(g=>{g.position.y=g.userData.base+g.userData.lift*st.exp;const hl=g===hov;g.children.forEach(c=>{if(c.material&&c.material!==gold&&c.material.emissive)c.material.emissive.setHex(hl?0x0b5566:0)})});
   if(!st.drag&&!RM&&!hov)st.th+=.002;
@@ -640,5 +570,6 @@ const initPCB=()=>{
 const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){initPCB();pio.disconnect()}},{rootMargin:"300px"});pio.observe($("pcbstage"));
 }
 </script>
+<script src="portfolio.js"></script>
 </body>
 </html>

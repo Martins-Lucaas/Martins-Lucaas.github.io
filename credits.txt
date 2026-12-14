@@ -1,0 +1,3 @@
+cortex.bin — fsaverage5 pial surfaces, FreeSurfer via Nilearn
+https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5
+Source files pial_left.gii.gz and pial_right.gii.gz. Reoriented, quantized, merged, with local point density added for artistic shading. See nilearn-LICENSE.txt.
