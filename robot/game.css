@@ -1,0 +1,26 @@
+#jogo{padding-bottom:0}
+.arcade{display:grid;grid-template-columns:2.25fr 1fr;align-items:center;background:#0b1425;border:1px solid #264063;border-radius:24px;overflow:hidden}
+#board{background:radial-gradient(ellipse at 50% 90%,#10305a,#081322 75%);padding:24px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.gamebar,.gamepads{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gamebar{font:600 clamp(16px,1.7vw,24px) "Space Grotesk";color:#f6fbff;padding:0 4px 16px}
+#score{color:#61e9c2;white-space:nowrap}
+#arena{width:100%;display:block;touch-action:pan-y;cursor:pointer}
+#crane,#cubes use{transition:transform .24s ease-in-out}
+#cubes use{filter:drop-shadow(0 5px 4px #0006)}
+.gamepads{padding:12px 4% 0;gap:10%}
+.gamepads button{flex:1;border-color:#345478;color:#b2cbe5}
+.gamepads .next{background:#68cdff;color:#061424;border-color:transparent}
+#rightPad.next{background:#65e7c3}
+.playpanel{padding:clamp(20px,2.2vw,36px);display:grid;gap:15px}
+.playpanel p{font-size:15px;color:#b9c8dd}
+#gameInfo{font-size:13px}
+#gameVideo[hidden]{display:none}
+#gameVideo{width:100%;height:120px;object-fit:contain;background:#050c15;transform:scaleX(-1);border-radius:14px}
+#gameCam{color:#061424;background:#72d4ff}
+#gameCam.live{background:#382131;color:#ffc9da}
+#again{font-size:14px;min-height:40px}
+#jogo.won #again{background:#65e7c3;color:#071323}
+#jogo.won #guide{color:#65e7c3}
+@media(max-width:900px){.arcade{grid-template-columns:1fr}.playpanel{gap:10px}.playpanel h3{display:none}#board{padding:16px 8px}.gamepads button{font-size:14px;padding:0 8px}.gamebar{padding:0 8px 12px}#gameVideo{height:86px}.playpanel p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#crane,#cubes use{transition:none}}
+#btrk[hidden]{display:none}
