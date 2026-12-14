@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), T=window.THREE, view=$('render'), lab=$
 const arm=['Base','Ombro','Cotovelo','Pulso 1','Pulso 2','Pulso 3'];
 const fingers=['Polegar','Indicador','Médio','Anelar','Mínimo','Oposição'];
 const keys=['Thumb','Index','Middle','Ring','Little','Rotate'];
-const home=[0,28,-116,36,90,80,8,0,0,0,0,24];
+const home=[0,23,-141,28,-90,-72,8,0,0,0,0,24];
 const poses=[
  {'Inicial':home.slice(0,6),'Alcançar':[10,-8,-86,7,90,0],'Vertical':[0,12,-28,15,90,0]},
  {'Abrir':[0,0,0,0,0,0],'Fechar':[75,96,96,96,96,95],'Apontar':[70,0,96,96,96,85],'Paz':[70,0,0,96,96,88]}
@@ -37,7 +37,7 @@ function changeMode(hand){
   b.onclick=()=>{if(hand)stopCamera();goal.splice(mode*6,6,...values);sync();dirty=true};
   $('poses').append(b);
  }
- focus(hand);sync();
+ focus(false);sync();
 }
 function bind(){
  [...arm,...fingers].forEach((label,i)=>{
@@ -62,7 +62,7 @@ function bind(){
  };
  view.onlostpointercapture=()=>drag=null;
  $('camera').onclick=()=>running?stopCamera():startCamera();
- $('follow').onchange=()=>focus(!$('follow').checked);
+ $('follow').onchange=()=>{if($('follow').checked)focus(false)};
  changeMode(false);
 }
 async function init(){
@@ -201,8 +201,13 @@ function track(result){
  }
  set(11,100*clamp(1.45-vec(4).distanceTo(vec(5))/Math.max(.001,vec(5).distanceTo(vec(17))),0,1));
  if($('follow').checked){
-  set(0,clamp((p[9].x-.5)*155,-65,65));
-  set(1,clamp(28+(.5-p[9].y)*80,0,55));
+  const turn=clamp((p[9].x-.5)*110,-38,38);
+  const lift=clamp((.5-p[9].y)*65,-18,18);
+  set(0,turn);
+  set(1,home[1]+lift);
+  // Compensate at the wrist to keep the fingers up and the palm facing the viewer.
+  set(3,home[3]-lift);
+  set(5,home[5]+turn);
  }
  sync();dirty=true;
  if(!info.textContent.startsWith('Mão detectada'))info.textContent='Mão detectada. Abra e feche os dedos para mover o modelo.';
@@ -230,7 +235,7 @@ async function startCamera(){
   loading??=loadDetector().catch(e=>{loading=null;throw e});
   model=await loading;
   if(token!==run)return;
-  changeMode(true);$('followBox').hidden=false;
+  goal=home.slice();changeMode(true);$('followBox').hidden=false;
   let last=-1,time=-100;
   const step=now=>{
    if(token!==run)return;
