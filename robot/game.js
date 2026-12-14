@@ -9,8 +9,14 @@ const blocks=['#52ceff','#ff9976','#9f8bff','#ffca58','#58eac1'].map(color=>{
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const put=(el,x,y)=>el.style.transform='translate('+x+'px,'+y+'px)';
 const keys={ArrowLeft:'leftPad',ArrowRight:'rightPad',ArrowUp:'upPad',ArrowDown:'downPad',' ':'gripPad'};
-let score,held,closed,x,y,won,stable,grip,blocked,point;
-const source=()=>100+score*59;
+let locked,delivered,held,closed,x,y,won,stable,grip,blocked,point;
+const source=cube=>100+blocks.indexOf(cube)*59;
+const remaining=()=>blocks.filter(cube=>!delivered.includes(cube));
+function nearest(){
+ if(won||held||x>350)return null;
+ return remaining().reduce((a,b)=>Math.abs(source(a)-x)<=Math.abs(source(b)-x)?a:b);
+}
+const colors=['azul','laranja','roxo','amarelo','verde'];
 const low=()=>y>=214;
 const clear=()=>y<=148;
 function paint(){
@@ -19,13 +25,16 @@ function paint(){
  $('cableLight').setAttribute('d','M-3 21V'+(y-46));
  $('jaws').setAttribute('d',closed?'M-18 87 -31 109 -25 140M18 87 31 109 25 140':'M-18 87 -47 109 -41 140M18 87 47 109 41 140');
  $('divider').setAttribute('stroke',blocked?'#ff986d':'#3e608c');
- blocks.forEach((cube,i)=>{
-  if(i<score)put(cube,475+i*59,278);
-  else if(i===score&&held)put(cube,x,y);
-  else put(cube,100+i*59,278);
+ const target=closed?null:nearest();
+ blocks.forEach(cube=>{
+  const slot=delivered.indexOf(cube);
+  cube.classList.toggle('target',cube===target);
+  if(slot>=0)put(cube,475+slot*59,278);
+  else if(cube===held)put(cube,x,y);
+  else put(cube,source(cube),278);
  });
  game.classList.toggle('won',won);
- $('score').textContent=score+' / 5';
+ $('score').textContent=delivered.length+' / 5';
  $('gripPad').textContent=closed?'Abrir':'Fechar';
  let hint,next;
  if(won)hint='Conseguiu! 5 blocos';
@@ -34,16 +43,16 @@ function paint(){
  else if(closed)[hint,next]=['Abra a mão','gripPad'];
  else if(x>350)[hint,next]=['← Vá para a esquerda','leftPad'];
  else if(!low())[hint,next]=['↓ Desça até os cubos','downPad'];
- else [hint,next]=['Feche para pegar','gripPad'];
+ else [hint,next]=['Feche para pegar o '+colors[blocks.indexOf(target)],'gripPad'];
  if(guide.textContent!==hint)guide.textContent=hint;
  game.querySelectorAll('.gamepads button').forEach(b=>b.classList.toggle('next',b.id===next));
 }
 function reset(){
- score=stable=0;held=closed=won=blocked=false;grip=point=null;x=210;y=125;
+ delivered=[];held=null;stable=0;closed=won=blocked=false;grip=point=locked=null;x=210;y=125;
  $('again').textContent='Recomeçar';paint();
 }
 // The full width of the claw must clear the divider, even between camera frames.
-function step(px,py,shut){
+function step(px,py,shut,locked=null){
  if(won)return;
  const tx=clamp(px,65,735),ty=clamp(py,108,278);
  blocked=false;
@@ -57,12 +66,12 @@ function step(px,py,shut){
  if(shut!==closed){
   closed=shut;
   if(closed&&x<=350&&low()){
-   held=true;x=source();y=278;blocked=false;
+   held=locked||nearest();x=source(held);y=278;blocked=false;
   }else if(!closed&&held){
-   held=false;
+   const dropped=held;held=null;
    if(x>=450){
-    score++;
-    if(score===5){
+    delivered.push(dropped);
+    if(delivered.length===blocks.length){
      won=true;camera.stop('Rodada completa. Câmera desligada.');
      $('again').textContent='Jogar de novo';
     }
@@ -75,10 +84,18 @@ function manual(){
  if(camera.active)camera.stop('Modo manual. Use as setas e o botão central.');
 }
 function command(id){
+ if(won)return;
  manual();
+ const available=remaining(),index=available.indexOf(nearest());
  switch(id){
-  case 'leftPad':step(source(),y,closed);break;
-  case 'rightPad':step(475+score*59,y,closed);break;
+  case 'leftPad':{
+   const cube=available[index<=0?available.length-1:index-1];
+   step(source(held||cube),y,closed);break;
+  }
+  case 'rightPad':{
+   const cube=available[(index+1)%available.length];
+   step(held?475+delivered.length*59:source(cube),y,closed);break;
+  }
   case 'upPad':step(x,120,closed);break;
   case 'downPad':step(x,278,closed);break;
   case 'gripPad':step(x,y,!closed);break;
@@ -109,7 +126,7 @@ const camera=window.handCamera({
  track({landmarks,worldLandmarks}){
   const p=landmarks[0];
   if(!p){
-   stable=0;point=null;if(!info.textContent.startsWith('Mostre'))info.textContent='Mostre a mão inteira. A garra espera por você.';return;
+   stable=0;point=locked=null;if(!info.textContent.startsWith('Mostre'))info.textContent='Mostre a mão inteira. A garra espera por você.';return;
   }
   const avg=k=>[0,5,9,13,17].reduce((v,i)=>v+p[i][k],0)/5;
   const dx=clamp(400+(.5-avg('x'))*1300,65,735);
@@ -117,8 +134,13 @@ const camera=window.handCamera({
   if(!point)point=[dx,dy];
   point[0]+=(dx-point[0])*.55;point[1]+=(dy-point[1])*.55;
   const next=curled(worldLandmarks?.[0]||p);
+  // Keep the last open-hand target while the fingers curl and the palm shifts.
+  if(!next)locked=null;
+  else if(!grip&&!closed&&low())locked=nearest();
   stable=grip===next?stable+1:1;grip=next;
-  step(point[0],point[1],stable>=2?grip:closed);
+    if(locked&&!closed&&next)step(source(locked),Math.max(y,214),stable>=2,locked);
+  else step(point[0],point[1],stable>=2?grip:closed);
+  if(closed)locked=null;
   if(!won){
    const msg=closed?'Mão fechada · garra fechada':'Mão aberta · garra aberta';
    if(info.textContent!==msg)info.textContent=msg;
