@@ -29,17 +29,23 @@ t(['Robótica','Vestível','Iara','Cardápios'],['Robotics','Wearable','Iara','M
 });
 select(0);
 const cv=t([
- ['Formação','Mestrando em neuroengenharia e robótica. Graduação em Engenharia Biomédica pela Universidade Federal de Uberlândia (2021–2026).'],
- ['Pesquisa internacional · 2025–2026','Estudante visitante no Instituto de Biorrobótica da Scuola Superiore Sant’Anna, Itália. No projeto NEUROBRIDGE, trabalhei com próteses motorizadas de membros inferiores e intenção de locomoção.'],
- ['Robótica e ensino','Na equipe EDROM da UFU, trabalhei na integração de hardware e software para locomoção autônoma. Também fui monitor de Programação Procedimental.'],
- ['Ferramentas','KiCad, Altium Designer, ESP32, ROS 2, Gazebo, Flutter, Next.js, Prisma e PostgreSQL.']
+ ['Formação acadêmica','Sou engenheiro biomédico pela UFU (2021–2026) e, desde agosto de 2026, mestrando em Engenharia Biomédica no PPGEB/UFU, na linha de Engenharia de Reabilitação e Biomecânica. Também sou técnico em Informática pelo IFTM (2017–2019).'],
+ ['Pesquisa na Itália · nov. 2025 – abr. 2026','Como pesquisador visitante no Instituto de Biorrobótica da Scuola Superiore Sant’Anna, trabalhei no projeto NEUROBRIDGE. Desenvolvi e testei sistemas de feedback por pressão e vibração para próteses motorizadas de membros inferiores.'],
+ ['Consultoria e indústria','Desde 2021, presto consultoria em projetos elétricos, placas de circuito, automação e IoT. De março a agosto de 2025, estagiei em Robótica e Engenharia de IA na Aimirim, com simulações de processos industriais e sistemas embarcados de monitoramento.'],
+ ['Pesquisa e ensino na UFU','Desde 2023, desenvolvo protótipos de instrumentação biomédica e sistemas robóticos no Laboratório de Engenharia Biomédica e Automação. De 2022 a 2024, fui monitor de Programação Procedimental e Instrumentação Biomédica.'],
+ ['Liderança e prêmios · EDROM','Entre 2022 e 2025, fui presidente da EDROM e capitão da equipe de humanoides, com liderança técnica de mais de 30 integrantes. Em 2022, a equipe conquistou o primeiro lugar na LARC/CBR nas categorias RoboCup Soccer Humanoid League e Standard Platform League.'],
+ ['Publicações e ferramentas','Oito trabalhos completos nos anais do XVI Simpósio de Engenharia Biomédica (2025). Entre as tecnologias que utilizo estão C/C++, Python, ESP32, STM32, FreeRTOS, Altium Designer, KiCad, ROS 2, Gazebo, Flutter e Next.js.'],
+ ['Idiomas','Português nativo, inglês fluente, espanhol intermediário e italiano básico.']
 ],[
- ['Education','Master’s student in neuroengineering and robotics. Biomedical Engineering degree at the Federal University of Uberlândia (2021–2026).'],
- ['International research · 2025–2026','Visiting student at the BioRobotics Institute of Scuola Superiore Sant’Anna, Italy. On NEUROBRIDGE I worked on powered lower-limb prostheses and locomotion intent.'],
- ['Robotics and teaching','I integrated hardware and software for autonomous locomotion with EDROM at UFU. I also worked as a teaching assistant for Procedural Programming.'],
- ['Tools','KiCad, Altium Designer, ESP32, ROS 2, Gazebo, Flutter, Next.js, Prisma and PostgreSQL.']
+ ['Education','I hold a Biomedical Engineering degree from UFU (2021–2026). In August 2026 I started a master’s degree in Biomedical Engineering at PPGEB/UFU, focusing on Rehabilitation Engineering and Biomechanics. I also completed a technical program in Computer Science at IFTM (2017–2019).'],
+ ['Research in Italy · Nov 2025 – Apr 2026','As a visiting researcher at the BioRobotics Institute of Scuola Superiore Sant’Anna, I worked on NEUROBRIDGE. I developed and tested pressure and vibration feedback systems for powered lower-limb prostheses.'],
+ ['Consulting and industry','I have provided engineering consulting for electrical installations, circuit boards, automation and IoT since 2021. From March to August 2025 I worked as a Robotics and AI Engineering intern at Aimirim, developing industrial simulations and embedded monitoring systems.'],
+ ['Research and teaching at UFU','Since 2023 I have developed biomedical instruments and robotic systems at the Biomedical Engineering and Automation Laboratory. From 2022 to 2024 I was a teaching assistant for Procedural Programming and Biomedical Instrumentation.'],
+ ['Leadership and awards · EDROM','From 2022 to 2025 I served as EDROM president and humanoid team captain, providing technical leadership for over 30 members. In 2022 the team took first place at LARC/CBR in the RoboCup Soccer Humanoid League and Standard Platform League categories.'],
+ ['Publications and tools','Eight full papers in the proceedings of the 16th Biomedical Engineering Symposium (2025). I work with C/C++, Python, ESP32, STM32, FreeRTOS, Altium Designer, KiCad, ROS 2, Gazebo, Flutter and Next.js.'],
+ ['Languages','Native Portuguese, fluent English, intermediate Spanish and basic Italian.']
 ]);
-$('resume').innerHTML=`<div>${cv.map(([n,d],i)=>`<details ${i?'':'open'}><summary>${n}</summary><p>${d}</p></details>`).join('')}</div><aside><a class="btn solid" href="Lucas-Martins-${en?'EN':'PT'}.pdf" download>${t('Baixar currículo','Download résumé')} · PDF ↓</a><a href="https://www.linkedin.com/in/martinsengbio/">LinkedIn ↗</a><a href="https://github.com/Martins-Lucaas">GitHub ↗</a></aside>`;
+$('resume').innerHTML=`<div>${cv.map(([n,d],i)=>`<details ${i?'':'open'}><summary>${n}</summary><p>${d}</p></details>`).join('')}</div><aside><a class="btn solid" href="Lucas-Martins-${en?'EN':'PT'}.pdf" download>${t('Currículo em português','Résumé in English')} · PDF ↓</a><a href="Lucas-Martins-${en?'PT':'EN'}.pdf" download>${t('Currículo em inglês','Résumé in Portuguese')} · PDF ↓</a><a href="https://lattes.cnpq.br/1801498285254054" target="_blank" rel="noopener">Lattes ↗</a><a href="https://www.linkedin.com/in/martinsengbio/">LinkedIn ↗</a><a href="https://github.com/Martins-Lucaas">GitHub ↗</a></aside>`;
 const services=t(['Placa e firmware','Automação e IoT','Robótica','Site ou aplicativo','Integração com IA','Modelagem 3D'],['PCB and firmware','Automation and IoT','Robotics','Website or app','AI integration','3D modeling']);
 const questions=t(['Quais sensores, conectores e dimensões?','O que medir ou controlar?','Qual movimento ou tarefa?','Quem vai usar e o que precisa fazer?','Quais dados entram e qual resposta espera?','Qual peça e formato de entrega?'],['Which sensors, connectors and dimensions?','What needs measuring or control?','What motion or task?','Who will use it and for what?','What are the inputs and expected outputs?','What part and file format?']);
 const brief=$('brief');
@@ -81,6 +87,10 @@ const knowledge=[
  ['hardware','hardware prototipos eletrônica hardware prototypes',document.querySelector('#hardware .head p').textContent],
  ['cardapios','renato parceiro cardapios menu menus parceria renagod',t('Os dois cardápios digitais foram desenvolvidos com Renato. Acesse os modelos e o perfil dele no projeto.','Both digital menus were built with Renato. Open the project for both demos and his profile.')],
  ['orcamento','whatsapp wpp preco custo prazo valores valor quanto custa contratar orcamento contato quote contact cost price pricing budget email',t('Para receber uma proposta, escolha os serviços e descreva seu objetivo. O formulário prepara a mensagem para WhatsApp ou e-mail.','For a proposal, select services and describe your goal. The form drafts a WhatsApp message or email.')],
+ ['curriculo','aimirim estagio consultoria consulting internship industria',cv[2][1]],
+ ['curriculo','edrom premio premios lideranca leadership awards competicoes',cv[4][1]],
+ ['curriculo','idioma idiomas languages italiano ingles espanhol english spanish italian',cv[6][1]],
+ ['curriculo','publicacoes artigos ferramentas tools papers publications tecnologias',cv[5][1]],
  ['curriculo','formacao curriculo estudar pesquisa estudos educacao resume experience education ufU research lucas',cv[0][1]+' '+cv[1][1]],
  ['robo','robo robot covvi cr10 robotica robotic robotics dedos fingers camera hand',t('No simulador CR10, ajuste os seis eixos, abra e feche os dedos ou ative a câmera para espelhar a mão.','Move all six axes, control the fingers or turn on the camera to mirror your hand.')],
  ['jogo','blocos jogo jogar game play gesture',document.querySelector('#jogo .head p').textContent],
