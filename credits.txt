@@ -10,3 +10,4 @@ https://pubmed.ncbi.nlm.nih.gov/16530430/
 Educational summaries of regional functions, not a map of individual brain activity.
 https://www.ncbi.nlm.nih.gov/books/NBK10811/
 https://www.ncbi.nlm.nih.gov/sites/books/NBK603724/table/article-148754.table1/
+COVVI visual cover adapted from the local capa_v4 assembly. Simplified glove mesh with blending at the finger joints, rigid protective parts and fingertips. For visualization only.

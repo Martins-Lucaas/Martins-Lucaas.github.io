@@ -53,3 +53,8 @@
  #sliders label{grid-template-columns:80px 1fr 40px;font-size:13px}
 }
 #sliders label[hidden],.lab [hidden]{display:none!important}
+#covers:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+#covers label{display:flex;gap:5px;align-items:center;cursor:pointer}
+#covers input{accent-color:var(--cy);width:16px;height:16px;margin:0}
+#covers button{background:none;border:none;padding:0 2px;color:var(--cy);margin-left:auto;font-size:13px}
+@media(max-width:480px){#covers:not([hidden]){gap:7px;font-size:12px}}

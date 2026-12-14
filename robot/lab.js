@@ -15,6 +15,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const controls=[], rows=[];
 function focus(on){
+ $('backHand').textContent='Ver dorso';
  close=on;zoom=1;az=on?-.3:.32;el=on?0:.24;
  $('focusHand').textContent=on?'Ver braço inteiro':'Ampliar mão';
  dirty=true;
@@ -67,7 +68,7 @@ function bind(){
 }
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
- const [data,buf]=await Promise.all(['arm.json','arm.bin'].map(async file=>{
+ const [data,buf,cover,coverBuf]=await Promise.all(['arm.json','arm.bin','cover.json','cover.bin'].map(async file=>{
   const res=await fetch('robot/'+file);
   if(!res.ok)throw Error(file);
   return file.endsWith('json')?res.json():res.arrayBuffer();
@@ -102,7 +103,7 @@ async function init(){
   if(geo){
    const mesh=new T.Mesh(geo,palette[mat]);
    if(n.orient)mesh.rotation.set(...n.orient,'ZYX');
-   geo.computeBoundingBox();meshes.push(mesh);mesh.userData.hand=name.startsWith("h_")||name==="coupler";obj.add(mesh);
+   geo.computeBoundingBox();meshes.push(mesh);mesh.userData.internal=name.startsWith("h_");mesh.userData.hand=name.startsWith("h_")||name==="coupler";obj.add(mesh);
   }
  }
  const grid=new T.GridHelper(6,48,0x5692ce,0x447cb3);
@@ -117,6 +118,41 @@ async function init(){
  }
  const box=new T.Box3(),temp=new T.Box3(),target=new T.Vector3(),dir=new T.Vector3();
  const delta=new T.Quaternion(),palm=groups.h_base_link;
+ // Bind the flexible cover in the open-hand rest pose. The rigid parts follow one link each.
+ scene.updateMatrixWorld(true);
+ const skeleton=new T.Skeleton(cover.bones.map(name=>groups[name]));
+ const finish={
+  glove:new T.MeshStandardMaterial({color:0x292d36,roughness:.58,skinning:true,side:T.DoubleSide}),
+  shell:new T.MeshStandardMaterial({color:0x8195b0,metalness:.42,roughness:.35}),
+  tip:new T.MeshStandardMaterial({color:0x485a72,roughness:.68})
+ };
+ const parts=cover.layers.map(layer=>{
+  const {offset,count,length,skin,parent}=layer;
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.BufferAttribute(new Float32Array(coverBuf,offset,count*3),3));
+  geo.setIndex(new T.BufferAttribute(new Uint16Array(coverBuf,offset+count*12,length),1));
+  geo.computeVertexNormals();
+  if(skin){
+   geo.setAttribute('skinIndex',new T.BufferAttribute(new Uint8Array(coverBuf,skin,count*4),4));
+   geo.setAttribute('skinWeight',new T.BufferAttribute(new Float32Array(coverBuf,skin+count*4,count*4),4));
+  }
+  const part=skin?new T.SkinnedMesh(geo,finish.glove):new T.Mesh(geo,finish[layer.layer]);
+  groups[parent].add(part);
+  if(skin){part.updateMatrixWorld(true);part.bind(skeleton,part.matrixWorld);part.frustumCulled=false}
+  part.userData.layer=layer.layer;
+  return part;
+ });
+ $('covers').hidden=false;
+ const changeCover=()=>{
+  for(const part of parts)part.visible=$(part.userData.layer==='shell'?'shell':'glove').checked;
+  dirty=true;
+ };
+ $('shell').onchange=$('glove').onchange=changeCover;
+ $('backHand').onclick=()=>{
+  const back=$('backHand').textContent==='Ver dorso';
+  focus(true);
+  if(back){az=Math.PI-.2;$('backHand').textContent='Ver palma'}
+ };
  view.append(renderer.domElement);
  renderer.setPixelRatio(Math.min(2,devicePixelRatio));
  new ResizeObserver(()=>{
@@ -134,7 +170,8 @@ async function init(){
   for(const {obj,base,axis,i,gain} of joints)obj.quaternion.copy(base).multiply(delta.setFromAxisAngle(axis,state[i]*gain));
   scene.updateMatrixWorld(true);
   grid.visible=!close;
-  for(const mesh of meshes)mesh.visible=!close||!!mesh.userData.hand;
+  const covered=$("glove").checked;
+  for(const mesh of meshes)mesh.visible=(!close||!!mesh.userData.hand)&&!(covered&&mesh.userData.internal);
   let dist;
   dir.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el));
   cam.up.set(0,0,1);
@@ -142,7 +179,7 @@ async function init(){
    target.set(0,.085,0).applyMatrix4(palm.matrixWorld);
    dir.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).transformDirection(palm.matrixWorld);
    cam.up.set(0,1,0).transformDirection(palm.matrixWorld);
-   dist=Math.max(.51,.31/cam.aspect);
+   dist=Math.max(.55,.36/cam.aspect);
   }else{
    box.makeEmpty();
    for(const m of meshes)box.union(temp.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld));
