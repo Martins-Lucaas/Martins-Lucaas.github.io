@@ -187,8 +187,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
    </div>
   </div>
   <div class="visual">
-   <div id="brain" tabindex="0" role="group" aria-label="Cérebro em 3D. Arraste ou use as setas para girar."></div>
-   <div class="hint"><svg viewBox="0 0 24 24"><path d="M6 9C0 10 0 16 12 16s12-6 6-7m-9 4 3 3-3 3M12 3v7"/></svg>Arraste para girar</div>
+   <div id="brain" tabindex="0" role="group" aria-label="Cérebro em 3D. Arraste ou use as setas para girar. Pressione Enter para explorar o centro."></div>
+   <div class="hint"><svg viewBox="0 0 24 24"><path d="M6 9C0 10 0 16 12 16s12-6 6-7m-9 4 3 3-3 3M12 3v7"/></svg>Arraste para girar · Toque para explorar</div>
   </div>
  </div>
 </section>
@@ -221,11 +221,11 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 
 <section class="band" id="jogo" aria-labelledby="gameTitle"><div class="wrap">
  <div class="head"><span class="eyebrow">Jogo por gestos</span><h2 id="gameTitle">Passa o bloco</h2>
- <p>Leve cinco cubos para a caixa da direita. Mova a mão de um lado para o outro. A garra pega e solta cada cubo sozinha.</p></div>
+ <p>Leve cinco cubos para a caixa da direita. Desça a mão aberta à esquerda e feche para pegar. Levante o cubo, passe por cima da barreira e abra a mão à direita para soltar.</p></div>
  <div class="arcade">
   <div id="board">
    <div class="gamebar"><strong id="guide" role="status">Vá para a esquerda</strong><span id="score">0 / 5</span></div>
-   <svg id="arena" viewBox="0 0 800 370" aria-hidden="true">
+   <svg id="arena" viewBox="0 0 800 370" tabindex="0" role="group" aria-label="Garra. Use as setas para mover e espaço para abrir ou fechar.">
     <defs>
      <pattern id="dotsGame" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6ad8ff" opacity=".18"/></pattern>
      <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#88a7ce"/></linearGradient>
@@ -242,23 +242,27 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
     <rect x="46" y="18" width="708" height="2" rx="1" fill="#84a8d2"/>
     <path d="M54 252H746L770 310H30Z" fill="#10243e" stroke="#39597e" stroke-width="2"/>
     <path d="M400 252H746L770 310H400Z" fill="#11414b"/>
-    <path d="M400 180V316" stroke="#3e608c" stroke-width="17"/><path d="M400 180V309" stroke="#8ebbe7" stroke-width="5"/>
+    <path id="divider" d="M400 180V316" stroke="#3e608c" stroke-width="17"/><path d="M400 180V309" stroke="#8ebbe7" stroke-width="5"/>
     <path d="M30 310H770L760 347H40Z" fill="url(#boxGame)" stroke="#5785ab" stroke-width="2"/>
     <path d="M32 310H390" stroke="#61caff" stroke-width="5"/><path d="M410 310H768" stroke="#57ebbf" stroke-width="5"/>
     <g font-family="Space Grotesk,sans-serif" font-weight="600" font-size="22" text-anchor="middle"><text x="210" y="337" fill="#c5eaff">Pegar</text><text x="590" y="337" fill="#a2ffe0">Soltar</text></g>
     <g id="cubes"></g>
     <g id="crane">
-     <path d="M0 21V93" stroke="#516c93" stroke-width="16"/><path d="M-3 21V93" stroke="#adccef" stroke-width="4"/>
+     <path id="cable" d="M0 21V93" stroke="#516c93" stroke-width="16"/><path id="cableLight" d="M-3 21V93" stroke="#adccef" stroke-width="4"/>
      <rect x="-32" y="7" width="64" height="30" rx="9" fill="url(#steel)"/><rect x="-19" y="18" width="38" height="7" rx="3" fill="#0b2745"/>
-     <path d="M-18 87 -42 109 -34 140M18 87 42 109 34 140" stroke="#b4d5f2" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-     <rect x="-30" y="65" width="60" height="33" rx="11" fill="url(#steel)"/><circle cy="81" r="12" fill="#173258"/><circle cy="81" r="7" fill="#63dfff"/>
+     <g id="claw"><path id="jaws" d="M-18 87 -47 109 -41 140M18 87 47 109 41 140" stroke="#b4d5f2" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="-30" y="65" width="60" height="33" rx="11" fill="url(#steel)"/><circle cy="81" r="12" fill="#173258"/><circle cy="81" r="7" fill="#63dfff"/></g>
     </g>
    </svg>
-   <div class="gamepads"><button id="leftPad" aria-label="Esquerda, pegar bloco">← Pegar</button><button id="rightPad" aria-label="Direita, soltar bloco">Soltar →</button></div>
+   <div class="gamepads">
+    <button id="leftPad" aria-label="Esquerda">←</button><button id="upPad" aria-label="Subir">↑</button>
+    <button id="gripPad">Fechar</button>
+    <button id="downPad" aria-label="Descer">↓</button><button id="rightPad" aria-label="Direita">→</button>
+   </div>
   </div>
   <div class="playpanel">
    <h3>Jogue no seu ritmo</h3>
-   <p>Sem cronômetro. Basta mostrar a palma e mover um pouco para cada lado.</p>
+   <p>Mova a palma para guiar a garra. Sem câmera, use as setas e a barra de espaço ou arraste a garra e toque no botão central.</p>
    <video id="gameVideo" muted playsinline hidden></video>
    <button id="gameCam">Jogar com câmera</button>
    <p id="gameInfo" role="status">A imagem fica no seu dispositivo. Você também pode tocar nas setas ou usar o teclado.</p>

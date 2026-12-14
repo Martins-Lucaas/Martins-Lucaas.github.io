@@ -24,3 +24,11 @@
 @media(max-width:900px){.arcade{grid-template-columns:1fr}.playpanel{gap:10px}.playpanel h3{display:none}#board{padding:16px 8px}.gamepads button{font-size:14px;padding:0 8px}.gamebar{padding:0 8px 12px}#gameVideo{height:86px}.playpanel p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#crane,#cubes use{transition:none}}
 #btrk[hidden]{display:none}
+#arena{touch-action:none;cursor:move}
+#arena:focus-visible{outline:2px solid var(--cy)}
+#crane,#claw,#cubes use{transition:transform .075s linear}
+.gamepads{gap:8px;padding-inline:0}
+.gamepads button{padding:0;min-height:46px;font-size:21px}
+.gamepads #gripPad{flex:1.75;font-size:15px}
+@media(max-width:460px){.gamepads{gap:4px}.gamepads button{min-height:40px}.gamepads #gripPad{font-size:13px}.gamebar{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#crane,#claw,#cubes use{transition:none}}

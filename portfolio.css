@@ -71,3 +71,15 @@ body .card{border-radius:16px}
 }
 .stage.static{touch-action:auto;cursor:auto;min-height:auto;display:grid;place-items:center}
 .stage.static img{width:100%}
+.regionTip,.regionPanel{position:absolute;z-index:3;background:#071426f5;border:1px solid #4a799d;box-shadow:0 10px 35px #0006;border-radius:16px;color:#eff7ff}
+.regionTip{pointer-events:none;padding:7px 12px;font-size:13px;max-width:90%;width:max-content}
+.regionPanel{bottom:2%;width:min(94%,465px);padding:16px 40px 13px 18px;font-size:14px}
+.regionPanel strong{color:#ffcb88}
+.regionPanel p{margin-top:6px}
+.regionPanel button{font-size:13px;min-height:32px;padding:0;border:0;color:var(--cy);background:transparent}
+.regionPanel .regionClose{position:absolute;right:5px;top:6px;font-size:24px;width:36px}
+.regionPanel [hidden]{display:none}
+@media(max-width:760px){.regionPanel{font-size:13px}.hint{font-size:11px}}
+.visual .soundSwitch{position:absolute;top:5%;right:9%;font-size:12px;background:#0a192dcc;border:1px solid #344e70;color:#b9dcff;min-height:34px;padding:0 13px;z-index:2}
+.visual .soundSwitch[hidden]{display:none}
+@media(max-width:760px){.visual .soundSwitch{top:0;right:6%}}

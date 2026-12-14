@@ -4,3 +4,9 @@ Source files pial_left.gii.gz and pial_right.gii.gz. Reoriented, quantized, merg
 CR10 and COVVI geometry simplified from cr10grasp/src/cra_description and hand_pack (linear_covvi_hand_gazebo.urdf and PecasProtese.stl). Demonstration only.
 MediaPipe Tasks Vision 0.10.22-rc.20250304 (Apache 2.0, see robot/mediapipe-LICENSE.txt).
 Hand Landmarker float16 v1 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+atlas.bin — Desikan–Killiany cortical labels on fsaverage 10k per hemisphere via TemplateFlow. Hemispheres L and R, den-10k_atlas-Desikan2006_seg-aparc_dseg.label.gii.
+https://github.com/templateflow/tpl-fsaverage
+https://pubmed.ncbi.nlm.nih.gov/16530430/
+Educational summaries of regional functions, not a map of individual brain activity.
+https://www.ncbi.nlm.nih.gov/books/NBK10811/
+https://www.ncbi.nlm.nih.gov/sites/books/NBK603724/table/article-148754.table1/
