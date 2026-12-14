@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#050912">
 <meta name="description" content="Lucas Martins desenvolve hardware, placas, sites e aplicativos, além de soluções de IoT e automação para controle de temperatura, velocidade e pressão.">
 <link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="robot/lab.css">
 <link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="lm.svg">
 <style>
@@ -166,7 +167,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
  <a class="mark" href="#inicio" aria-label="Lucas Martins, início"><img src="lm.svg" width="52" height="34" alt=""></a>
- <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Início</a><a href="#hardware">Hardware</a><a href="#placas">Placas 3D</a><a href="#apps">Sites e apps</a><a href="#conexoes">IoT e automação</a><a href="#como">Processo</a></nav>
+ <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Início</a><a href="#robo">Robô 3D</a><a href="#hardware">Hardware</a><a href="#placas">Placas 3D</a><a href="#apps">Sites e apps</a><a href="#conexoes">IoT e automação</a><a href="#como">Processo</a></nav>
  <a class="talk" href="#contato">Vamos conversar <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div></header>
@@ -196,6 +197,26 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 <a href="#apps"><svg viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12-12 5 6-5 6M15 3 9 21"/></svg>Sites e apps</a>
 <a href="#conexoes"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 18h8M6 15l5-7m2 0 5 7"/></svg>IoT e automação</a>
 </div></nav>
+
+<section class="band" id="robo" aria-labelledby="robotTitle"><div class="wrap">
+ <div class="head"><span class="eyebrow">Simulador interativo</span><h2 id="robotTitle">Controle o braço robótico</h2><p>Movimente os seis eixos do CR10 e teste a mão COVVI. Com a câmera, a mão virtual acompanha os gestos dos seus dedos.</p></div>
+ <div class="lab">
+  <div id="viewport">
+   <div class="hud"><span>CR10 + COVVI</span><button id="focusHand">Ampliar mão</button></div>
+   <div id="render"></div>
+   <div class="labfoot"><span id="labhint">Carregando modelo…</span><div><button id="out" aria-label="Afastar">−</button><button id="in" aria-label="Aproximar">+</button></div></div>
+   <video id="webcam" playsinline muted hidden></video>
+  </div>
+  <div id="console">
+   <div class="modes"><button aria-pressed="true" id="armMode">Braço</button><button id="handMode" aria-pressed="false">Mão</button><button id="reset">Restaurar</button></div>
+   <div id="sliders"></div>
+   <div id="poses"></div>
+   <button id="camera"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg><span>Ativar câmera</span></button>
+   <label id="followBox" hidden><input id="follow" type="checkbox"> Mover também o braço com a palma</label>
+   <p id="cameraInfo" role="status">Opcional. A imagem é processada no seu dispositivo, sem gravação ou envio de vídeo.</p>
+  </div>
+ </div>
+</div></section>
 
 <section class="band" id="hardware"><div class="wrap">
   <div class="head"><span class="eyebrow">Eletrônica e robótica</span><h2>Projetos de hardware</h2><p>Eletrônica, firmware, peças modeladas em 3D e testes de bancada. Toque em um projeto para ver vídeos e imagens.</p></div>
@@ -287,7 +308,7 @@ ilha:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidde
 const P=[
 {s:"hw",id:"carro",tag:"Hardware e modelagem 3D",t:"Carrinho autônomo para maquetes",d:"Carro em escala 1:44 que percorre sozinho a rua de uma maquete. O chassi foi desenhado junto com a eletrônica, a direção é por servo e o percurso é em laço, apresentado em renders sobre a própria maquete.",m:["Modelagem 3D","Render","Eletrônica embarcada","Servo"],
  g:[{i:"m/carro-sim.jpg",c:"Carrinho na rua da maquete"},{i:"m/carro-cad.jpg",c:"Modelo 3D do carrinho"},{i:"m/carro-maquete.jpg",c:"Vista geral do percurso em laço"}]},
-{s:"hw",id:"celula",tag:"Automação",t:"Célula robótica com simulação",d:"Braço industrial de 6 eixos e mão robótica sincronizados com o simulador. O mesmo programa comanda a simulação e o robô real, então dá para testar tudo antes de ligar a máquina.",m:["Automação","Robótica","Visão computacional","Simulação"],
+{s:"hw",id:"celula",tag:"Automação",go:["robo","Controlar robô 3D"],t:"Célula robótica com simulação",d:"Braço industrial de 6 eixos e mão robótica sincronizados com o simulador. O mesmo programa comanda a simulação e o robô real, então dá para testar tudo antes de ligar a máquina.",m:["Automação","Robótica","Visão computacional","Simulação"],
  g:[{v:"m/gemeo.mp4",p:"m/gemeo.jpg",c:"Braço, mão robótica e simulação andando juntos"},{v:"m/drag.mp4",p:"m/drag.jpg",c:"O braço é guiado à mão e a simulação acompanha"},{i:"m/celula-sim.jpg",c:"Separação de objetos por cor na simulação"},{i:"m/celula-pick.jpg",c:"Aproximação para pegar o objeto"}]},
 {s:"hw",id:"joelho",tag:"Dispositivo vestível",t:"Dispositivo vestível com aplicativo",d:"Equipamento preso à perna que mede o ângulo do joelho e devolve a informação ao usuário por estímulo pneumático. Caixa projetada em 3D, eletrônica embarcada e aplicativo de acompanhamento.",m:["Eletrônica embarcada","Pneumática","Caixa em 3D","App"],
  g:[{i:"m/joelho-foto.jpg",c:"Protótipo montado, com a placa, a bomba e a bateria na caixa impressa em 3D"},{i:"m/joelho-cad.jpg",c:"Modelo 3D da caixa com as placas"},{i:"m/joelho-celular.jpg",c:"Aplicativo no celular: pressão, ângulo, bateria e controle da bomba",vert:1},{i:"m/joelho-app.jpg",c:"Versão para computador com a telemetria completa"},{i:"m/joelho-dados.jpg",c:"Coleta de dados com gráficos e exportação"},{i:"m/joelho-ensaio.jpg",c:"Ensaio do controle de pressão da bomba e da válvula"}]},
@@ -296,8 +317,8 @@ const P=[
 {s:"hw",id:"maquete",tag:"Internet das coisas",t:"Maquete com LED por apartamento",d:"Maquete de empreendimento com LEDs endereçáveis em cada unidade. O controlador consulta o sistema de vendas pela internet e acende em vermelho o que já foi vendido.",m:["Wi-Fi","LEDs endereçáveis","Integração com sistema"],art:"maq",go:["conexoes","Testar a maquete"]},
 {s:"hw",id:"teclado",tag:"Eletrônica analógica",t:"Teclado eletrônico",d:"Instrumento musical analógico com oscilador próprio, controle de volume e gabinete modelado e renderizado em 3D.",m:["Eletrônica analógica","Gabinete em 3D","Render"],
  g:[{i:"m/teclado.jpg",c:"Render do teclado montado"}]},
-{s:"app",id:"iara",tag:"Meu aplicativo",t:"Iara, assistente de finanças e agenda",d:"A Iara organiza gastos, receitas, cartões e compromissos. Você manda uma mensagem ou a foto do cupom fiscal, a IA lê e lança tudo, acompanha faturas e saldo e lembra a agenda do dia. Funciona no navegador, instala no celular e responde por bot de mensagens.",m:["Aplicativo web","Instala no celular","IA","Bot de mensagens"],
- l:[["Instagram da Iara","https://www.instagram.com/iara.assistente/"]],
+{s:"app",id:"iara",tag:"Aplicativo em destaque",t:"Iara · Finanças e agenda",d:"A Iara organiza gastos, receitas, cartões e compromissos. Você manda uma mensagem ou a foto do cupom fiscal, a IA lê e lança tudo, acompanha faturas e saldo e lembra a agenda do dia. Funciona no navegador, instala no celular e responde por bot de mensagens.",m:["Aplicativo web","Instala no celular","IA","Bot de mensagens"],
+ l:[["Acessar a Iara","https://iaraassistence.tech/"],["Instagram da Iara","https://www.instagram.com/iara.assistente/"]],
  g:[{v:"m/iara-financas.mp4",p:"m/iara-financas.jpg",c:"Apresentação: finanças"},{v:"m/iara-agenda.mp4",p:"m/iara-agenda.jpg",c:"Apresentação: agenda"}]},
 {s:"app",id:"cardapios",tag:"Sites",t:"Cardápios digitais",d:"Cardápios online para confeitarias e salgadeiras, com carrossel de produtos, contagem regressiva e pedido direto pelo WhatsApp. Dois modelos prontos para personalizar.",m:["Site para celular","Pedido pelo WhatsApp","Publicação rápida"],
  l:[["Modelo completo","https://menudigitalbr.github.io/"],["Modelo simples","https://menudigitalbr.github.io/simples/"]],
@@ -316,6 +337,11 @@ const pic=p=>p.g?`<button class="pic" data-id="${p.id}" aria-label="Abrir galeri
 const card=p=>`<article class="card">${pic(p)}<div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.l||p.go?`<div class="links">${(p.l||[]).map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join("")}${p.go?`<button data-go="${p.go[0]}">${esc(p.go[1])}</button>`:""}</div>`:""}<div class="chips">${p.m.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`;
 const fill=(el,s)=>{$(el).innerHTML=P.filter(p=>p.s==s).map(card).join("");[...$(el).children].forEach((c,i)=>{c.classList.add("pop","tilt");c.style.setProperty("--d",(i%3)*.08+"s")})};
 fill("hwgrid","hw");fill("appgrid","app");
+const iara=$("appgrid").firstElementChild;
+iara.id="iara";
+iara.classList.remove("tilt");
+iara.querySelector(".pic").outerHTML='<div class="iaraVideos">'+P.find(p=>p.id==="iara").g.map((v,i)=>`<button class="pic" data-id="iara" data-i="${i}" aria-label="Ver vídeo de ${i?"agenda":"finanças"} da Iara"><img loading="lazy" src="${v.p}" alt="">${play}</button>`).join("")+'</div>';
+iara.querySelector(".tag").insertAdjacentHTML("beforebegin",'<img width="54" height="54" src="m/iara.png" loading="lazy" alt="">');
 
 const mon=P.find(p=>p.id=="monitor");
 $("bthumbs").innerHTML=mon.g.map((g,i)=>`<button data-id="monitor" data-i="${i}" aria-label="Ver ${esc(g.c)}"><img src="${g.i}" alt="" loading="lazy"></button>`).join("");
@@ -575,5 +601,6 @@ const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){initPCB();pio.d
 }
 </script>
 <script src="portfolio.js"></script>
+<script src="robot/lab.js" defer></script>
 </body>
 </html>
