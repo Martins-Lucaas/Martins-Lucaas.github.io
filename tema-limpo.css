@@ -222,3 +222,7 @@ h3{font-size:clamp(19px,1.6vw,22px)}
 /* telas escuras dentro das faixas claras */
 .lt .instrument,.lt #plant,.lt .stage,.lt #viewport{color:#f5f5f7;--ink:#f5f5f7;--mute:#a1a1a6;--line:rgba(255,255,255,.09)}
 .lt #modelLabel,.lt .hint3d{color:#d2d2d7}
+/* revisão 4: ordem dos portfólios mais seguidos (sobre, trajetória, projetos, experimente, contato) */
+#hwgrid [data-project=celula],#hwgrid [data-project=joelho],#appgrid #iara{display:none!important}
+#orcamento .steps{margin:0 0 clamp(28px,4vw,44px)}
+#como .head p{max-width:34em}

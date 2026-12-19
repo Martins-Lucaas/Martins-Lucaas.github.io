@@ -182,7 +182,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
  <a class="mark" href="#inicio" aria-label="Lucas Martins, home"><img src="lm.svg" width="52" height="34" alt=""></a>
- <nav class="menu" id="menu" aria-label="Main"><a href="#inicio" class="moreNav">Home</a><a href="#robo" class="">3D robot</a><a href="#jogo" class="moreNav">Game</a><a href="#hardware" class="">Hardware</a><a href="#placas" class="">3D boards</a><a href="#apps" class="">Web & apps</a><a href="#conexoes" class="moreNav">IoT</a><a href="#automacao" class="">Automation</a><a href="#casos" class="moreNav">Case studies</a><a href="#curriculo" class="">Résumé</a><a href="#orcamento" class="moreNav">Project brief</a></nav>
+ <nav class="menu" id="menu" aria-label="Main"><a href="#como">About</a><a href="#curriculo">Background</a><a href="#destaques">Projects</a><a href="#robo">Try it</a><a href="#orcamento">Contact</a></nav>
  <a id="language" lang="pt-BR" href="index.html" aria-label="Português">PT</a>
 <a class="talk" href="#orcamento">Get in touch <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -207,6 +207,11 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
  </div>
 </section>
+<section class="band chap lt" id="como"><div class="wrap">
+  <div class="head"><span class="eyebrow">About</span><h2>Electronics and software in one project</h2><p>I am a biomedical engineer and a master’s student in Biomedical Engineering at UFU, focused on neuroengineering and robotics.</p></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+<section class="band plus chap dk" id="curriculo"><div class="wrap"><div class="head"><span class="eyebrow">Background</span><h2>Education and experience</h2></div><div id="resume"></div></div></section>
 <section class="band chap lt" id="destaques"><div class="wrap">
  <div class="head"><span class="eyebrow">Projects</span><h2>Featured</h2></div>
  <div class="feat"><article class="tile"><button class="shot" data-id="celula" aria-label="Robotic cell with simulation"><img src="m/celula-sim.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Robotics</span><h3>Robotic cell with simulation</h3><p>Arm and robotic hand tested in simulation before the real machine.</p><div class="links"><button class="solid" data-id="celula">Watch videos</button><button data-go="robo">Control the robot</button></div></div></article><article class="tile"><button class="shot" data-go="placas" aria-label="From schematic to finished board"><img src="m/placa-monitor.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Circuit boards</span><h3>From schematic to finished board</h3><p>Every board is checked in 3D before it goes to fabrication.</p><div class="links"><button class="solid" data-go="placas">Explore in 3D</button></div></div></article><article class="tile"><button class="shot" data-id="iara" aria-label="Iara Finance"><img src="m/iara-financas.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">App</span><h3>Iara Finance</h3><p>Spending and schedule organized by message, with AI.</p><div class="links"><button class="solid" data-id="iara">Watch videos</button><a class="btn" href="https://iaraassistence.tech/" target="_blank" rel="noopener">Open Iara ↗</a></div></div></article><article class="tile"><button class="shot" data-id="joelho" aria-label="Knee wearable"><img src="m/joelho-cad.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Wearable device</span><h3>Knee wearable</h3><p>Measures knee angle and responds with pneumatic feedback.</p><div class="links"><button class="solid" data-id="joelho">View photos</button></div></div></article></div>
@@ -311,8 +316,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
   <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>I also develop boards under non-disclosure agreements. Those projects are kept private.</p>
 </div></section>
-<section class="band chap lt" id="conexoes"><div class="wrap">
-  <div class="head"><span class="eyebrow">IoT and automation</span><h2>From sensor to dashboard</h2><p>Temperature, speed, pressure and motion, measured and controlled.</p></div>
+<section class="band sub dk" id="conexoes"><div class="wrap">
+  <div class="head"><h2>IoT and automation</h2><p>From sensor to dashboard: temperature, speed, pressure and motion.</p></div>
   <div class="ex seg" id="ex"></div>
   <div class="flow" id="flow"></div>
   <p class="exdesc" id="exdesc"></p>
@@ -327,14 +332,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
     </div>
   </div>
 </div></section>
-<section class="band plus sub lt" id="automacao"><div class="wrap"><div class="head"><h2>Automation bench</h2><p>Set a target and compare three processes.</p></div><div class="bench" id="industrial"></div></div></section>
-<section class="band chap dk" id="como"><div class="wrap">
-  <div class="head"><span class="eyebrow">How I work</span><h2>From idea to delivery</h2><p>Electronics and software in one place, with online meetings.</p></div>
-  <div class="svc" id="svc"></div>
-  <div class="steps" id="steps"></div>
-</div></section>
-<section class="band plus sub dk" id="curriculo"><div class="wrap"><div class="head"><h2>Background</h2></div><div id="resume"></div></div></section>
-<section class="band plus chap lt" id="orcamento"><div class="wrap"><div class="head"><span class="eyebrow">Contact</span><h2>Get a quote</h2><p>Pick the services, review the message and send it.</p></div><div id="brief"></div></div></section>
+<section class="band plus sub dk" id="automacao"><div class="wrap"><div class="head"><h2>Automation bench</h2><p>Set a target and compare three processes.</p></div><div class="bench" id="industrial"></div></div></section>
+<section class="band plus chap lt" id="orcamento"><div class="wrap"><div class="head"><span class="eyebrow">Contact</span><h2>Get a quote</h2><p>Pick the services, review the message and send it.</p></div><div class="steps" id="steps"></div><div id="brief"></div></div></section>
 <section class="band sub lt" id="contato"><div class="wrap">
   <div class="cta">
     <div><h2>Prefer another channel?</h2><p>I reply by email or LinkedIn.</p></div>
