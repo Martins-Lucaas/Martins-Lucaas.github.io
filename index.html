@@ -182,7 +182,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
  <a class="mark" href="#inicio" aria-label="Lucas Martins, início"><img src="lm.svg" width="52" height="34" alt=""></a>
- <nav class="menu" id="menu" aria-label="Principal"><a href="#inicio" class="moreNav">Início</a><a href="#robo" class="">Robô 3D</a><a href="#jogo" class="moreNav">Jogo</a><a href="#hardware" class="">Hardware</a><a href="#placas" class="">Placas 3D</a><a href="#apps" class="">Sites e apps</a><a href="#conexoes" class="moreNav">IoT</a><a href="#automacao" class="">Automação</a><a href="#casos" class="moreNav">Estudos de caso</a><a href="#curriculo" class="">Currículo</a><a href="#orcamento" class="moreNav">Orçamento</a></nav>
+ <nav class="menu" id="menu" aria-label="Principal"><a href="#destaques">Projetos</a><a href="#robo">Experimente</a><a href="#conexoes">IoT</a><a href="#como">Como trabalho</a><a href="#orcamento">Orçamento</a></nav>
  <a id="language" lang="en" href="en.html" aria-label="English">EN</a>
 <a class="talk" href="#orcamento">Vamos conversar <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -196,7 +196,7 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
    <p class="role">Hardware <span>&amp;</span> Software</p>
    <p class="intro">Engenheiro biomédico e mestrando na UFU. Desenvolvo placas, aplicativos e soluções de IoT para monitorar e automatizar processos.</p>
    <div class="actions">
-    <a class="explore" href="#hardware">Ver projetos <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    <a class="explore" href="#destaques">Ver projetos <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
     <a href="https://github.com/Martins-Lucaas" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="brand"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.8-.25.8-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.59-.29-5.3-1.29-5.3-5.75 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.31 5.74.42.37.79 1.08.79 2.18v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></svg></a>
     <a href="https://www.linkedin.com/in/martinsengbio/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="brand"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M4 9h3v11H4zm1.5-5a1.8 1.8 0 1 0 .01 3.6A1.8 1.8 0 0 0 5.5 4M10 9h3v1.5q1-1.8 3.5-1.8 4 0 4 5V20H17v-6q0-2.3-1.8-2.3T13.3 14v6H10z"/></svg></a>
    </div>
@@ -207,15 +207,21 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
  </div>
 </section>
-<nav class="areas" aria-label="Áreas de atuação"><div class="wrap">
-<a href="#hardware"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Hardware</a>
-<a href="#placas"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M8 10v6l-5 5M16 14V8l5-5"/></svg>Placas de circuito</a>
-<a href="#apps"><svg viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12-12 5 6-5 6M15 3 9 21"/></svg>Sites e apps</a>
-<a href="#conexoes"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 18h8M6 15l5-7m2 0 5 7"/></svg>IoT e automação</a>
-</div></nav>
-
-<section class="band" id="robo" aria-labelledby="robotTitle"><div class="wrap">
- <div class="head"><span class="eyebrow">Simulador interativo</span><h2 id="robotTitle">Controle o braço robótico</h2><p>Movimente os seis eixos do CR10 e teste a mão COVVI. Com a câmera, a mão virtual acompanha os gestos dos seus dedos.</p></div>
+<section class="band chap lt" id="destaques"><div class="wrap">
+ <div class="head"><span class="eyebrow">Projetos</span><h2>Em destaque</h2></div>
+ <div class="feat"><article class="tile"><button class="shot" data-id="celula" aria-label="Célula robótica com simulação"><img src="m/celula-sim.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Robótica</span><h3>Célula robótica com simulação</h3><p>Braço e mão robótica testados no simulador antes da máquina real.</p><div class="links"><button class="solid" data-id="celula">Ver vídeos</button><button data-go="robo">Controlar o robô</button></div></div></article><article class="tile"><button class="shot" data-go="placas" aria-label="Do esquemático à placa pronta"><img src="m/placa-monitor.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Placas de circuito</span><h3>Do esquemático à placa pronta</h3><p>Cada placa é conferida em 3D antes de ir para a fabricação.</p><div class="links"><button class="solid" data-go="placas">Explorar em 3D</button></div></div></article><article class="tile"><button class="shot" data-id="iara" aria-label="Iara Finanças"><img src="m/iara-financas.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Aplicativo</span><h3>Iara Finanças</h3><p>Gastos e agenda organizados por mensagem, com IA.</p><div class="links"><button class="solid" data-id="iara">Ver vídeos</button><a class="btn" href="https://iaraassistence.tech/" target="_blank" rel="noopener">Acessar a Iara ↗</a></div></div></article><article class="tile"><button class="shot" data-id="joelho" aria-label="Vestível para o joelho"><img src="m/joelho-cad.jpg" alt="" loading="lazy"></button><div><span class="eyebrow">Dispositivo vestível</span><h3>Vestível para o joelho</h3><p>Mede o ângulo do joelho e responde com estímulo pneumático.</p><div class="links"><button class="solid" data-id="joelho">Ver fotos</button></div></div></article></div>
+</div></section>
+<section class="band sub lt" id="hardware"><div class="wrap">
+  <div class="head"><h2>Hardware</h2></div>
+  <div class="grid" id="hwgrid"></div>
+</div></section>
+<section class="band sub lt" id="apps"><div class="wrap">
+  <div class="head"><h2>Sites e aplicativos</h2><p>Sites, apps e bots com IA.</p></div>
+  <div class="grid" id="appgrid"></div>
+</div></section>
+<section hidden class="band plus lt" id="casos"><div class="wrap"><div class="head"><span class="eyebrow">Projetos em detalhe</span><h2>Estudos de caso</h2><p>Explore o desafio, as decisões de projeto e a demonstração de cada solução.</p></div><div id="stories"></div></div></section>
+<section class="band chap dk" id="robo" aria-labelledby="robotTitle"><div class="wrap">
+ <div class="head"><span class="eyebrow">Experimente</span><h2 id="robotTitle">Controle o braço robótico</h2><p>Mova os seis eixos e teste a mão. Com a câmera, ela segue os seus dedos.</p></div>
  <div class="lab">
   <div id="viewport">
    <div class="hud"><span>CR10 + COVVI</span><button id="focusHand">Ampliar mão</button></div>
@@ -234,10 +240,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
  </div>
 </div></section>
-
-<section class="band" id="jogo" aria-labelledby="gameTitle"><div class="wrap">
- <div class="head"><span class="eyebrow">Jogo por gestos</span><h2 id="gameTitle">Passa o bloco</h2>
- <p>Leve cinco cubos para a caixa da direita. Escolha qualquer cor. Desça a mão aberta sobre o cubo e feche quando ele brilhar. Levante o cubo, passe por cima da barreira e abra a mão à direita para soltar.</p></div>
+<section class="band sub dk" id="jogo" aria-labelledby="gameTitle"><div class="wrap">
+ <div class="head"><h2 id="gameTitle">Passa o bloco</h2><p>Leve cinco cubos para a caixa da direita, com a mão ou com as setas.</p></div>
  <div class="arcade">
   <div id="board">
    <div class="gamebar"><strong id="guide" role="status">Vá para a esquerda</strong><span id="score">0 / 5</span></div>
@@ -286,14 +290,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
  </div>
 </div></section>
-
-<section class="band" id="hardware"><div class="wrap">
-  <div class="head"><span class="eyebrow">Eletrônica e robótica</span><h2>Projetos de hardware</h2><p>Eletrônica, firmware, peças modeladas em 3D e testes de bancada. Toque em um projeto para ver vídeos e imagens.</p></div>
-  <div class="grid" id="hwgrid"></div>
-</div></section>
-
-<section class="band dark" id="placas"><div class="wrap">
-  <div class="head"><span class="eyebrow">Placas de circuito</span><h2>Do esquemático à placa montada</h2><p>Escolha uma das cinco placas. Gire o modelo, separe as peças e explore as trilhas. Os componentes têm formas simplificadas.</p></div>
+<section class="band sub dk" id="placas"><div class="wrap">
+  <div class="head"><h2>Placas em 3D</h2><p>Gire, separe as peças e veja as trilhas.</p></div>
   <div class="pcb">
     <div class="stage" id="pcbstage"><span class="hint3d">Arraste para girar</span></div>
     <div class="side">
@@ -313,14 +311,8 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
   </div>
   <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Também desenvolvo placas para empresas sob acordo de confidencialidade. Esses projetos não aparecem nesta página.</p>
 </div></section>
-
-<section class="band" id="apps"><div class="wrap">
-  <div class="head"><span class="eyebrow">Software</span><h2>Sites e aplicativos</h2><p>Sites rápidos no celular, aplicativos instaláveis, painéis e bots com inteligência artificial.</p></div>
-  <div class="grid" id="appgrid"></div>
-</div></section>
-
-<section class="band dark" id="conexoes"><div class="wrap">
-  <div class="head"><span class="eyebrow">Internet das Coisas</span><h2>IoT e automação</h2><p>Desenvolvo sistemas para controlar temperatura, velocidade e pressão. Integro sensores inerciais, como acelerômetros e giroscópios, para medir movimento e vibração.</p><p>Escolha uma aplicação para ver como os dados chegam ao painel.</p></div>
+<section class="band chap lt" id="conexoes"><div class="wrap">
+  <div class="head"><span class="eyebrow">IoT e automação</span><h2>Do sensor ao painel</h2><p>Temperatura, velocidade, pressão e movimento, medidos e controlados.</p></div>
   <div class="ex seg" id="ex"></div>
   <div class="flow" id="flow"></div>
   <p class="exdesc" id="exdesc"></p>
@@ -335,18 +327,17 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
     </div>
   </div>
 </div></section>
-
-<section class="band plus" id="automacao"><div class="wrap"><div class="head"><span class="eyebrow">Bancada 3D</span><h2>Automação industrial</h2><p>Gire o equipamento e ajuste a meta. Compare a resposta de três processos simulados a uma mudança de carga.</p></div><div class="bench" id="industrial"></div></div></section><section class="band plus" id="casos"><div class="wrap"><div class="head"><span class="eyebrow">Projetos em detalhe</span><h2>Estudos de caso</h2><p>Explore o desafio, as decisões de projeto e a demonstração de cada solução.</p></div><div id="stories"></div></div></section><section class="band plus" id="curriculo"><div class="wrap"><div class="head"><span class="eyebrow">Trajetória</span><h2>Currículo</h2><p>Lucas Martins Primo · Engenharia Biomédica, neuroengenharia e robótica.</p></div><div id="resume"></div></div></section>
-<section class="band" id="como"><div class="wrap">
-  <div class="head"><span class="eyebrow">Como trabalho</span><h2>Da ideia à entrega</h2><p>Como faço a eletrônica e o software, seu projeto não precisa passar por vários fornecedores. Todo o atendimento é online, por videochamada ou ligação.</p></div>
+<section class="band plus sub lt" id="automacao"><div class="wrap"><div class="head"><h2>Bancada de automação</h2><p>Ajuste a meta e compare três processos.</p></div><div class="bench" id="industrial"></div></div></section>
+<section class="band chap dk" id="como"><div class="wrap">
+  <div class="head"><span class="eyebrow">Como trabalho</span><h2>Da ideia à entrega</h2><p>Eletrônica e software num só lugar, com atendimento online.</p></div>
   <div class="svc" id="svc"></div>
   <div class="steps" id="steps"></div>
 </div></section>
-
-<section class="band plus" id="orcamento"><div class="wrap"><div class="head"><span class="eyebrow">Vamos conversar</span><h2>Solicite um orçamento</h2><p>Escolha os serviços para adaptar as perguntas. Revise a mensagem e abra o WhatsApp ou o e-mail para enviar.</p></div><div id="brief"></div></div></section>
-<section class="band" id="contato" style="padding-top:0"><div class="wrap">
+<section class="band plus sub dk" id="curriculo"><div class="wrap"><div class="head"><h2>Trajetória</h2></div><div id="resume"></div></div></section>
+<section class="band plus chap lt" id="orcamento"><div class="wrap"><div class="head"><span class="eyebrow">Contato</span><h2>Peça um orçamento</h2><p>Marque os serviços, revise a mensagem e envie.</p></div><div id="brief"></div></div></section>
+<section class="band sub lt" id="contato"><div class="wrap">
   <div class="cta">
-    <div><h2>Tem um projeto em mente?</h2><p>Me conte sobre o seu projeto. Vou avaliar o que você precisa e responder com uma proposta.</p></div>
+    <div><h2>Prefere outro canal?</h2><p>Respondo por e-mail ou LinkedIn.</p></div>
     <div class="list">
       <a href="mailto:lucaspmartins14@gmail.com">E-mail<small>lucaspmartins14@gmail.com</small></a>
       <a href="https://www.linkedin.com/in/martinsengbio/" target="_blank" rel="noopener">LinkedIn<small>linkedin.com/in/martinsengbio</small></a>
@@ -369,7 +360,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const play='<span class="play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span>';
 
-const BG="#0b0b0c",LN="#2c2c2e",MU="#a1a1a6",CY="#2997ff",VI="#2997ff",CU="#f0a45b",INK="#f5f5f7";
+const BG="#1c1c1e",LN="#2c2c2e",MU="#a1a1a6",CY="#2997ff",VI="#2997ff",CU="#f0a45b",INK="#f5f5f7";
 const ART={
 maq:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="100" y="20" width="120" height="160" rx="4" fill="#18181b" stroke="${LN}"/>${Array.from({length:20},(_,k)=>{const c=k%4,r=Math.floor(k/4),sold=[1,6,9,14,19].includes(k);return `<rect x="${110+c*27}" y="${30+r*29}" width="20" height="18" rx="3" fill="${sold?"#ff453a":"#30d158"}" opacity="${sold?1:.8}"/>`}).join("")}<rect x="70" y="180" width="180" height="5" fill="${LN}"/><path d="M240 150h40v-60" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="280" cy="84" r="7" fill="${CY}"/></svg>`,
 qr:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="110" y="18" width="100" height="168" rx="16" fill="#18181b" stroke="${LN}"/>${Array.from({length:49},(_,k)=>{const x=k%7,y=Math.floor(k/7),on=((x*3+y*5+x*y)%4)<2||(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);return on?`<rect x="${125+x*10}" y="${40+y*10}" width="10" height="10" fill="${INK}"/>`:""}).join("")}<path d="M125 128h70" stroke="${CY}" stroke-width="3"/><path d="M128 156q10-12 20 0t20 0 20 0" stroke="${VI}" stroke-width="2.5" fill="none"/></svg>`,
@@ -377,27 +368,27 @@ tele:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidde
 ilha:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient></defs><rect width="320" height="200" fill="${BG}"/><rect x="30" y="40" width="260" height="140" rx="10" fill="#18181b" stroke="${LN}"/><rect x="90" y="18" width="140" height="34" rx="17" fill="#000" stroke="url(#gi)" stroke-width="1.5"/><circle cx="110" cy="35" r="6" fill="${CY}"/><rect x="124" y="31" width="70" height="8" rx="4" fill="${INK}" opacity=".85"/><rect x="200" y="31" width="18" height="8" rx="4" fill="${MU}"/>${[0,1,2,3].map(k=>`<rect x="50" y="${80+k*22}" width="${180-k*30}" height="8" rx="4" fill="#2c2c2e"/>`).join("")}</svg>`};
 
 const P=[
-{s:"hw",id:"carro",tag:"Hardware e modelagem 3D",t:"Carrinho autônomo para maquetes",d:"Carro em escala 1:44 que percorre sozinho a rua de uma maquete. O chassi foi desenhado junto com a eletrônica, a direção é por servo e o percurso é em laço, apresentado em renders sobre a própria maquete.",m:["Modelagem 3D","Render","Eletrônica embarcada","Servo"],
+{s:"hw",id:"carro",tag:"Hardware e modelagem 3D",t:"Carrinho autônomo para maquetes",d:"Carro em escala 1:44 que percorre sozinho a rua da maquete.",m:["Modelagem 3D","Render","Eletrônica embarcada","Servo"],
  g:[{i:"m/carro-sim.jpg",c:"Carrinho na rua da maquete"},{i:"m/carro-cad.jpg",c:"Modelo 3D do carrinho"},{i:"m/carro-maquete.jpg",c:"Vista geral do percurso em laço"}]},
-{s:"hw",id:"celula",tag:"Automação",go:["robo","Controlar robô 3D"],t:"Célula robótica com simulação",d:"Braço industrial de 6 eixos e mão robótica sincronizados com o simulador. O mesmo programa comanda a simulação e o robô real, então dá para testar tudo antes de ligar a máquina.",m:["Automação","Robótica","Visão computacional","Simulação"],
+{s:"hw",id:"celula",tag:"Automação",go:["robo","Controlar robô 3D"],t:"Célula robótica com simulação",d:"Braço de 6 eixos e mão robótica comandados pelo mesmo programa do simulador.",m:["Automação","Robótica","Visão computacional","Simulação"],
  g:[{v:"m/gemeo.mp4",p:"m/gemeo.jpg",c:"Braço, mão robótica e simulação andando juntos"},{v:"m/drag.mp4",p:"m/drag.jpg",c:"O braço é guiado à mão e a simulação acompanha"},{i:"m/celula-sim.jpg",c:"Separação de objetos por cor na simulação"},{i:"m/celula-pick.jpg",c:"Aproximação para pegar o objeto"}]},
-{s:"hw",id:"joelho",tag:"Dispositivo vestível",t:"Dispositivo vestível com aplicativo",d:"Equipamento preso à perna que mede o ângulo do joelho e devolve a informação ao usuário por estímulo pneumático. Caixa projetada em 3D, eletrônica embarcada e aplicativo de acompanhamento.",m:["Eletrônica embarcada","Pneumática","Caixa em 3D","App"],
+{s:"hw",id:"joelho",tag:"Dispositivo vestível",t:"Dispositivo vestível com aplicativo",d:"Mede o ângulo do joelho e responde com estímulo pneumático. Caixa em 3D e app.",m:["Eletrônica embarcada","Pneumática","Caixa em 3D","App"],
  g:[{i:"m/joelho-foto.jpg",c:"Protótipo montado, com a placa, a bomba e a bateria na caixa impressa em 3D"},{i:"m/joelho-cad.jpg",c:"Modelo 3D da caixa com as placas"},{i:"m/joelho-celular.jpg",c:"Aplicativo no celular: pressão, ângulo, bateria e controle da bomba",vert:1},{i:"m/joelho-app.jpg",c:"Versão para computador com a telemetria completa"},{i:"m/joelho-dados.jpg",c:"Coleta de dados com gráficos e exportação"},{i:"m/joelho-ensaio.jpg",c:"Ensaio do controle de pressão da bomba e da válvula"}]},
-{s:"hw",id:"oxi",tag:"Saúde e sensores",t:"Oxímetro de pulso com aplicativo",d:"Placa com sensor óptico no dedo que mede a oxigenação do sangue e os batimentos. O aplicativo recebe os dados pelo Wi-Fi e desenha as curvas em tempo real.",m:["Sensor óptico","Eletrônica analógica","Wi-Fi","App"],
+{s:"hw",id:"oxi",tag:"Saúde e sensores",t:"Oxímetro de pulso com aplicativo",d:"Mede oxigenação e batimentos e mostra as curvas no app, pelo Wi-Fi.",m:["Sensor óptico","Eletrônica analógica","Wi-Fi","App"],
  g:[{i:"m/oxi-app.jpg",c:"Aplicativo mostrando oxigenação, batimentos e as curvas do sensor"},{i:"m/oxi-sinal.jpg",c:"Sinal do sensor conferido no osciloscópio"}]},
-{s:"hw",id:"maquete",tag:"Internet das coisas",t:"Maquete com LED por apartamento",d:"Maquete de empreendimento com LEDs endereçáveis em cada unidade. O controlador consulta o sistema de vendas pela internet e acende em vermelho o que já foi vendido.",m:["Wi-Fi","LEDs endereçáveis","Integração com sistema"],art:"maq",go:["conexoes","Testar a maquete"]},
-{s:"hw",id:"teclado",tag:"Eletrônica analógica",t:"Teclado eletrônico",d:"Instrumento musical analógico com oscilador próprio, controle de volume e gabinete modelado e renderizado em 3D.",m:["Eletrônica analógica","Gabinete em 3D","Render"],
+{s:"hw",id:"maquete",tag:"Internet das coisas",t:"Maquete com LED por apartamento",d:"LEDs em cada apartamento que acendem conforme as vendas.",m:["Wi-Fi","LEDs endereçáveis","Integração com sistema"],art:"maq",go:["conexoes","Testar a maquete"]},
+{s:"hw",id:"teclado",tag:"Eletrônica analógica",t:"Teclado eletrônico",d:"Instrumento analógico com oscilador próprio e gabinete em 3D.",m:["Eletrônica analógica","Gabinete em 3D","Render"],
  g:[{i:"m/teclado.jpg",c:"Render do teclado montado"}]},
-{s:"app",id:"iara",tag:"Aplicativo em destaque",t:"Iara · Finanças e agenda",d:"A Iara organiza gastos, receitas, cartões e compromissos. Você manda uma mensagem ou a foto do cupom fiscal, a IA lê e lança tudo, acompanha faturas e saldo e lembra a agenda do dia. Funciona no navegador, instala no celular e responde por bot de mensagens.",m:["Aplicativo web","Instala no celular","IA","Bot de mensagens"],
+{s:"app",id:"iara",tag:"Aplicativo em destaque",t:"Iara · Finanças e agenda",d:"Gastos, cartões e agenda organizados por mensagem ou pela foto do cupom.",m:["Aplicativo web","Instala no celular","IA","Bot de mensagens"],
  l:[["Acessar a Iara","https://iaraassistence.tech/"],["Instagram da Iara","https://www.instagram.com/iara.assistente/"]],
  g:[{v:"m/iara-financas.mp4",p:"m/iara-financas.jpg",c:"Apresentação: finanças"},{v:"m/iara-agenda.mp4",p:"m/iara-agenda.jpg",c:"Apresentação: agenda"}]},
-{s:"app",id:"cardapios",tag:"Sites",t:"Cardápios digitais",d:"Cardápios online para confeitarias e salgadeiras, com carrossel de produtos, contagem regressiva e pedido direto pelo WhatsApp. Dois modelos prontos para personalizar.",m:["Site para celular","Pedido pelo WhatsApp","Publicação rápida"],
+{s:"app",id:"cardapios",tag:"Sites",t:"Cardápios digitais",d:"Cardápios online com pedido direto pelo WhatsApp.",m:["Site para celular","Pedido pelo WhatsApp","Publicação rápida"],
  l:[["Modelo completo","https://menudigitalbr.github.io/"],["Modelo simples","https://menudigitalbr.github.io/simples/"]],
  g:[{i:"m/cardapio-completo.jpg",c:"Modelo completo, para confeitarias"},{i:"m/cardapio-simples.jpg",c:"Modelo simples, para salgadeiras"}]},
-{s:"app",id:"rondas",tag:"Aplicativo",t:"Rondas com QR Code",d:"Cada setor recebe um QR Code. O colaborador registra a inspeção pelo celular com assinatura digital e o gestor acompanha num painel o que já foi conferido.",m:["App para celular","QR Code","Banco de dados em nuvem","Painel"],
+{s:"app",id:"rondas",tag:"Aplicativo",t:"Rondas com QR Code",d:"Inspeções por QR Code no celular, com painel para o gestor.",m:["App para celular","QR Code","Banco de dados em nuvem","Painel"],
  g:[{i:"m/rondas-capa.jpg",c:"Telas do aplicativo de rondas"},{i:"m/rondas-login.jpg",c:"Entrada do colaborador",vert:1},{i:"m/rondas-setores.jpg",c:"Lista de setores por tipo de ronda",vert:1}]},
-{s:"app",id:"tele",tag:"Aplicativo",t:"Teleconsulta",d:"Aplicativo de consultas a distância entre paciente e profissional de saúde, com chamada de vídeo e agenda.",m:["App para celular","Vídeo","Saúde digital"],art:"tele"},
-{s:"app",id:"ilha",tag:"Aplicativo para computador",t:"Ilha dinâmica para Windows",d:"Aplicativo de área de trabalho que mostra, numa pílula no topo da tela, o andamento de um assistente de programação com IA: tarefa atual, pedidos de permissão e conclusão.",m:["Desktop","Windows","IA"],art:"ilha"},
+{s:"app",id:"tele",tag:"Aplicativo",t:"Teleconsulta",d:"Consultas a distância com vídeo e agenda.",m:["App para celular","Vídeo","Saúde digital"],art:"tele"},
+{s:"app",id:"ilha",tag:"Aplicativo para computador",t:"Ilha dinâmica para Windows",d:"Pílula no topo do Windows que mostra o andamento de um assistente com IA.",m:["Desktop","Windows","IA"],art:"ilha"},
 {s:"pcb",id:"monitor",t:"Monitor multiparâmetro",g:[{i:"m/placa-monitor.jpg",c:"Placa do monitor, vista superior"},{i:"m/placa-monitor-lado.jpg",c:"Placa com a tela montada, vista lateral"}]}
 ];
 
@@ -434,12 +425,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b
  const g=e.target.closest("[data-go]");if(g){$(g.dataset.go).scrollIntoView({behavior:RM?"auto":"smooth"})}});
 
 /* serviços */
-const SV=[["Hardware e protótipos","Do conceito ao protótipo funcionando: eletrônica, firmware, peças em 3D e testes na bancada.","M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"],
-["Placas de circuito","Esquemático, layout, lista de materiais e acompanhamento da montagem, com modelo 3D para conferir antes de fabricar.","M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"],
-["Sites e aplicativos","Sites rápidos no celular, aplicativos instaláveis, painéis de gestão e bots com IA.","M4 4h16v12H4zM8 20h8M12 16v4"],
-["IoT e automação","Integro sensores e atuadores a controladores locais e painéis remotos para você acompanhar medições, ajustar metas e receber alertas.","M5 12h4M15 12h4M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 12a2 2 0 1 0 0 .01M21 12a2 2 0 1 0 0 .01"]];
+const SV=[["Hardware e protótipos","Eletrônica, firmware e peças em 3D, testados na bancada.","M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"],
+["Placas de circuito","Do esquemático à montagem, conferida em 3D antes de fabricar.","M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"],
+["Sites e aplicativos","Sites rápidos, apps, painéis e bots com IA.","M4 4h16v12H4zM8 20h8M12 16v4"],
+["IoT e automação","Sensores e atuadores ligados a painéis, com metas e alertas.","M5 12h4M15 12h4M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 12a2 2 0 1 0 0 .01M21 12a2 2 0 1 0 0 .01"]];
 $("svc").innerHTML=SV.map(([t,d,p])=>`<div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${p}"/></svg><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
-const ST=[["Conversa","Uma chamada online para entender o problema, o prazo e o orçamento."],["Proposta","Escopo, etapas e valor por escrito, antes de começar."],["Protótipo","Primeira versão funcionando, na bancada ou no navegador."],["Entrega","Versão final com documentação e suporte."]];
+const ST=[["Conversa","Chamada online sobre o problema, o prazo e o valor."],["Proposta","Escopo, etapas e valor por escrito."],["Protótipo","Primeira versão funcionando."],["Entrega","Versão final, documentada e com suporte."]];
 $("steps").innerHTML=ST.map(([t,d])=>`<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("");
 
 /* conexões */
