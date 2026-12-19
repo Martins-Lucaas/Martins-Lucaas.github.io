@@ -76,7 +76,7 @@ async function init(){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.003,35);
  cam.up.set(0,0,1);
  const groups={},joints=[],meshes=[];
- const palette=[0xd8e6f7,0x168bea,0x23354e,0x5d799a,0x54cffa].map(color=>new T.MeshStandardMaterial({color,metalness:.22,roughness:.42}));
+ const palette=[0xf2f2f4,0x2997ff,0x2c2c2e,0x8e8e93,0x5ac8fa].map(color=>new T.MeshStandardMaterial({color,metalness:.22,roughness:.42}));
  for(const k of Object.keys(data))groups[k]=new T.Group();
  for(const [name,n] of Object.entries(data)){
   const obj=groups[name];
@@ -106,10 +106,10 @@ async function init(){
    geo.computeBoundingBox();meshes.push(mesh);mesh.userData.internal=name.startsWith("h_");mesh.userData.hand=name.startsWith("h_")||name==="coupler";obj.add(mesh);
   }
  }
- const grid=new T.GridHelper(6,48,0x5692ce,0x447cb3);
+ const grid=new T.GridHelper(6,48,0x8e8e93,0x636366);
  grid.rotation.x=Math.PI/2;grid.material.transparent=true;grid.material.opacity=.25;
- scene.add(grid,new T.HemisphereLight(0xe4f5ff,0x778cb3,.7));
- for(const [x,y,z,c,p] of [[2,-3,4,0xffffff,.88],[-3,2,2,0x70cfff,1.1],[-2,-1,1,0xc2d2ff,.45]]){
+ scene.add(grid,new T.HemisphereLight(0xffffff,0x8e8e93,.7));
+ for(const [x,y,z,c,p] of [[2,-3,4,0xffffff,.88],[-3,2,2,0xeef3f8,1.1],[-2,-1,1,0xffffff,.45]]){
   const light=new T.DirectionalLight(c,p);light.position.set(x,y,z);scene.add(light);
  }
  for(const [radius,height,color] of [[.19,.02,2],[.165,.026,4],[.16,.03,3]]){
@@ -123,8 +123,8 @@ async function init(){
  const skeleton=new T.Skeleton(cover.bones.map(name=>groups[name]));
  const finish={
   glove:new T.MeshStandardMaterial({color:0x292d36,roughness:.58,skinning:true,side:T.DoubleSide}),
-  shell:new T.MeshStandardMaterial({color:0x8195b0,metalness:.42,roughness:.35}),
-  tip:new T.MeshStandardMaterial({color:0x485a72,roughness:.68})
+  shell:new T.MeshStandardMaterial({color:0x9a9aa0,metalness:.42,roughness:.35}),
+  tip:new T.MeshStandardMaterial({color:0x48484a,roughness:.68})
  };
  const parts=cover.layers.map(layer=>{
   const {offset,count,length,skin,parent}=layer;

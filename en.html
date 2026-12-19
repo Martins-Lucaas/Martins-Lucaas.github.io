@@ -243,9 +243,9 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
    <div class="gamebar"><strong id="guide" role="status">Move left</strong><span id="score">0 / 5</span></div>
    <svg id="arena" viewBox="0 0 800 370" tabindex="0" role="group" aria-label="Claw. Move with arrow keys and use space to open or close.">
     <defs>
-     <pattern id="dotsGame" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6ad8ff" opacity=".18"/></pattern>
-     <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#88a7ce"/></linearGradient>
-     <linearGradient id="boxGame" x2="0" y2="1"><stop stop-color="#254a74"/><stop offset="1" stop-color="#12253e"/></linearGradient>
+     <pattern id="dotsGame" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8e8e93" opacity=".18"/></pattern>
+     <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c7c7cc"/></linearGradient>
+     <linearGradient id="boxGame" x2="0" y2="1"><stop stop-color="#3a3a3c"/><stop offset="1" stop-color="#1c1c1e"/></linearGradient>
      <g id="cubeShape" stroke-linejoin="round" stroke="currentColor" stroke-width="2">
       <path fill="currentColor" d="M-25 -14 0 -26 25 -14V14L0 26 -25 14Z"/>
       <path d="M-25 -14 0 -26 25 -14 0 -2Z" fill="#fff" fill-opacity=".42" stroke="none"/>
@@ -254,20 +254,20 @@ dialog#lb::backdrop{background:rgba(3,6,12,.88);backdrop-filter:blur(6px)}
      </g>
     </defs>
     <rect width="800" height="370" fill="url(#dotsGame)"/>
-    <rect x="44" y="16" width="712" height="10" rx="5" fill="#38577d"/>
-    <rect x="46" y="18" width="708" height="2" rx="1" fill="#84a8d2"/>
-    <path d="M54 252H746L770 310H30Z" fill="#10243e" stroke="#39597e" stroke-width="2"/>
-    <path d="M400 252H746L770 310H400Z" fill="#11414b"/>
-    <path id="divider" d="M400 180V316" stroke="#3e608c" stroke-width="17"/><path d="M400 180V309" stroke="#8ebbe7" stroke-width="5"/>
-    <path d="M30 310H770L760 347H40Z" fill="url(#boxGame)" stroke="#5785ab" stroke-width="2"/>
-    <path d="M32 310H390" stroke="#61caff" stroke-width="5"/><path d="M410 310H768" stroke="#57ebbf" stroke-width="5"/>
-    <g font-family="Space Grotesk,sans-serif" font-weight="600" font-size="22" text-anchor="middle"><text x="210" y="337" fill="#c5eaff">Pick up</text><text x="590" y="337" fill="#a2ffe0">Drop</text></g>
+    <rect x="44" y="16" width="712" height="10" rx="5" fill="#48484a"/>
+    <rect x="46" y="18" width="708" height="2" rx="1" fill="#aeaeb2"/>
+    <path d="M54 252H746L770 310H30Z" fill="#1c1c1e" stroke="#48484a" stroke-width="2"/>
+    <path d="M400 252H746L770 310H400Z" fill="#13261a"/>
+    <path id="divider" d="M400 180V316" stroke="#48484a" stroke-width="17"/><path d="M400 180V309" stroke="#aeaeb2" stroke-width="5"/>
+    <path d="M30 310H770L760 347H40Z" fill="url(#boxGame)" stroke="#636366" stroke-width="2"/>
+    <path d="M32 310H390" stroke="#0a84ff" stroke-width="5"/><path d="M410 310H768" stroke="#30d158" stroke-width="5"/>
+    <g font-family="Space Grotesk,sans-serif" font-weight="600" font-size="22" text-anchor="middle"><text x="210" y="337" fill="#e5e5ea">Pick up</text><text x="590" y="337" fill="#a8f0bf">Drop</text></g>
     <g id="cubes"></g>
     <g id="crane">
-     <path id="cable" d="M0 21V93" stroke="#516c93" stroke-width="16"/><path id="cableLight" d="M-3 21V93" stroke="#adccef" stroke-width="4"/>
-     <rect x="-32" y="7" width="64" height="30" rx="9" fill="url(#steel)"/><rect x="-19" y="18" width="38" height="7" rx="3" fill="#0b2745"/>
-     <g id="claw"><path id="jaws" d="M-18 87 -47 109 -41 140M18 87 47 109 41 140" stroke="#b4d5f2" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-     <rect x="-30" y="65" width="60" height="33" rx="11" fill="url(#steel)"/><circle cy="81" r="12" fill="#173258"/><circle cy="81" r="7" fill="#63dfff"/></g>
+     <path id="cable" d="M0 21V93" stroke="#636366" stroke-width="16"/><path id="cableLight" d="M-3 21V93" stroke="#d1d1d6" stroke-width="4"/>
+     <rect x="-32" y="7" width="64" height="30" rx="9" fill="url(#steel)"/><rect x="-19" y="18" width="38" height="7" rx="3" fill="#1c1c1e"/>
+     <g id="claw"><path id="jaws" d="M-18 87 -47 109 -41 140M18 87 47 109 41 140" stroke="#d1d1d6" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="-30" y="65" width="60" height="33" rx="11" fill="url(#steel)"/><circle cy="81" r="12" fill="#2c2c2e"/><circle cy="81" r="7" fill="#0a84ff"/></g>
     </g>
    </svg>
    <div class="gamepads">
@@ -371,9 +371,9 @@ const play='<span class="play"><svg width="16" height="16" viewBox="0 0 24 24"><
 
 const BG="#0b0b0c",LN="#2c2c2e",MU="#a1a1a6",CY="#2997ff",VI="#2997ff",CU="#f0a45b",INK="#f5f5f7";
 const ART={
-maq:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="100" y="20" width="120" height="160" rx="4" fill="#18181b" stroke="${LN}"/>${Array.from({length:20},(_,k)=>{const c=k%4,r=Math.floor(k/4),sold=[1,6,9,14,19].includes(k);return `<rect x="${110+c*27}" y="${30+r*29}" width="20" height="18" rx="3" fill="${sold?"#ef4444":"#34d399"}" opacity="${sold?1:.8}"/>`}).join("")}<rect x="70" y="180" width="180" height="5" fill="${LN}"/><path d="M240 150h40v-60" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="280" cy="84" r="7" fill="${CY}"/></svg>`,
+maq:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="100" y="20" width="120" height="160" rx="4" fill="#18181b" stroke="${LN}"/>${Array.from({length:20},(_,k)=>{const c=k%4,r=Math.floor(k/4),sold=[1,6,9,14,19].includes(k);return `<rect x="${110+c*27}" y="${30+r*29}" width="20" height="18" rx="3" fill="${sold?"#ff453a":"#30d158"}" opacity="${sold?1:.8}"/>`}).join("")}<rect x="70" y="180" width="180" height="5" fill="${LN}"/><path d="M240 150h40v-60" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="280" cy="84" r="7" fill="${CY}"/></svg>`,
 qr:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="110" y="18" width="100" height="168" rx="16" fill="#18181b" stroke="${LN}"/>${Array.from({length:49},(_,k)=>{const x=k%7,y=Math.floor(k/7),on=((x*3+y*5+x*y)%4)<2||(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);return on?`<rect x="${125+x*10}" y="${40+y*10}" width="10" height="10" fill="${INK}"/>`:""}).join("")}<path d="M125 128h70" stroke="${CY}" stroke-width="3"/><path d="M128 156q10-12 20 0t20 0 20 0" stroke="${VI}" stroke-width="2.5" fill="none"/></svg>`,
-tele:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="50" y="30" width="220" height="130" rx="12" fill="#18181b" stroke="${LN}"/><circle cx="120" cy="85" r="22" fill="#2c2c2e"/><rect x="92" y="112" width="56" height="30" rx="14" fill="#2c2c2e"/><rect x="180" y="50" width="70" height="50" rx="8" fill="#1a2440"/><circle cx="215" cy="70" r="9" fill="${MU}"/><circle cx="135" cy="178" r="10" fill="#ef4444"/><circle cx="185" cy="178" r="10" fill="${CY}"/><polyline points="190,130 205,130 212,118 220,142 228,130 250,130" stroke="${CY}" stroke-width="2.5" fill="none"/></svg>`,
+tele:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${BG}"/><rect x="50" y="30" width="220" height="130" rx="12" fill="#18181b" stroke="${LN}"/><circle cx="120" cy="85" r="22" fill="#2c2c2e"/><rect x="92" y="112" width="56" height="30" rx="14" fill="#2c2c2e"/><rect x="180" y="50" width="70" height="50" rx="8" fill="#1c1c1e"/><circle cx="215" cy="70" r="9" fill="${MU}"/><circle cx="135" cy="178" r="10" fill="#ff453a"/><circle cx="185" cy="178" r="10" fill="${CY}"/><polyline points="190,130 205,130 212,118 220,142 228,130 250,130" stroke="${CY}" stroke-width="2.5" fill="none"/></svg>`,
 ilha:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient></defs><rect width="320" height="200" fill="${BG}"/><rect x="30" y="40" width="260" height="140" rx="10" fill="#18181b" stroke="${LN}"/><rect x="90" y="18" width="140" height="34" rx="17" fill="#000" stroke="url(#gi)" stroke-width="1.5"/><circle cx="110" cy="35" r="6" fill="${CY}"/><rect x="124" y="31" width="70" height="8" rx="4" fill="${INK}" opacity=".85"/><rect x="200" y="31" width="18" height="8" rx="4" fill="${MU}"/>${[0,1,2,3].map(k=>`<rect x="50" y="${80+k*22}" width="${180-k*30}" height="8" rx="4" fill="#2c2c2e"/>`).join("")}</svg>`};
 
 const P=[
@@ -468,7 +468,7 @@ if(!RM){const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!aut
 /* maquete 3D */
 const units=["101","201","301"],vend=new Set(["201"]);
 let leds=units.map(()=>"off"),busy=false,left=2,pulseStart=0,paint=()=>{};
-const TXT={livre:"Available",vendido:"Sold",off:"Connecting"},CSS={livre:"#34d399",vendido:"#ef4444",off:"#3b82f6"},HEX={livre:0x34d399,vendido:0xef4444,off:0x3b82f6};
+const TXT={livre:"Available",vendido:"Sold",off:"Connecting"},CSS={livre:"#30d158",vendido:"#ff453a",off:"#0a84ff"},HEX={livre:0x34d399,vendido:0xef4444,off:0x3b82f6};
 const want=u=>vend.has(u)?"vendido":"livre";
 const rows=()=>{$("units").innerHTML=units.map((u,i)=>`<div class="unit"><b>Unit ${u}</b><span class="dot"><i style="background:${CSS[leds[i]]}"></i>${TXT[leds[i]]}${leds[i]!="off"&&want(u)!=leds[i]?", pending":""}</span><button data-i="${i}">${vend.has(u)?"Cancel":"Sell"}</button></div>`).join("")};
 $("units").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const u=units[b.dataset.i];vend.has(u)?vend.delete(u):vend.add(u);rows()});

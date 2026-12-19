@@ -10,7 +10,7 @@ function chart(canvas,series,lower,upper,units){
  if(canvas.width!==w*2||canvas.height!==h*2){canvas.width=w*2;canvas.height=h*2}
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);
  const y=v=>h-16-(h-32)*(v-lower)/(upper-lower);
- ctx.font='11px monospace';ctx.lineWidth=1;ctx.strokeStyle='#20334f';ctx.fillStyle='#9aafca';
+ ctx.font='11px monospace';ctx.lineWidth=1;ctx.strokeStyle='#2c2c2e';ctx.fillStyle='#8e8e93';
  for(let i=0;i<5;i++){
   const v=lower+(upper-lower)*i/4;
   ctx.fillText(+v.toFixed(1)+units,5,y(v)+4);
@@ -18,7 +18,7 @@ function chart(canvas,series,lower,upper,units){
  }
  for(let i=1;i<10;i++) {let x=50+i*(w-50)/10;ctx.beginPath();ctx.moveTo(x,16);ctx.lineTo(x,h-16);ctx.stroke()}
  series.forEach((arr,j)=>{
-  ctx.strokeStyle=j?'#64defc':'#ffbf6a';ctx.lineWidth=2;ctx.beginPath();
+  ctx.strokeStyle=j?'#2997ff':'#ff9f0a';ctx.lineWidth=2;ctx.beginPath();
   arr.forEach((v,i)=>ctx.lineTo(50+(w-50)*i/(arr.length-1),y(v)));ctx.stroke()
  })
 }
@@ -75,13 +75,13 @@ function model(){
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));box.append(renderer.domElement);
  const sc=new T.Scene(),cam=new T.OrthographicCamera(-5,5,3,-3,.1,100);
  cam.position.set(6,4,10);cam.lookAt(0,0,0);
- sc.add(new T.HemisphereLight(0xffffff,0x41628b,1));
- for(const [x,y,z,color] of [[5,6,3,0xffffff],[-6,3,-3,0x58cfff]]){
+ sc.add(new T.HemisphereLight(0xffffff,0x3a3a3c,1));
+ for(const [x,y,z,color] of [[5,6,3,0xffffff],[-6,3,-3,0xdfe6ee]]){
   const l=new T.DirectionalLight(color,1.25);l.position.set(x,y,z);sc.add(l)
  }
- const grid=new T.GridHelper(36,48,0x284a71,0x182d49);grid.position.y=-1.86;sc.add(grid);
+ const grid=new T.GridHelper(36,48,0x3a3a3c,0x1c1c1e);grid.position.y=-1.86;sc.add(grid);
  const parts=axes.map(()=>new T.Group());sc.add(...parts);
- const metal=0x9ebbd4,dark=0x263e58,blue=0x168cde;
+ const metal=0xc7c7cc,dark=0x2c2c2e,blue=0x2997ff;
  function add(parent,g,c,x=0,y=0,z=0,alpha=1){
   const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,metalness:.26,roughness:.44,transparent:alpha<1,opacity:alpha,depthWrite:alpha===1}));m.position.set(x,y,z);parent.add(m);return m
  }
@@ -93,11 +93,11 @@ function model(){
  motor.add(rotor);
  const barrel=(r,l,x,c,parent=motor)=>{const v=add(parent,cyl(r,l),c,x);v.rotation.z=Math.PI/2;return v};
  barrel(1.24,3,-.55,blue);barrel(.38,1.68,1.75,metal,rotor);
- for(let i=0;i<11;i++)barrel(1.39,.095,-1.92+i*.275,0x1466a1);
+ for(let i=0;i<11;i++)barrel(1.39,.095,-1.92+i*.275,0x3a3a3c);
  for(const x of [-2.15,1.04])barrel(1.34,.25,x,dark);
  add(motor,block(1.35,.56,1.26),dark,-.48,1.35);
  add(motor,block(2.4,.55,1.8),dark,-.4,-1.3);
- barrel(.81,.39,2.31,0x354a64,rotor);
+ barrel(.81,.39,2.31,0x48484a,rotor);
  add(rotor,block(.035,.32,.13),0xffbc56,2.52,.586,0);
  add(rotor,block(.39,.018,.13),0xffbc56,2.31,.81,0);
  const prop=new T.Group();fan.add(prop);

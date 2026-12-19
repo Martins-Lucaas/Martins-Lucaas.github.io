@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const game=$('jogo'),arena=$('arena'),guide=$('guide'),info=$('gameInfo');
-const blocks=['#52ceff','#ff9976','#9f8bff','#ffca58','#58eac1'].map(color=>{
+const blocks=['#0a84ff','#ff9f0a','#bf5af2','#ffd60a','#30d158'].map(color=>{
  const cube=document.createElementNS('http://www.w3.org/2000/svg','use');
  cube.setAttribute('href','#cubeShape');cube.style.color=color;
  $('cubes').append(cube);return cube;
@@ -24,7 +24,7 @@ function paint(){
  $('cable').setAttribute('d','M0 21V'+(y-46));
  $('cableLight').setAttribute('d','M-3 21V'+(y-46));
  $('jaws').setAttribute('d',closed?'M-18 87 -31 109 -25 140M18 87 31 109 25 140':'M-18 87 -47 109 -41 140M18 87 47 109 41 140');
- $('divider').setAttribute('stroke',blocked?'#ff986d':'#3e608c');
+ $('divider').setAttribute('stroke',blocked?'#ff453a':'#48484a');
  const target=closed?null:nearest();
  blocks.forEach(cube=>{
   const slot=delivered.indexOf(cube);
